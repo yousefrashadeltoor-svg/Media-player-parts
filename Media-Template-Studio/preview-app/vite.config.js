@@ -9,14 +9,7 @@ export default defineConfig({
   build: {
     outDir: "../public/previews/react",
     emptyOutDir: true,
-    cssCodeSplit: false,
-    assetsInlineLimit: 25000000,
-    lib: {
-      entry: "main.tsx",
-      name: "MediaTemplatePreview",
-      formats: ["iife"],
-      fileName: () => "preview-app.js"
-    },
-    rollupOptions: { output: { inlineDynamicImports: true } }
+    cssCodeSplit: true,
+    assetsInlineLimit: 4096
   }
 });

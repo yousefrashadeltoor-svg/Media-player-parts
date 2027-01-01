@@ -80,7 +80,7 @@ function renderCategories() {
 function cardMarkup(item) {
   const checked = selected.has(item.id);
   const thumb = item.screenshot
-    ? '<img class="card-thumb" src="' + safeText(item.screenshot) + '" alt="" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;card-thumb fallback&quot;>M</div>\'">'
+    ? '<img class="card-thumb" src="' + safeText(item.screenshot) + '" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<div class=&quot;card-thumb fallback&quot;>M</div>\'">'
     : '<div class="card-thumb fallback">M</div>';
   return '<article class="template-card ' + (current && current.id === item.id ? "is-current" : "") + '" data-id="' + safeText(item.id) + '">' +
     thumb +
@@ -102,19 +102,6 @@ function renderGrid() {
   $("#empty-state").hidden = rows.length !== 0;
   grid.hidden = rows.length === 0;
 
-  grid.querySelectorAll(".template-card").forEach((card) => {
-    card.addEventListener("click", (event) => {
-      if (event.target.closest("[data-select]")) return;
-      const item = catalog.find((entry) => entry.id === card.dataset.id);
-      if (item) selectTemplate(item);
-    });
-  });
-  grid.querySelectorAll("[data-select]").forEach((button) => {
-    button.addEventListener("click", (event) => {
-      event.stopPropagation();
-      toggleSelect(button.dataset.select);
-    });
-  });
   updateSelectionUI();
 }
 
@@ -149,7 +136,7 @@ function showPreviewFailure(message, item) {
   }
 }
 
-async function selectTemplate(item) {
+function selectTemplate(item) {
   current = item;
   const sequence = ++previewSequence;
   window.clearTimeout(previewTimer);
@@ -176,32 +163,34 @@ async function selectTemplate(item) {
     previewOpen.href = previewUrl.href;
     previewOpen.hidden = false;
     previewLoading.hidden = false;
-    try {
-      const response = await fetch(previewUrl.href, { method: "HEAD", cache: "no-store" });
-      if (!response.ok) throw new Error("HTTP " + response.status);
+    frame.title = item.title + " — معاينة";
+    frame.onload = () => {
       if (sequence !== previewSequence) return;
-      frame.onload = () => {
-        if (sequence !== previewSequence) return;
-        window.clearTimeout(previewTimer);
-        previewLoading.hidden = true;
-      };
-      frame.onerror = () => {
-        if (sequence === previewSequence) {
-          showPreviewFailure("تعذّر فتح المعاينة الحية. لقطة الصفحة الفعلية متاحة للمراجعة، ويمكنك فتح الصفحة في تبويب مستقل.", item);
+      window.clearTimeout(previewTimer);
+      try {
+        const loadedDocument = frame.contentDocument;
+        const pageText = loadedDocument?.body?.innerText || "";
+        const failed = loadedDocument?.querySelector(".preview-error") ||
+          /404 Not Found|Page not found|Internal Server Error|Template preview unavailable/i.test(pageText);
+        if (failed) {
+          showPreviewFailure("تعذّر عرض هذا القالب بشكل صحيح. لقطة المعاينة متاحة للمراجعة، ويمكنك فتح المصدر.", item);
+          return;
         }
-      };
-      frame.hidden = false;
-      frame.src = previewUrl.href;
-      previewTimer = window.setTimeout(() => {
-        if (sequence === previewSequence && !previewLoading.hidden) {
-          showPreviewFailure("المعاينة لم تستجب خلال المهلة المحددة. لقطة المعاينة الفعلية متاحة بالأسفل.", item);
-        }
-      }, 18000);
-    } catch (error) {
+      } catch {}
+      previewLoading.hidden = true;
+    };
+    frame.onerror = () => {
       if (sequence === previewSequence) {
-        showPreviewFailure("صفحة المعاينة غير متاحة حاليًا (" + (error.message || "خطأ اتصال") + ").", item);
+        showPreviewFailure("تعذّر فتح المعاينة الحية. لقطة الصفحة الفعلية متاحة للمراجعة، ويمكنك فتح الصفحة في تبويب مستقل.", item);
       }
-    }
+    };
+    frame.hidden = false;
+    frame.src = previewUrl.href;
+    previewTimer = window.setTimeout(() => {
+      if (sequence === previewSequence && !previewLoading.hidden) {
+        showPreviewFailure("المعاينة استغرقت وقتًا أطول من المتوقع. لقطة المعاينة الفعلية متاحة بالأسفل.", item);
+      }
+    }, 15000);
   } else {
     previewOpen.hidden = true;
     showPreviewFailure("لا يوجد مسار معاينة لهذا العنصر. حزمة المصدر متاحة للتنزيل.", item);
@@ -223,7 +212,10 @@ async function selectTemplate(item) {
   } else {
     sourceLink.hidden = true;
   }
-  renderGrid();
+  grid.querySelectorAll(".template-card").forEach((card) => {
+    card.classList.toggle("is-current", card.dataset.id === item.id);
+  });
+  updateSelectionUI();
 }
 
 async function createBulkZip() {
@@ -267,6 +259,21 @@ function resetFilters() {
 }
 
 function setupEvents() {
+  grid.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+    if (!target) return;
+    const selectButton = target.closest("[data-select]");
+    if (selectButton && grid.contains(selectButton)) {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleSelect(selectButton.dataset.select);
+      return;
+    }
+    const card = target.closest(".template-card");
+    if (!card || !grid.contains(card)) return;
+    const item = catalog.find((entry) => entry.id === card.dataset.id);
+    if (item) selectTemplate(item);
+  });
   search.addEventListener("input", renderGrid);
   $("#sort-select").addEventListener("change", renderGrid);
   $("#select-all").addEventListener("click", () => {
@@ -301,14 +308,12 @@ function setCategory(next) {
 
 async function start() {
   try {
-    const response = await fetch("./catalog.json", { cache: "no-store" });
+    const response = await fetch("./catalog.json");
     if (!response.ok) throw new Error("Catalog is missing");
     catalog = await response.json();
     setupEvents();
     renderCategories();
     renderGrid();
-    const firstPreview = catalog.find((item) => item.preview);
-    if (firstPreview) selectTemplate(firstPreview);
   } catch (error) {
     grid.innerHTML = '<div class="loading-state">فشل تحميل فهرس القوالب: ' + safeText(error.message) + '</div>';
   }

@@ -66,8 +66,6 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm run build
-      - name: Inline React bundle into sandbox-safe HTML
-        run: node scripts/inline_react_preview.mjs
       - name: Copy standalone HTML template sources
         run: |
           mkdir -p Media-Template-Studio/public/Templates/Extracted
@@ -91,16 +89,20 @@ jobs:
         run: node scripts/build_project_previews.mjs
       - name: Start local preview server
         run: |
-          mkdir -p Media-player-parts
-          ln -sfn "$PWD/Media-Template-Studio/public" Media-player-parts
+          rm -rf Media-player-parts
+          ln -s "$PWD/Media-Template-Studio/public" Media-player-parts
           python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
           echo $! > /tmp/media-gallery-http.pid
           for i in {1..30}; do
-            if curl -fsS http://127.0.0.1:4173/Media-Template-Studio/index.html >/dev/null; then exit 0; fi
+            if curl -fsS http://127.0.0.1:4173/Media-Template-Studio/index.html >/dev/null; then
+              break
+            fi
             sleep 1
           done
-          cat /tmp/media-gallery-http.log
-          exit 1
+          test -L Media-player-parts
+          for project in folders-ui infinite-scrolling-images chat-workspace-landing music-player music-player-templates memories-gallery; do
+            curl -fsS "http://127.0.0.1:4173/Media-player-parts/previews/projects/$project/index.html" >/dev/null
+          done
       - name: Render and verify every catalog preview
         run: node Media-Template-Studio/capture-screenshots.mjs
       - name: Stop local preview server

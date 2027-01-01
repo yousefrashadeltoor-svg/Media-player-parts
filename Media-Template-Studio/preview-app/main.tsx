@@ -3,27 +3,48 @@ import { createRoot } from "react-dom/client";
 import "./src/index.css";
 import "./preview.css";
 
-const modules = import.meta.glob("./src/templates/*.tsx", { eager: true });
+type PreviewModule = {
+  default?: React.ComponentType;
+};
+
+const modules = import.meta.glob<PreviewModule>("./src/templates/*.tsx");
 const params = new URLSearchParams(window.location.search);
 const requested = params.get("id") || "T01Lisso";
-const entry = Object.entries(modules).find(([modulePath]) =>
-  modulePath.endsWith("/" + requested + ".tsx")
-);
-const Component = entry && (entry[1] as { default?: React.ComponentType }).default;
+const rootElement = document.getElementById("root");
 
 function Failure() {
   return (
     <main className="preview-error">
-      <strong>Template preview unavailable</strong>
-      <p>The selected component could not be loaded.</p>
+      <strong>تعذّر تحميل معاينة القالب</strong>
+      <p>لم يتم العثور على المكوّن المطلوب أو حدث خطأ أثناء تحميله.</p>
     </main>
   );
 }
 
-document.title = requested + " — Isolated Template Preview";
-createRoot(document.getElementById("root")!).render(
-  Component ? <Component /> : <Failure />
-);
+if (!rootElement) {
+  throw new Error("React preview root element is missing.");
+}
+
+const root = createRoot(rootElement);
+
+async function mountPreview() {
+  const modulePath = "./src/templates/" + requested + ".tsx";
+  const loadModule = modules[modulePath];
+
+  if (!loadModule) {
+    root.render(<Failure />);
+    return;
+  }
+
+  try {
+    const module = await loadModule();
+    if (!module.default) throw new Error("Template has no default component export.");
+    root.render(React.createElement(module.default));
+  } catch (error) {
+    console.error("Template preview failed:", requested, error);
+    root.render(<Failure />);
+  }
+}
 
 function fitCanvas() {
   const canvas = document.querySelector<HTMLElement>(".tpl");
@@ -36,11 +57,13 @@ function fitCanvas() {
   canvas.style.transform = "scale(" + scale + ")";
   canvas.style.marginBottom = (naturalHeight * scale - naturalHeight) + "px";
 }
+
 const observer = new MutationObserver(() => {
   if (document.querySelector(".tpl")) {
     fitCanvas();
     observer.disconnect();
   }
 });
-observer.observe(document.getElementById("root")!, { childList: true, subtree: true });
+observer.observe(rootElement, { childList: true, subtree: true });
 window.addEventListener("resize", fitCanvas, { passive: true });
+void mountPreview();

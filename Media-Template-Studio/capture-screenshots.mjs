@@ -9,7 +9,11 @@ const screenshots = path.join(gallery, "public", "screenshots");
 fs.mkdirSync(screenshots, { recursive: true });
 const catalog = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1600, height: 1200 }, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
+const context = await browser.newContext({
+  viewport: { width: 1600, height: 1200 },
+  deviceScaleFactor: 1,
+  ignoreHTTPSErrors: true
+});
 const failures = [];
 let captured = 0;
 
@@ -20,7 +24,7 @@ function getUrl(item) {
   return "http://127.0.0.1:4173/Media-Template-Studio/public/" + item.preview;
 }
 
-for (let i=0; i<catalog.length; i++) {
+for (let i = 0; i < catalog.length; i++) {
   const item = catalog[i];
   const url = getUrl(item);
   const page = await context.newPage();
@@ -30,58 +34,87 @@ for (let i=0; i<catalog.length; i++) {
   page.on("response", response => {
     try {
       const parsed = new URL(response.url());
-      if (parsed.hostname === "127.0.0.1" && response.status() >= 400) localErrors.push({status:response.status(),url:response.url()});
+      if (parsed.hostname === "127.0.0.1" && response.status() >= 400) {
+        localErrors.push({ status: response.status(), url: response.url() });
+      }
     } catch {}
   });
+
   try {
-    const response = await page.goto(url, {waitUntil:"domcontentloaded",timeout:25000});
-    if (!response || response.status() >= 400) throw new Error("HTTP status " + (response ? response.status() : "no response"));
-    await page.waitForSelector("body",{timeout:5000});
+    const response = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+    if (!response || response.status() >= 400) {
+      throw new Error("HTTP status " + (response ? response.status() : "no response"));
+    }
+    await page.locator("body").waitFor({ state: "attached", timeout: 5000 });
+
     if (item.kind === "react") {
       await page.waitForFunction(() => {
-        const root=document.querySelector("#root");
-        return root && root.children.length>0 && !document.querySelector(".preview-error");
-      },null,{timeout:15000});
+        const canvas = document.querySelector("#root .tpl");
+        if (!canvas) return false;
+        const rect = canvas.getBoundingClientRect();
+        return rect.width > 0 && rect.height > 80;
+      }, null, { timeout: 20000 });
     } else if (item.kind === "project") {
       await page.waitForFunction(() => {
-        const root=document.querySelector("#__next")||document.querySelector("#root")||document.querySelector("main")||document.body;
-        return root && root.children.length>0 && root.getBoundingClientRect().height>80;
-      },null,{timeout:15000});
+        const root = document.querySelector("#__next") || document.querySelector("#root") ||
+          document.querySelector("main") || document.body;
+        return root && root.children.length > 0 && root.getBoundingClientRect().height > 80;
+      }, null, { timeout: 15000 });
     }
-    await page.waitForTimeout(900);
-    const text=await page.locator("body").innerText().catch(()=>"");
-    if (/Template preview unavailable|Internal Server Error|Cannot GET|404 Not Found|Application error/i.test(text)) {
-      throw new Error("Preview rendered an error page: "+text.slice(0,250));
+
+    await page.waitForTimeout(300);
+    const text = await page.locator("body").innerText().catch(() => "");
+    if (/Template preview unavailable|Internal Server Error|Cannot GET|404 Not Found|Application error|تعذّر تحميل معاينة القالب/i.test(text)) {
+      throw new Error("Preview rendered an error page: " + text.slice(0, 250));
     }
-    const badImages=await page.locator("img").evaluateAll(images=>images
-      .filter(img=>img.currentSrc && img.currentSrc.startsWith("http://127.0.0.1") && img.complete && img.naturalWidth===0)
-      .map(img=>img.currentSrc));
-    if(localErrors.length) throw new Error("Local resources returned HTTP errors: "+JSON.stringify(localErrors.slice(0,8)));
-    if(badImages.length) throw new Error("Broken local images: "+JSON.stringify(badImages.slice(0,8)));
-    if(pageErrors.length) throw new Error("Runtime exception: "+pageErrors.slice(0,3).join(" | "));
-    const visible=await page.locator("body").evaluate(body=>{const r=body.getBoundingClientRect();return r.width>0&&r.height>80&&body.children.length>0;});
-    if(!visible) throw new Error("Preview is visually empty.");
-    const output=path.join(screenshots,item.id+".png");
-    await page.screenshot({path:output,fullPage:false,animations:"disabled",timeout:15000});
-    item.screenshot="screenshots/"+item.id+".png";
-    item.screenshotStatus="captured";
-    item.previewStatus="verified";
+    const badImages = await page.locator("img").evaluateAll(images => images
+      .filter(img => img.currentSrc && img.currentSrc.startsWith("http://127.0.0.1") &&
+        img.complete && img.naturalWidth === 0)
+      .map(img => img.currentSrc));
+    if (localErrors.length) {
+      throw new Error("Local resources returned HTTP errors: " + JSON.stringify(localErrors.slice(0, 8)));
+    }
+    if (badImages.length) {
+      throw new Error("Broken local images: " + JSON.stringify(badImages.slice(0, 8)));
+    }
+    if (pageErrors.length) {
+      throw new Error("Runtime exception: " + pageErrors.slice(0, 3).join(" | "));
+    }
+
+    const visible = await page.locator("body").evaluate(body => {
+      const rect = body.getBoundingClientRect();
+      return body.children.length > 0 && rect.width > 0 && rect.height > 80;
+    });
+    if (!visible) throw new Error("Preview is visually empty.");
+
+    const output = path.join(screenshots, item.id + ".png");
+    await page.screenshot({ path: output, fullPage: false, animations: "disabled", timeout: 15000 });
+    item.screenshot = "screenshots/" + item.id + ".png";
+    item.screenshotStatus = "captured";
+    item.previewStatus = "verified";
     captured++;
-    console.log("PREVIEW_OK "+item.id);
-  } catch(error) {
-    failures.push({index:i+1,id:item.id,kind:item.kind,url,error:String(error).slice(0,1500)});
-    item.screenshot="";
-    item.screenshotStatus="failed";
-    item.previewStatus="failed";
-    console.error("PREVIEW_FAILED "+item.id+" "+String(error).slice(0,1000));
+    console.log("PREVIEW_OK " + item.id);
+  } catch (error) {
+    failures.push({ index: i + 1, id: item.id, kind: item.kind, url, error: String(error).slice(0, 1500) });
+    item.screenshot = "";
+    item.screenshotStatus = "failed";
+    item.previewStatus = "failed";
+    console.error("PREVIEW_FAILED " + item.id + " " + String(error).slice(0, 1000));
   } finally {
     await page.close();
   }
 }
-fs.writeFileSync(catalogPath,JSON.stringify(catalog,null,2),"utf8");
-const report={catalogEntries:catalog.length,screenshotsCaptured:captured,livePreviewsVerified:catalog.filter(x=>x.previewStatus==="verified").length,previewFailures:failures.length,failures};
-fs.writeFileSync(path.join(gallery,"SCREENSHOT_REPORT.json"),JSON.stringify(report,null,2),"utf8");
+
+fs.writeFileSync(catalogPath, JSON.stringify(catalog, null, 2), "utf8");
+const report = {
+  catalogEntries: catalog.length,
+  screenshotsCaptured: captured,
+  livePreviewsVerified: catalog.filter(item => item.previewStatus === "verified").length,
+  previewFailures: failures.length,
+  failures
+};
+fs.writeFileSync(path.join(gallery, "SCREENSHOT_REPORT.json"), JSON.stringify(report, null, 2), "utf8");
 await context.close();
 await browser.close();
-console.log(JSON.stringify(report,null,2));
-if(failures.length||captured!==catalog.length)process.exitCode=1;
+console.log(JSON.stringify(report, null, 2));
+if (failures.length || captured !== catalog.length) process.exitCode = 1;

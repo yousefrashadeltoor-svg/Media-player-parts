@@ -1,12 +1,13 @@
-name: Deploy verified Media Template Studio build
+name: Deploy Media Template Studio to GitHub Pages
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - Build Media Template Studio gallery
+    types:
+      - completed
     branches:
-      - main
-    paths:
-      - ".github/workflows/pages-default-branch.yml"
-  workflow_dispatch:
+      - media-template-studio
 
 permissions:
   actions: read
@@ -15,32 +16,30 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages-production
+  group: media-template-studio-production
   cancel-in-progress: true
 
 jobs:
   deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Download the previously verified gallery build
+      - name: Download the verified gallery build from its source workflow
         uses: actions/download-artifact@v4
         with:
           name: media-template-studio-site
-          run-id: 53072555628
+          run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
           path: site
-
-      - name: Confirm site entry point exists
+      - name: Verify deployment entry point
         run: test -s site/index.html
-
-      - name: Upload GitHub Pages artifact
+      - name: Upload verified static site to GitHub Pages
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
-
-      - name: Deploy to GitHub Pages
+      - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4

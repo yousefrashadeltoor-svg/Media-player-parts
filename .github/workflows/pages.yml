@@ -159,15 +159,23 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Upload built site as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-template-studio-site
+          path: Media-Template-Studio/dist
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Prepare GitHub Pages deployment artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: Media-Template-Studio/dist
+
       - name: Enable and configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: Media-Template-Studio/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

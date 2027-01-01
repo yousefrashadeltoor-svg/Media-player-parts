@@ -1,6 +1,17 @@
 name: Deploy Media Template Studio to GitHub Pages
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/pages-default-branch.yml"
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful build run ID to publish"
+        required: true
+        default: "53161161795"
   workflow_run:
     workflows:
       - Build Media Template Studio gallery
@@ -21,7 +32,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -31,7 +42,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: media-template-studio-site
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.event.workflow_run.id || github.event.inputs.source_run_id || '53161161795' }}
           github-token: ${{ github.token }}
           path: site
       - name: Verify deployment entry point

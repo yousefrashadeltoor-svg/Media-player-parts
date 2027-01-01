@@ -133,10 +133,23 @@ def collect():
     return rows
 
 def write_catalog(rows):
-    (PUBLIC/'downloads').mkdir(parents=True,exist_ok=True)
-    (PUBLIC/'screenshots').mkdir(parents=True,exist_ok=True)
+    PUBLIC.mkdir(parents=True,exist_ok=True)
+    prior={}
+    if CATALOG.exists():
+        try:
+            previous=json.loads(CATALOG.read_text('utf-8'))
+            prior={item.get('id'):item for item in previous if isinstance(item,dict)}
+        except Exception:
+            prior={}
+    for item in rows:
+        old=prior.get(item['id'],{})
+        item['screenshot']=old.get('screenshot',item.get('screenshot',''))
+        if old.get('screenshotStatus'): item['screenshotStatus']=old['screenshotStatus']
+    DOWNLOADS.mkdir(parents=True,exist_ok=True)
+    SCREENSHOTS.mkdir(parents=True,exist_ok=True)
     (PUBLIC/'previews').mkdir(parents=True,exist_ok=True)
-    (PUBLIC/'catalog.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
+    CATALOG.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf-8')
+    return rows
 
 def add_file(zf, source, arcname):
     if source.is_file(): zf.write(source,arcname)
@@ -203,7 +216,7 @@ def main():
     parser.add_argument('--packages-only',action='store_true')
     args=parser.parse_args()
     rows=collect()
-    write_catalog(rows)
+    rows=write_catalog(rows)
     if not args.catalog_only: build_packages(rows)
     print(json.dumps({'catalog_entries':len(rows),'packages':sum(1 for x in rows if (DOWNLOADS/(x['id']+'.zip')).exists())},ensure_ascii=False))
 

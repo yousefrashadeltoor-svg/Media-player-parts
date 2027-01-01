@@ -12,7 +12,7 @@ interface ChatCardProps {
   onResetBackground?: () => void
 }
 
-export function ChatCard({ userName = "Juan", onBackgroundChange, onResetBackground }: ChatCardProps) {
+export function ChatCard({ userName = "Guest", onBackgroundChange, onResetBackground }: ChatCardProps) {
   const [inputValue, setInputValue] = useState("")
 
   const handleSuggestionSelect = (suggestion: { id: string; label: string }) => {
@@ -22,7 +22,6 @@ export function ChatCard({ userName = "Juan", onBackgroundChange, onResetBackgro
   return (
     <div className="w-full max-w-xl rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md">
       <div className="flex flex-col gap-6 items-start">
-        {/* Header with logo and greeting */}
         <div className="flex flex-col gap-2 items-start">
           <div className="flex items-center gap-2">
             <SnowflakeIcon className="h-5 w-5 text-sky-400" />
@@ -31,13 +30,11 @@ export function ChatCard({ userName = "Juan", onBackgroundChange, onResetBackgro
           <h1 className="text-center text-2xl font-semibold text-white">What can I help you today?</h1>
         </div>
 
-        {/* Input section */}
         <div className="flex w-full flex-col gap-1">
           <ChatInput placeholder="Ask me anything..." value={inputValue} onChange={setInputValue} />
           <InputControls onBackgroundChange={onBackgroundChange} onResetBackground={onResetBackground} />
         </div>
 
-        {/* Suggestions */}
         <SuggestionBadges suggestions={DEFAULT_SUGGESTIONS} onSelect={handleSuggestionSelect} />
       </div>
     </div>

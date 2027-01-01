@@ -1,0 +1,86 @@
+name: Repository extraction worker
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/repository-prep-worker.yml"
+      - "repository-prep-worker.trigger"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-extraction-worker
+  cancel-in-progress: false
+
+jobs:
+  inspect-and-extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository working branch
+        uses: actions/checkout@v4
+        with:
+          ref: media-template-studio
+          fetch-depth: 0
+
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract all permitted archives and write inventories
+        id: extraction
+        shell: bash
+        run: |
+          set +e
+          python scripts/prepare_repository.py
+          status=$?
+          echo "extract_status=$status" >> "$GITHUB_OUTPUT"
+          set -e
+          echo "Extraction script exit code: $status"
+
+      - name: Reject unsupported giant files before committing
+        shell: bash
+        run: |
+          oversized="$(find Templates/Extracted -type f -size +90M -print 2>/dev/null || true)"
+          if [ -n "$oversized" ]; then
+            echo "::error::One or more extracted files exceed GitHub's 100 MB single-file limit. Files were not committed:"
+            echo "$oversized"
+            exit 1
+          fi
+
+      - name: Commit extraction to the isolated working branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Templates/Extracted repository-audit.json ARCHIVE_EXTRACTION_REPORT.md
+          if git diff --cached --quiet; then
+            echo "No extraction changes to commit."
+          else
+            git commit -m "Extract and inventory independent template archives"
+            git push origin HEAD:media-template-studio
+          fi
+
+      - name: Upload audit manifests
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-audit
+          path: |
+            repository-audit.json
+            ARCHIVE_EXTRACTION_REPORT.md
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish extraction summary
+        if: always()
+        run: |
+          echo "## Repository extraction" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f ARCHIVE_EXTRACTION_REPORT.md ]; then
+            cat ARCHIVE_EXTRACTION_REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Extraction report was not generated." >> "$GITHUB_STEP_SUMMARY"
+          fi

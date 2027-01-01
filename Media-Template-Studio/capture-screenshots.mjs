@@ -118,7 +118,7 @@ for (let i = 0; i < catalog.length; i++) {
       throw new Error("Browser console errors: " + consoleErrors.slice(0, 4).join(" | "));
     }
 
-    const visible = await page.locator("body").evaluate(body => {
+    const visible = await page.locator("body").evaluate((body, kind) => {
       const rect = body.getBoundingClientRect();
       const textLength = (body.innerText || "").trim().length;
       const media = [...body.querySelectorAll("img,video,canvas,svg,[role=img]")].some(element => {
@@ -128,9 +128,18 @@ for (let i = 0; i < catalog.length; i++) {
         if (element instanceof HTMLVideoElement) return element.readyState >= 2;
         return true;
       });
+
+      // Image-only project previews can have a valid full-size canvas before lazy images finish decoding.
+      const projectRoot = document.querySelector("#__next") || document.querySelector("#root") ||
+        document.querySelector("main");
+      const projectCanvas = kind === "project" && projectRoot &&
+        projectRoot.children.length > 0 &&
+        projectRoot.getBoundingClientRect().height > 80 &&
+        projectRoot.getBoundingClientRect().width > 80;
+
       return body.children.length > 0 && rect.width > 0 && rect.height > 80 &&
-        (textLength > 20 || media);
-    });
+        (textLength > 20 || media || projectCanvas);
+    }, item.kind);
     if (!visible) throw new Error("Preview is visually empty or did not recover after hydration.");
 
     if (recoverableHydrationWarnings.length) {

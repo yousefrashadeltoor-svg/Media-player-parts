@@ -179,10 +179,12 @@ function listTree(directory) {
 }
 
 const catalogSource = fs.readFileSync(path.join(root, "scripts/build_studio_catalog.py"), "utf8");
-const catalogReactBlock = catalogSource.match(/REACT\\s*=\\s*\\{([\\s\\S]*?)\\n\\}/);
-if (!catalogReactBlock) throw new Error("The registered React catalog map could not be read.");
+const catalogStart = catalogSource.indexOf("REACT = {");
+const catalogEnd = catalogSource.indexOf("\n}", catalogStart);
+if (catalogStart < 0 || catalogEnd < 0) throw new Error("The registered React catalog map could not be read.");
+const catalogBlock = catalogSource.slice(catalogStart, catalogEnd);
 const registeredNames = new Set(
-  [...catalogReactBlock[1].matchAll(/['"]([A-Za-z][A-Za-z0-9]*)['"]\\s*:/g)].map((match) => match[1])
+  [...catalogBlock.matchAll(/['"]([A-Za-z][A-Za-z0-9]*)['"]\s*:/g)].map((match) => match[1])
 );
 const allTemplateFiles = fs.readdirSync(templatesDir).filter((name) => name.endsWith(".tsx"));
 const templateFiles = allTemplateFiles

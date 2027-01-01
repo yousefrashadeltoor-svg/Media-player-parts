@@ -212,7 +212,7 @@ async function buildTemplate(sourceFile, templateName) {
       const sourceMarker = openingTag.indexOf("src=");
       if (sourceMarker >= 0) {
         let valueStart = sourceMarker + 4;
-        while ([" ", "\\t", "\\n", "\\r"].includes(openingTag[valueStart] || "")) valueStart++;
+        while ([9, 10, 13, 32].includes(openingTag.charCodeAt(valueStart))) valueStart++;
         const quote = openingTag[valueStart];
         if (quote === '"' || quote === "'") {
           const valueEnd = openingTag.indexOf(quote, valueStart + 1);

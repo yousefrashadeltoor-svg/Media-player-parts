@@ -19,7 +19,7 @@
 
 ---
 
-# figma-make-app
+## figma-make-app
 
 React + Vite + Tailwind CSS project running inside Figma Make.
 

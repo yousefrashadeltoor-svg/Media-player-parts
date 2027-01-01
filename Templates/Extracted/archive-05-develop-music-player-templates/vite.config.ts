@@ -9,7 +9,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
+const galleryBase = (process.env.GALLERY_BASE_PATH || '').replace(/\/+$/, '');
+
 export default defineConfig({
+  base: galleryBase ? galleryBase + '/' : './',
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {

@@ -1,11 +1,8 @@
-/** @type {import('next').NextConfig} */
+const isGalleryStatic = process.env.GALLERY_STATIC_EXPORT === "1";
+const galleryBasePath = process.env.GALLERY_BASE_PATH || "";
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
-  },
-}
-
-export default nextConfig
+  ...(isGalleryStatic ? { output: "export", basePath: galleryBasePath } : {}),
+  typescript: { ignoreBuildErrors: true },
+  images: { unoptimized: true }
+};
+export default nextConfig;

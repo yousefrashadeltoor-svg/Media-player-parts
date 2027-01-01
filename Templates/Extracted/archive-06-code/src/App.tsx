@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const asset = (name: string) => `/assets/${name}.png`;
+const asset = (name: string) => import.meta.env.BASE_URL + "assets/" + name + ".png";
 
 const views = {
   years: {

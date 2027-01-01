@@ -83,12 +83,12 @@ REACT = {
 }
 
 PROJECTS = [
- ('Folders UI','واجهة إدارة المجلدات','productivity','مشروع واجهة كامل لإدارة مساحات ومجلدات المشاريع.'),
- ('Infinite Scrolling Images','معرض الصور بالتمرير','gallery','مشروع مستقل لعرض الصور والتمرير المستمر.'),
- ('Polar.ai - Chatbot Landing Template','واجهة دردشة تفاعلية','media','قالب واجهة هبوط ودردشة تفاعلية.'),
- ('صفحة التشغيل music','مشغل الموسيقى الرئيسي','music','مشروع واجهة مشغل الموسيقى.'),
- ('archive-05-develop-music-player-templates','مشروع مشغل موسيقى مستقل','music','مشروع Vite وReact لمشغل موسيقى.'),
- ('archive-06-code','مشروع معرض الذكريات','gallery','مشروع معرض صور وذكريات كامل.')
+ ('Folders UI','project-folders-ui','واجهة إدارة المجلدات','productivity','مشروع واجهة كامل لإدارة مساحات ومجلدات المشاريع.','folders-ui'),
+ ('Infinite Scrolling Images','project-infinite-scrolling-images','معرض الصور بالتمرير','gallery','مشروع مستقل لعرض الصور والتمرير المستمر.','infinite-scrolling-images'),
+ ('Polar.ai - Chatbot Landing Template','project-chat-workspace-landing','واجهة مساحة دردشة','media','قالب واجهة هبوط ودردشة تفاعلية.','chat-workspace-landing'),
+ ('صفحة التشغيل music','project-music-player','مشغل الموسيقى الرئيسي','music','مشروع واجهة مشغل الموسيقى.','music-player'),
+ ('archive-05-develop-music-player-templates','project-music-player-templates','مشروع مشغل موسيقى مستقل','music','مشروع Vite وReact لمشغل موسيقى.','music-player-templates'),
+ ('archive-06-code','project-memories-gallery','معرض الذكريات','gallery','مشروع معرض صور وذكريات كامل.','memories-gallery')
 ]
 
 def entry(id, title, category, desc, group, kind, source, preview=''):
@@ -122,14 +122,15 @@ def collect():
         rel=p.relative_to(ROOT).as_posix()
         preview='previews/react/index.html?id='+p.stem
         rows.append(entry('react-'+p.stem.lower(),title,cat,'مكوّن React أصلي مع مصدره وأصوله المرتبطة.', 'React Template Collection 31','react',rel,preview))
-    for folder,title,cat,desc in PROJECTS:
+    for folder,item_id,title,cat,desc,preview_slug in PROJECTS:
         if folder.startswith('archive-05'): source=(EX/'archive-05-develop-music-player-templates')
         elif folder.startswith('archive-06'): source=(EX/'archive-06-code')
         else: source=ROOT/folder
-        if not source.exists(): continue
+        if not source.exists():
+            raise FileNotFoundError(f"Complete project source is missing: {folder}")
         rel=source.relative_to(ROOT).as_posix()
-        id='project-'+re.sub(r'[^a-z0-9]+','-',folder.lower()).strip('-')
-        rows.append(entry(id,title,cat,desc,'Complete Source Projects','source-project',rel,''))
+        preview='previews/projects/'+preview_slug+'/index.html'
+        rows.append(entry(item_id,title,cat,desc,'Complete Source Projects','project',rel,preview))
     return rows
 
 def write_catalog(rows):
@@ -178,26 +179,47 @@ def package_react(entry,zf):
     add_file(zf,base/'kit.tsx','src/kit.tsx')
     add_file(zf,base/'index.css','src/index.css')
     text=source.read_text('utf-8',errors='replace')
-    refs=set(re.findall(r'[\"\']((?:t\d{2}|x)/[^\"\']+)[\"\']',text))
+    refs=set(re.findall(r"""["']((?:t\d{2}|x)/[^"']+)["']""",text))
     asset_dirs={ref.split('/')[0] for ref in refs}
     for directory in sorted(asset_dirs):
         folder=base/'assets'/directory
         if folder.exists():
-            for asset in sorted(folder.glob('*.jpg')):
-                add_file(zf,asset,'src/assets/'+directory+'/'+asset.name)
+            for asset in sorted(folder.rglob('*.jpg')):
+                add_file(zf,asset,'src/assets/'+directory+'/'+asset.relative_to(folder).as_posix())
     key=source.stem
-    zf.writestr('src/main.tsx',
-        'import React from \"react\";\\nimport { createRoot } from \"react-dom/client\";\\n'
-        'import \"./index.css\";\\nimport Template from \"./templates/'+key+'.tsx\";\\n'
-        'createRoot(document.getElementById(\"root\")!).render(<Template />);\\n')
-    zf.writestr('index.html','<!doctype html><html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>'+entry['title']+'</title></head><body style=\"margin:0\"><div id=\"root\"></div><script type=\"module\" src=\"/src/main.tsx\"></script></body></html>')
-    zf.writestr('vite.config.js','import { defineConfig } from \"vite\";\\nimport react from \"@vitejs/plugin-react\";\\nimport tailwindcss from \"@tailwindcss/vite\";\\nexport default defineConfig({plugins:[react(),tailwindcss()],base:\"./\"});\\n')
-    pkg={'name':'joseph-mr-'+entry['id'],'private':True,'version':'1.0.0','type':'module',
+    main_source=(
+        'import React from "react";\n'
+        'import { createRoot } from "react-dom/client";\n'
+        'import "./index.css";\n'
+        'import Template from "./templates/'+key+'.tsx";\n'
+        'createRoot(document.getElementById("root")!).render(<Template />);\n'
+    )
+    zf.writestr('src/main.tsx',main_source)
+    zf.writestr('index.html',
+        '<!doctype html><html><head><meta charset="UTF-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>'+entry['title']+'</title></head><body style="margin:0">'
+        '<div id="root"></div><script type="module" src="./src/main.tsx"></script>'
+        '</body></html>')
+    zf.writestr('vite.config.js',
+        'import { defineConfig } from "vite";\n'
+        'import react from "@vitejs/plugin-react";\n'
+        'import tailwindcss from "@tailwindcss/vite";\n'
+        'export default defineConfig({base:"./",plugins:[react(),tailwindcss()]});\n')
+    pkg={
+      'name':'joseph-mr-'+entry['id'],'private':True,'version':'1.0.0','type':'module',
       'scripts':{'dev':'vite','build':'vite build','preview':'vite preview'},
       'dependencies':{'react':'19.2.0','react-dom':'19.2.0','lucide-react':'^0.577.0'},
-      'devDependencies':{'vite':'^7.3.1','@vitejs/plugin-react':'^5.1.1','@tailwindcss/vite':'^4.1.17','tailwindcss':'^4.1.17','typescript':'^5.9.3'}}
+      'devDependencies':{'vite':'^7.3.1','@vitejs/plugin-react':'^5.1.1',
+        '@tailwindcss/vite':'^4.1.17','tailwindcss':'^4.1.17','typescript':'^5.9.3'}
+    }
     zf.writestr('package.json',json.dumps(pkg,ensure_ascii=False,indent=2))
-    zf.writestr('README.md','# '+entry['title']+'\\n\\nIsolated React template package.\\n\\nInstall dependencies with npm install, then run npm run dev or npm run build.\\n')
+    zf.writestr('README.md',
+      '# '+entry['title']+'\n\n'+entry['description']+
+      '\n\n## Contents\n- Original TSX component\n- Shared component kit and stylesheet\n'
+      '- Referenced local image assets\n- Vite entry point and configuration\n\n'
+      '## Run locally\nInstall dependencies with npm install, then run npm run dev. '
+      'Create a production bundle with npm run build.\n')
 
 def build_packages(rows):
     for item in rows:

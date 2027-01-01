@@ -50,7 +50,7 @@ function rewritePreviewPaths(destination, projectBasePath, projectSlug) {
     const before = content;
 
     content = content.replace(
-      /<script\b[^>]*\bsrc\s*=\s*(["'])[^"']*\/_vercel\/insights\/script\.js[^"']*\1[^>]*>\s*<\/script>/gi,
+      /(["'])\/_vercel\/insights\/script\.js([^"']*)\1/gi,
       ""
     );
     if (content !== before) removedAnalytics++;

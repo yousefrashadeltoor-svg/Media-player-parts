@@ -82,6 +82,8 @@ jobs:
         run: node scripts/build_project_previews.mjs
       - name: Start local preview server
         run: |
+          mkdir -p Media-player-parts
+          ln -sfn "$PWD/Media-Template-Studio/public" Media-player-parts
           python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
           echo $! > /tmp/media-gallery-http.pid
           for i in {1..30}; do

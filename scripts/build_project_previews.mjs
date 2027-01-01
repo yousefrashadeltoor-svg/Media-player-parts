@@ -36,55 +36,59 @@ function walkFiles(directory) {
   return result;
 }
 
-function rewritePreviewPaths(destination, projectBasePath) {
-  const textExtensions = new Set([".html", ".css", ".js", ".mjs"]);
+function rewritePreviewPaths(destination, projectBasePath, projectSlug) {
+  const textExtensions = new Set([".html", ".css", ".js", ".mjs", ".cjs", ".json"]);
   let rewrittenFiles = 0;
   let removedAnalytics = 0;
+  const assetPattern = /(["'\x60])\/(?!\/|Media-player-parts\/|_next\/|_vercel\/)([^"'\x60]*?\.(?:avif|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|mp4|webm)(?:\?[^"'\x60]*)?)\1/gi;
 
   for (const file of walkFiles(destination)) {
     const extension = path.extname(file).toLowerCase();
     if (!textExtensions.has(extension)) continue;
+
     let content = fs.readFileSync(file, "utf8");
     const before = content;
 
     content = content.replace(
-      /<script\b[^>]*_vercel\/insights\/script\.js[^>]*>\s*<\/script>/gi,
+      /<script\b[^>]*\bsrc\s*=\s*(["'])[^"']*\/_vercel\/insights\/script\.js[^"']*\1[^>]*>\s*<\/script>/gi,
       ""
     );
     if (content !== before) removedAnalytics++;
 
     if (extension === ".html") {
       content = content.replace(
-        /((?:src|href|poster|action|data-src|data-href)\s*=\s*)(["'])\/(?!\/|Media-player-parts\/)([^"']*)\2/gi,
+        /((?:src|href|poster|action|data-src|data-href)\s*=\s*)(["'])\/(?!\/|Media-player-parts\/|_next\/|_vercel\/)([^"']*)\2/gi,
         (_match, attribute, quote, assetPath) =>
           attribute + quote + projectBasePath + "/" + assetPath + quote
       );
       if (!/<base\b/i.test(content)) {
         content = content.replace(
           /<head\b[^>]*>/i,
-          match => match + '<base href="' + projectBasePath + '/">'
+          (match) => match + '<base href="' + projectBasePath + '/">'
         );
       }
     }
 
-    if (extension === ".js" || extension === ".mjs") {
-      content = content.replace(
-        /(["'\x60])\/(?!\/|Media-player-parts\/)([^"'\x60\s)]+)\1/g,
-        (_match, quote, assetPath) =>
-          quote + projectBasePath + "/" + assetPath + quote
-      );
-      if (projectBasePath.includes("chat-workspace-landing")) {
-        content = content
-          .replace(/(["'\x60])\/privacy\1/g, (_match, quote) => quote + "#privacy" + quote)
-          .replace(/(["'\x60])\/terms\1/g, (_match, quote) => quote + "#terms" + quote);
-      }
-    }
+    content = content.replace(assetPattern, (_match, quote, assetPath) =>
+      quote + projectBasePath + "/" + assetPath + quote
+    );
 
     content = content.replace(
-      /url\(\s*(["']?)\/(?!\/|Media-player-parts\/)([^)'"]+)\1\s*\)/gi,
+      /(["'])\\/_vercel\\/insights\\/script\\.js([^"']*)\\1/gi,
+      (_match, quote, suffix) => quote + projectBasePath + "/_vercel/insights/script.js" + suffix + quote
+    );
+
+    content = content.replace(
+      /url\(\s*(["']?)\/(?!\/|Media-player-parts\/|_next\/|_vercel\/)([^)'"]+)\1\s*\)/gi,
       (_match, quote, assetPath) =>
         "url(" + quote + projectBasePath + "/" + assetPath + quote + ")"
     );
+
+    if (projectSlug === "chat-workspace-landing") {
+      content = content.replace(/(["'\x60])\/(terms|privacy)\/?\1/gi, (_match, quote, route) =>
+        quote + "#" + route + quote
+      );
+    }
 
     if (content !== before) {
       fs.writeFileSync(file, content, "utf8");
@@ -92,10 +96,15 @@ function rewritePreviewPaths(destination, projectBasePath) {
     }
   }
 
+  const analyticsStub = path.join(destination, "_vercel/insights/script.js");
+  fs.mkdirSync(path.dirname(analyticsStub), { recursive: true });
+  fs.writeFileSync(analyticsStub, "/* Analytics is intentionally disabled in the static gallery preview. */\nvoid 0;\n", "utf8");
+
   console.log(JSON.stringify({
     projectBasePath,
     rewrittenFiles,
-    analyticsScriptsRemoved: removedAnalytics
+    analyticsScriptsRemoved: removedAnalytics,
+    localAnalyticsStub: true
   }));
 }
 
@@ -131,9 +140,15 @@ for (const project of projects) {
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.cpSync(output, destination, { recursive: true });
-  rewritePreviewPaths(destination, basePath);
 
-  const lfsPointers = walkFiles(destination).filter(file => {
+  const sourcePublic = path.join(dir, "public");
+  if (fs.existsSync(sourcePublic)) {
+    fs.cpSync(sourcePublic, destination, { recursive: true, force: true });
+  }
+
+  rewritePreviewPaths(destination, basePath, project.slug);
+
+  const lfsPointers = walkFiles(destination).filter((file) => {
     const size = fs.statSync(file).size;
     if (size > 512 || size === 0) return false;
     try {
@@ -148,4 +163,5 @@ for (const project of projects) {
 
   console.log("Preview output: " + path.relative(root, destination));
 }
+
 console.log("All six complete projects produced static preview pages.");

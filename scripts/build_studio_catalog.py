@@ -120,7 +120,7 @@ def collect():
         if p.stem not in REACT: continue
         title,cat=REACT[p.stem]
         rel=p.relative_to(ROOT).as_posix()
-        preview='previews/react/index.html?id='+p.stem
+        preview='previews/react/'+p.stem+'/index.html'
         rows.append(entry('react-'+p.stem.lower(),title,cat,'مكوّن React أصلي مع مصدره وأصوله المرتبطة.', 'React Template Collection 31','react',rel,preview))
     for folder,item_id,title,cat,desc,preview_slug in PROJECTS:
         if folder.startswith('archive-05'): source=(EX/'archive-05-develop-music-player-templates')

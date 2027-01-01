@@ -1,0 +1,197 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { build } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+
+const root = process.cwd();
+const sourceRoot = path.join(root, "Templates/Extracted/archive-02-templates-31/src");
+const templatesDir = path.join(sourceRoot, "templates");
+const publicRoot = path.join(root, "Media-Template-Studio/public/previews/react");
+const sharedKit = path.join(sourceRoot, "kit.tsx");
+const sharedCss = path.join(sourceRoot, "index.css");
+const previewCss = path.join(root, "Media-Template-Studio/preview-app/preview.css");
+
+for (const file of [templatesDir, sharedKit, sharedCss, previewCss]) {
+  if (!fs.existsSync(file)) throw new Error("Required React preview source is missing: " + file);
+}
+
+function listFiles(directory) {
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => entry.name);
+}
+
+function collectReferencedAssets(source) {
+  const refs = new Set();
+  const expression = /(["'\x60])((?:t\d{2}|x)\/[^"'\x60]+)\1/g;
+  for (const match of source.matchAll(expression)) refs.add(match[2]);
+  return refs;
+}
+
+function copyReferencedAssets(source, workspace, templateName) {
+  const assetSource = path.join(sourceRoot, "assets");
+  const assetTarget = path.join(workspace, "src/assets");
+  const refs = collectReferencedAssets(fs.readFileSync(source, "utf8"));
+  let copied = 0;
+
+  for (const ref of refs) {
+    const dynamicAt = ref.indexOf("\${");
+    const cleanRef = dynamicAt >= 0 ? ref.slice(0, dynamicAt) : ref;
+    const folderName = path.dirname(cleanRef);
+    const filenamePrefix = path.basename(cleanRef);
+    const fromFolder = path.join(assetSource, folderName);
+
+    if (!fromFolder.startsWith(assetSource + path.sep) || !fs.existsSync(fromFolder)) {
+      throw new Error("Missing image folder for " + templateName + ": " + ref);
+    }
+
+    const candidates = dynamicAt >= 0
+      ? listFiles(fromFolder).filter((name) => name.startsWith(filenamePrefix) && path.extname(name).toLowerCase() === ".jpg")
+      : [filenamePrefix + ".jpg"];
+
+    if (!candidates.length) {
+      throw new Error("No matching image files for " + templateName + ": " + ref);
+    }
+
+    for (const filename of candidates) {
+      const input = path.join(fromFolder, filename);
+      const output = path.join(assetTarget, folderName, filename);
+      if (!fs.existsSync(input)) {
+        throw new Error("Missing referenced image for " + templateName + ": " + path.relative(root, input));
+      }
+      fs.mkdirSync(path.dirname(output), { recursive: true });
+      fs.copyFileSync(input, output);
+      copied++;
+    }
+  }
+
+  return copied;
+}
+
+function escapeInline(source, closingTag) {
+  return source.replace(new RegExp("<\\/" + closingTag, "gi"), "<\\/" + closingTag);
+}
+
+async function buildTemplate(sourceFile, templateName) {
+  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "media-template-" + templateName.toLowerCase() + "-"));
+  const output = path.join(publicRoot, templateName);
+  const componentFile = path.join(workspace, "src/templates", templateName + ".tsx");
+
+  try {
+    fs.mkdirSync(path.dirname(componentFile), { recursive: true });
+    fs.copyFileSync(sourceFile, componentFile);
+    fs.copyFileSync(sharedKit, path.join(workspace, "src/kit.tsx"));
+    fs.copyFileSync(sharedCss, path.join(workspace, "src/index.css"));
+    fs.copyFileSync(previewCss, path.join(workspace, "preview.css"));
+    const assetCount = copyReferencedAssets(sourceFile, workspace, templateName);
+
+    const entry = [
+      'import React from "react";',
+      'import { createRoot } from "react-dom/client";',
+      'import "./src/index.css";',
+      'import "./preview.css";',
+      'import Template from "./src/templates/' + templateName + '.tsx";',
+      'const root = document.getElementById("root");',
+      'if (!root) throw new Error("Preview root element is missing.");',
+      'createRoot(root).render(React.createElement(Template));',
+      'function fitCanvas() {',
+      '  const canvas = document.querySelector(".tpl");',
+      '  if (!canvas) return;',
+      '  canvas.style.transform = "none";',
+      '  canvas.style.transformOrigin = "top center";',
+      '  const width = canvas.offsetWidth || 1200;',
+      '  const height = canvas.offsetHeight || 900;',
+      '  const scale = Math.min(1, Math.max(0.35, (window.innerWidth - 24) / width));',
+      '  canvas.style.transform = "scale(" + scale + ")";',
+      '  canvas.style.marginBottom = (height * scale - height) + "px";',
+      '}',
+      'const observer = new MutationObserver(() => {',
+      '  if (document.querySelector(".tpl")) { fitCanvas(); observer.disconnect(); }',
+      '});',
+      'observer.observe(root, { childList: true, subtree: true });',
+      'window.addEventListener("resize", fitCanvas, { passive: true });'
+    ].join("\n");
+    fs.writeFileSync(path.join(workspace, "main.tsx"), entry, "utf8");
+    fs.mkdirSync(output, { recursive: true });
+
+    await build({
+      configFile: false,
+      root: workspace,
+      base: "./",
+      plugins: [react(), tailwindcss()],
+      build: {
+        outDir: output,
+        emptyOutDir: true,
+        cssCodeSplit: false,
+        assetsInlineLimit: 0,
+        lib: {
+          entry: path.join(workspace, "main.tsx"),
+          name: "TemplatePreview",
+          formats: ["iife"],
+          fileName: () => "preview.js"
+        },
+        rollupOptions: { output: { inlineDynamicImports: true } }
+      }
+    });
+
+    const jsPath = path.join(output, "preview.js");
+    if (!fs.existsSync(jsPath)) throw new Error("Missing compiled JavaScript for " + templateName);
+    const cssFiles = listFiles(output).filter((name) => name.endsWith(".css"));
+    const js = escapeInline(fs.readFileSync(jsPath, "utf8"), "script");
+    const css = cssFiles.map((name) => fs.readFileSync(path.join(output, name), "utf8")).join("\n");
+    const html = [
+      "<!doctype html>",
+      '<html lang="ar" dir="rtl"><head><meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<meta name="robots" content="noindex,nofollow">',
+      '<meta name="color-scheme" content="dark light">',
+      "<title>Template preview</title>",
+      "<style>" + escapeInline(css, "style") + "</style></head>",
+      '<body style="margin:0"><div id="root"></div>',
+      "<script>" + js + "</script></body></html>"
+    ].join("");
+    fs.writeFileSync(path.join(output, "index.html"), html, "utf8");
+
+    const assetFiles = fs.readdirSync(output, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .reduce((sum, entry) => sum + listTree(path.join(output, entry.name)), 0);
+    console.log(JSON.stringify({
+      template: templateName,
+      referencedImages: assetCount,
+      externalAssetFiles: assetFiles,
+      htmlBytes: Buffer.byteLength(html),
+      javascriptBytes: Buffer.byteLength(js),
+      cssBytes: Buffer.byteLength(css)
+    }));
+  } finally {
+    fs.rmSync(workspace, { recursive: true, force: true });
+  }
+}
+
+function listTree(directory) {
+  let count = 0;
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const full = path.join(directory, entry.name);
+    count += entry.isDirectory() ? listTree(full) : 1;
+  }
+  return count;
+}
+
+const templateFiles = fs.readdirSync(templatesDir)
+  .filter((name) => name.endsWith(".tsx"))
+  .sort();
+if (templateFiles.length !== 31) {
+  throw new Error("Expected 31 original React templates, found " + templateFiles.length);
+}
+
+fs.rmSync(publicRoot, { recursive: true, force: true });
+fs.mkdirSync(publicRoot, { recursive: true });
+
+for (const filename of templateFiles) {
+  const sourceFile = path.join(templatesDir, filename);
+  await buildTemplate(sourceFile, path.basename(filename, ".tsx"));
+}
+
+console.log("Built 31 independent, asset-scoped React template previews.");

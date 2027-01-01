@@ -147,7 +147,8 @@ def package_source(entry,zf):
     for p in sorted(source.rglob('*')):
         if not p.is_file() or any(part in skip for part in p.relative_to(source).parts): continue
         rel=p.relative_to(source).as_posix()
-        if rel in {'AGENTS.md','CLAUDE.md'} or rel.startswith('.figma/'): continue
+        if rel in {'AGENTS.md','CLAUDE.md'}: continue
+        if rel.startswith('.figma/') and rel != '.figma/make/site.json': continue
         zf.write(p,'project/'+rel)
 
 def package_html(entry,zf):
@@ -165,10 +166,25 @@ def package_react(entry,zf):
     add_file(zf,base/'index.css','src/index.css')
     text=source.read_text('utf-8',errors='replace')
     refs=set(re.findall(r'[\"\']((?:t\d{2}|x)/[^\"\']+)[\"\']',text))
-    for ref in sorted(refs):
-        add_file(zf,base/'assets'/(ref+'.jpg'),'src/assets/'+ref+'.jpg')
-    zf.writestr('README.md','Original React component package. Source component and referenced image assets are kept together.\n')
-    zf.writestr('package.json',json.dumps({'name':'joseph-mr-template-component','private':True,'type':'module','dependencies':{'react':'19.2.0','react-dom':'19.2.0','lucide-react':'^0.577.0'}},indent=2))
+    asset_dirs={ref.split('/')[0] for ref in refs}
+    for directory in sorted(asset_dirs):
+        folder=base/'assets'/directory
+        if folder.exists():
+            for asset in sorted(folder.glob('*.jpg')):
+                add_file(zf,asset,'src/assets/'+directory+'/'+asset.name)
+    key=source.stem
+    zf.writestr('src/main.tsx',
+        'import React from \"react\";\\nimport { createRoot } from \"react-dom/client\";\\n'
+        'import \"./index.css\";\\nimport Template from \"./templates/'+key+'.tsx\";\\n'
+        'createRoot(document.getElementById(\"root\")!).render(<Template />);\\n')
+    zf.writestr('index.html','<!doctype html><html><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>'+entry['title']+'</title></head><body style=\"margin:0\"><div id=\"root\"></div><script type=\"module\" src=\"/src/main.tsx\"></script></body></html>')
+    zf.writestr('vite.config.js','import { defineConfig } from \"vite\";\\nimport react from \"@vitejs/plugin-react\";\\nimport tailwindcss from \"@tailwindcss/vite\";\\nexport default defineConfig({plugins:[react(),tailwindcss()],base:\"./\"});\\n')
+    pkg={'name':'joseph-mr-'+entry['id'],'private':True,'version':'1.0.0','type':'module',
+      'scripts':{'dev':'vite','build':'vite build','preview':'vite preview'},
+      'dependencies':{'react':'19.2.0','react-dom':'19.2.0','lucide-react':'^0.577.0'},
+      'devDependencies':{'vite':'^7.3.1','@vitejs/plugin-react':'^5.1.1','@tailwindcss/vite':'^4.1.17','tailwindcss':'^4.1.17','typescript':'^5.9.3'}}
+    zf.writestr('package.json',json.dumps(pkg,ensure_ascii=False,indent=2))
+    zf.writestr('README.md','# '+entry['title']+'\\n\\nIsolated React template package.\\n\\nInstall dependencies with npm install, then run npm run dev or npm run build.\\n')
 
 def build_packages(rows):
     for item in rows:

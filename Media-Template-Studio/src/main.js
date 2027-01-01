@@ -5,6 +5,10 @@ const $ = (selector) => document.querySelector(selector);
 const grid = $("#template-grid");
 const categoryList = $("#category-list");
 const search = $("#search-input");
+const previewOpen = $("#preview-open");
+const previewLoading = $("#preview-loading");
+const previewFallbackImage = $("#preview-fallback-image");
+const previewSourceMessage = $("#preview-source-message");
 const selected = new Set();
 const categoryNames = {
   productivity:"الإنتاجية", music:"مشغلات موسيقى", video:"مشغلات فيديو",
@@ -16,6 +20,8 @@ let category = "all";
 let view = "grid";
 let current = null;
 let toastTimer = 0;
+let previewSequence = 0;
+let previewTimer = 0;
 
 function showToast(message, error = false) {
   const node = $("#toast");
@@ -127,30 +133,82 @@ function toggleSelect(id) {
   renderGrid();
 }
 
-function selectTemplate(item) {
+function showPreviewFailure(message, item) {
+  const frame = $("#preview-frame");
+  const source = $("#preview-source");
+  previewLoading.hidden = true;
+  frame.hidden = true;
+  source.hidden = false;
+  previewSourceMessage.textContent = message;
+  if (item && item.screenshot) {
+    previewFallbackImage.src = new URL(item.screenshot, document.baseURI).href;
+    previewFallbackImage.hidden = false;
+  } else {
+    previewFallbackImage.removeAttribute("src");
+    previewFallbackImage.hidden = true;
+  }
+}
+
+async function selectTemplate(item) {
   current = item;
+  const sequence = ++previewSequence;
+  window.clearTimeout(previewTimer);
+  const frame = $("#preview-frame");
+  frame.onload = null;
+  frame.onerror = null;
+  frame.removeAttribute("src");
+  frame.hidden = true;
+
   $("#preview-title").textContent = item.title;
-  $("#preview-description").textContent = item.description;
+  $("#preview-description").textContent = item.description || "واجهة مستقلة من مجموعة القوالب.";
   $("#preview-index").textContent = String(catalog.findIndex((entry) => entry.id === item.id) + 1).padStart(2, "0") + " / " + catalog.length;
   $("#preview-category").textContent = item.categoryLabelAr;
-  $("#preview-type").textContent = item.kind === "html" ? "HTML مستقل" : item.kind === "react" ? "مكوّن React" : item.kind === "project" ? "مشروع كامل" : "ملفات مصدر";
+  $("#preview-type").textContent = item.kind === "html" ? "HTML مستقل" : item.kind === "react" ? "مكوّن React معزول" : item.kind === "project" ? "مشروع كامل" : "ملفات مصدر";
 
-  const frame = $("#preview-frame");
-  const empty = $("#preview-empty");
-  const source = $("#preview-source");
-  frame.hidden = true;
-  empty.hidden = true;
-  source.hidden = true;
+  $("#preview-empty").hidden = true;
+  $("#preview-source").hidden = true;
+  previewLoading.hidden = true;
+  previewFallbackImage.hidden = true;
+  previewFallbackImage.removeAttribute("src");
 
   if (item.preview) {
-    frame.src = new URL(item.preview, document.baseURI).href;
-    frame.hidden = false;
+    const previewUrl = new URL(item.preview, document.baseURI);
+    previewOpen.href = previewUrl.href;
+    previewOpen.hidden = false;
+    previewLoading.hidden = false;
+    try {
+      const response = await fetch(previewUrl.href, { method: "HEAD", cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      if (sequence !== previewSequence) return;
+      frame.onload = () => {
+        if (sequence !== previewSequence) return;
+        window.clearTimeout(previewTimer);
+        previewLoading.hidden = true;
+      };
+      frame.onerror = () => {
+        if (sequence === previewSequence) {
+          showPreviewFailure("تعذّر فتح المعاينة الحية. لقطة الصفحة الفعلية متاحة للمراجعة، ويمكنك فتح الصفحة في تبويب مستقل.", item);
+        }
+      };
+      frame.hidden = false;
+      frame.src = previewUrl.href;
+      previewTimer = window.setTimeout(() => {
+        if (sequence === previewSequence && !previewLoading.hidden) {
+          showPreviewFailure("المعاينة لم تستجب خلال المهلة المحددة. لقطة المعاينة الفعلية متاحة بالأسفل.", item);
+        }
+      }, 18000);
+    } catch (error) {
+      if (sequence === previewSequence) {
+        showPreviewFailure("صفحة المعاينة غير متاحة حاليًا (" + (error.message || "خطأ اتصال") + ").", item);
+      }
+    }
   } else {
-    source.hidden = false;
-    source.textContent = "المشروع موجود في المستودع، لكن صفحة معاينة مستقلة لم تُجهّز له بعد. حزمة المصدر متاحة عند اكتمال تجهيزها.";
+    previewOpen.hidden = true;
+    showPreviewFailure("لا يوجد مسار معاينة لهذا العنصر. حزمة المصدر متاحة للتنزيل.", item);
   }
 
   $("#preview-select").disabled = false;
+  $("#preview-select").textContent = selected.has(item.id) ? "إلغاء التحديد" : "تحديد";
   $("#preview-select").onclick = () => toggleSelect(item.id);
 
   const download = $("#download-one");
@@ -160,7 +218,7 @@ function selectTemplate(item) {
 
   const sourceLink = $("#source-link");
   if (item.source) {
-    sourceLink.href = "https://github.com/yousefrashadeltoor-svg/Media-player-parts/tree/media-template-studio/" + encodeURI(item.source);
+    sourceLink.href = "https://github.com/yousefrashadeltoor-svg/Media-player-parts/tree/media-template-studio/" + item.source.split("/").map(encodeURIComponent).join("/");
     sourceLink.hidden = false;
   } else {
     sourceLink.hidden = true;
@@ -243,13 +301,13 @@ function setCategory(next) {
 
 async function start() {
   try {
-    const response = await fetch("./catalog.json");
+    const response = await fetch("./catalog.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Catalog is missing");
     catalog = await response.json();
     setupEvents();
     renderCategories();
     renderGrid();
-    const firstPreview = catalog.find((item) => item.kind !== "source-project" && item.preview);
+    const firstPreview = catalog.find((item) => item.preview);
     if (firstPreview) selectTemplate(firstPreview);
   } catch (error) {
     grid.innerHTML = '<div class="loading-state">فشل تحميل فهرس القوالب: ' + safeText(error.message) + '</div>';

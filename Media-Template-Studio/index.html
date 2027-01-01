@@ -14,8 +14,9 @@
         <span class="brand-mark">M</span>
         <span class="brand-copy"><strong>MEDIA TEMPLATE STUDIO</strong><small>معرض واجهات الوسائط والقوالب</small></span>
       </a>
-      <div class="top-meta"><span class="live-dot"></span><span>مكتبة محلية · بدون خدمات خارجية مطلوبة للمعرض</span></div>
+      <div class="top-meta"><span class="live-dot"></span><span>معاينات فعلية · تنزيلات مستقلة · دليل منظم</span></div>
       <div class="top-actions">
+        <a class="button button-quiet" href="./docs/REPOSITORY_MAP.md" target="_blank" rel="noopener">دليل المستودع</a>
         <button class="button button-quiet" id="select-all">تحديد المعروض</button>
         <button class="button button-primary" id="bulk-download" disabled>تحميل المحدد <span id="selected-count">0</span></button>
       </div>
@@ -56,13 +57,14 @@
         <div class="preview-topline"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-title">اختار قالب للمعاينة</h2></div><span class="preview-index" id="preview-index">—</span></div>
         <div class="preview-caption" id="preview-description">المعاينة بتعرض القالب نفسه، من غير ما نحشره داخل واجهة تجريبية مختلفة.</div>
         <div class="preview-stage" id="preview-stage">
-          <iframe id="preview-frame" title="معاينة القالب" sandbox="allow-scripts allow-forms allow-downloads" loading="lazy" hidden></iframe>
+          <div id="preview-loading" class="preview-loading" hidden><span class="spinner"></span><span>تحميل المعاينة والتحقق من الصفحة...</span></div>
+          <iframe id="preview-frame" title="معاينة القالب" sandbox="allow-scripts allow-forms allow-downloads" referrerpolicy="no-referrer" loading="eager" hidden></iframe>
           <div id="preview-empty" class="preview-empty"><span class="preview-symbol">M</span><strong>المعاينة الحية</strong><p>اختار قالب من القائمة عشان يظهر هنا.</p></div>
-          <div id="preview-source" class="preview-source" hidden>المصدر متاح للتنزيل، والمعاينة المرئية لهذا المشروع لم تُبنَ بعد.</div>
+          <div id="preview-source" class="preview-source" hidden><img id="preview-fallback-image" alt="لقطة فعلية من المعاينة" hidden><span id="preview-source-message"></span></div>
         </div>
         <div class="preview-meta">
           <div class="preview-tags"><span id="preview-category">—</span><span id="preview-type">—</span></div>
-          <div class="preview-actions"><button class="button button-quiet" id="preview-select" disabled>تحديد</button><a class="button button-quiet" id="source-link" href="#" target="_blank" rel="noopener" hidden>ملفات المصدر</a><a class="button button-primary" id="download-one" href="#" download aria-disabled="true">تحميل القالب <span>↓</span></a></div>
+          <div class="preview-actions"><button class="button button-quiet" id="preview-select" disabled>تحديد</button><a class="button button-quiet" id="preview-open" href="#" target="_blank" rel="noopener" hidden>فتح المعاينة</a><a class="button button-quiet" id="source-link" href="#" target="_blank" rel="noopener" hidden>ملفات المصدر</a><a class="button button-primary" id="download-one" href="#" download aria-disabled="true">تحميل القالب <span>↓</span></a></div>
         </div>
         <div class="preview-footnote"><span class="live-dot"></span><span>المعاينة بتفتح ملفات القالب الأصلية مباشرة في مساحة مستقلة.</span></div>
       </section>

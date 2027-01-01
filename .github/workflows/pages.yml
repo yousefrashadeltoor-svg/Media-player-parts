@@ -1,4 +1,4 @@
-name: Build and deploy Media Template Studio
+name: Build Media Template Studio gallery
 
 on:
   push:
@@ -8,175 +8,94 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: media-template-studio-pages-final
+  group: media-template-studio-build
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  build-gallery:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+    timeout-minutes: 90
     steps:
-      - name: Checkout template collection
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: media-template-studio
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-
+          python-version: '3.12'
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
-
-      - name: Install screenshot tooling
-        run: npm install
-
-      - name: Install Playwright Chromium
+          node-version: '22'
+      - name: Install Playwright tooling
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
         run: npx playwright install --with-deps chromium
-
-      - name: Stage original React template sources for isolated preview
-        shell: bash
+      - name: Stage React component source
         run: |
           mkdir -p Media-Template-Studio/preview-app/src
           cp -a Templates/Extracted/archive-02-templates-31/src/templates Media-Template-Studio/preview-app/src/
           cp -a Templates/Extracted/archive-02-templates-31/src/assets Media-Template-Studio/preview-app/src/
           cp Templates/Extracted/archive-02-templates-31/src/kit.tsx Media-Template-Studio/preview-app/src/kit.tsx
           cp Templates/Extracted/archive-02-templates-31/src/index.css Media-Template-Studio/preview-app/src/index.css
-
-      - name: Build isolated React template preview app
+      - name: Build React sandbox preview bundle
         working-directory: Media-Template-Studio/preview-app
         run: |
-          npm install
+          npm install --no-audit --no-fund
           npm run build
-
-      - name: Prepare standalone source previews
-        shell: bash
+      - name: Inline React bundle into sandbox-safe HTML
+        run: node scripts/inline_react_preview.mjs
+      - name: Copy standalone HTML template sources
         run: |
           mkdir -p Media-Template-Studio/public/Templates/Extracted
           cp -a Templates/Extracted/archive-01-templates-30 Media-Template-Studio/public/Templates/Extracted/
           cp -a Templates/Extracted/archive-03-cineframe-12-video-players Media-Template-Studio/public/Templates/Extracted/
           cp -a Templates/Extracted/archive-04-frame-10-video-players Media-Template-Studio/public/Templates/Extracted/
           cp -f assets/joseph-mr.jpg Media-Template-Studio/public/joseph-mr.jpg
-
-      - name: Generate the full catalog
+          touch Media-Template-Studio/public/.nojekyll
+      - name: Generate catalog metadata
         run: python scripts/build_studio_catalog.py --catalog-only
-
-      - name: Start local server for real previews
-        shell: bash
+      - name: Build static previews for all six complete projects
+        run: node scripts/build_project_previews.mjs
+      - name: Start local preview server
         run: |
           python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
           echo $! > /tmp/media-gallery-http.pid
-          for i in {1..25}; do
-            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then
-              exit 0
-            fi
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then exit 0; fi
             sleep 1
           done
           cat /tmp/media-gallery-http.log
           exit 1
-
-      - name: Capture actual template screenshots
+      - name: Render and verify every catalog preview
         run: node Media-Template-Studio/capture-screenshots.mjs
-
       - name: Stop local preview server
         if: always()
-        run: |
-          if [ -f /tmp/media-gallery-http.pid ]; then
-            kill "$(cat /tmp/media-gallery-http.pid)" || true
-          fi
-
-      - name: Build individual template packages
+        run: if [ -f /tmp/media-gallery-http.pid ]; then kill "$(cat /tmp/media-gallery-http.pid)" || true; fi
+      - name: Build individual downloads
         run: python scripts/build_studio_catalog.py --packages-only
-
-      - name: Build the original Media Template Studio gallery
+      - name: Validate all routes, screenshots and ZIP files
+        run: python scripts/check_gallery_integrity.py
+      - name: Build the gallery
         working-directory: Media-Template-Studio
         run: |
-          npm install
+          npm install --no-audit --no-fund
           npm run build
-
-      - name: Verify catalog, screenshots and downloads
-        shell: bash
-        run: |
-          python - <<'PY'
-          import json, pathlib, sys
-          root = pathlib.Path("Media-Template-Studio")
-          catalog = json.loads((root / "public/catalog.json").read_text("utf-8"))
-          items = catalog
-          missing = []
-          for item in items:
-              if not item.get("download") or not (root / "public" / item["download"]).exists():
-                  missing.append((item["id"], "download", item.get("download")))
-              if not item.get("screenshot") or not (root / "public" / item["screenshot"]).exists():
-                  missing.append((item["id"], "screenshot", item.get("screenshot")))
-          packages = list((root / "public/downloads").glob("*.zip"))
-          images = list((root / "public/screenshots").glob("*.png")) + list((root / "public/screenshots").glob("*.svg"))
-          built = (root / "dist/index.html").exists()
-          print(json.dumps({
-              "catalog_entries": len(items),
-              "download_packages": len(packages),
-              "preview_images_and_covers": len(images),
-              "missing": missing,
-              "gallery_built": built
-          }, ensure_ascii=False, indent=2))
-          report_path = root / "SCREENSHOT_REPORT.json"
-          if report_path.exists():
-              report = json.loads(report_path.read_text("utf-8"))
-              for item in items:
-                  expected = "cover-created" if item.get("kind") == "source-project" else "captured"
-                  if item.get("screenshotStatus") != expected:
-                      missing.append((item["id"], "screenshotStatus", item.get("screenshotStatus")))
-              if report.get("previewFailures", 0) != 0:
-                  missing.append(("screenshot-report", "previewFailures", report.get("previewFailures")))
-          else:
-              missing.append(("screenshot-report", "missing", str(report_path)))
-          print(json.dumps({
-              "catalog_entries": len(items),
-              "download_packages": len(packages),
-              "preview_images_and_covers": len(images),
-              "missing": missing,
-              "gallery_built": built
-          }, ensure_ascii=False, indent=2))
-          if missing or len(packages) != len(items) or len(images) < len(items) or not built:
-              sys.exit(1)
-          PY
-
-      - name: Upload screenshot audit report
+          test -s dist/index.html
+      - name: Upload preview audit
         uses: actions/upload-artifact@v4
         with:
-          name: template-screenshot-audit
+          name: media-template-studio-preview-audit
           path: Media-Template-Studio/SCREENSHOT_REPORT.json
           if-no-files-found: error
           retention-days: 30
-
-      - name: Upload built site as a downloadable artifact
+      - name: Upload verified site
         uses: actions/upload-artifact@v4
         with:
           name: media-template-studio-site
           path: Media-Template-Studio/dist
           if-no-files-found: error
           retention-days: 30
-
-      - name: Prepare GitHub Pages deployment artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: Media-Template-Studio/dist
-
-      - name: Enable and configure GitHub Pages
-        uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4

@@ -201,8 +201,28 @@ async function buildTemplate(sourceFile, templateName) {
     const jsRelative = path.relative(output, jsPath).split(path.sep).join("/");
     const htmlPath = path.join(output, "index.html");
     const builtHtml = fs.readFileSync(htmlPath, "utf8");
-    const scriptSources = [...builtHtml.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>\\s*<\\/script>/gi)]
-      .map((match) => match[1]);
+    const scriptSources = [];
+    let searchFrom = 0;
+    while (true) {
+      const tagStart = builtHtml.indexOf("<script", searchFrom);
+      if (tagStart < 0) break;
+      const tagEnd = builtHtml.indexOf(">", tagStart);
+      if (tagEnd < 0) break;
+      const openingTag = builtHtml.slice(tagStart, tagEnd + 1);
+      const sourceMarker = openingTag.indexOf("src=");
+      if (sourceMarker >= 0) {
+        let valueStart = sourceMarker + 4;
+        while (/\\s/.test(openingTag[valueStart] || "")) valueStart++;
+        const quote = openingTag[valueStart];
+        if (quote === '"' || quote === "'") {
+          const valueEnd = openingTag.indexOf(quote, valueStart + 1);
+          if (valueEnd > valueStart) {
+            scriptSources.push(openingTag.slice(valueStart + 1, valueEnd));
+          }
+        }
+      }
+      searchFrom = tagEnd + 1;
+    }
     if (scriptSources.length !== 1) {
       throw new Error("Expected one external script reference for " + templateName + ", found " + scriptSources.length);
     }
@@ -215,7 +235,9 @@ async function buildTemplate(sourceFile, templateName) {
     const cssFiles = walkFiles(output).filter((file) => file.endsWith(".css"));
     const cssBytes = cssFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
     const processShim = '<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" }, browser: true };</script>';
-    const html = builtHtml.replace(/<\\/head>/i, processShim + "</head>");
+    const headClose = builtHtml.toLowerCase().indexOf("</head>");
+    if (headClose < 0) throw new Error("Preview HTML has no closing head element: " + templateName);
+    const html = builtHtml.slice(0, headClose) + processShim + builtHtml.slice(headClose);
     if (html === builtHtml || !html.includes(jsRelative)) {
       throw new Error("Preview runtime shim or JavaScript reference is missing for " + templateName);
     }

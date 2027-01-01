@@ -32,6 +32,41 @@ function walkFiles(directory) {
   return files;
 }
 
+
+function collectLocalTemplateModules(entryFile) {
+  const collected = new Set();
+
+  function visit(file) {
+    const resolved = path.resolve(file);
+    if (!resolved.startsWith(templatesDir + path.sep) || !fs.existsSync(resolved) || collected.has(resolved)) {
+      return;
+    }
+
+    collected.add(resolved);
+    const source = fs.readFileSync(resolved, "utf8");
+    const imports = /(?:import|export)\s+(?:[\s\S]*?\s+from\s*)?["'](\.{1,2}\/[^"']+)["']/g;
+
+    for (const match of source.matchAll(imports)) {
+      const basePath = path.resolve(path.dirname(resolved), match[1]);
+      const candidates = [
+        basePath + ".tsx",
+        basePath + ".ts",
+        path.join(basePath, "index.tsx"),
+        path.join(basePath, "index.ts")
+      ];
+      const dependency = candidates.find((candidate) =>
+        candidate.startsWith(templatesDir + path.sep) &&
+        fs.existsSync(candidate) &&
+        fs.statSync(candidate).isFile()
+      );
+      if (dependency) visit(dependency);
+    }
+  }
+
+  visit(entryFile);
+  return [...collected];
+}
+
 function collectReferencedAssets(source) {
   const refs = new Set();
   const expression = /(["'\x60])((?:t\d{2}|x)\/[^"'\x60]+)\1/g;
@@ -91,11 +126,20 @@ async function buildTemplate(sourceFile, templateName) {
 
   try {
     fs.mkdirSync(path.dirname(componentFile), { recursive: true });
-    fs.copyFileSync(sourceFile, componentFile);
+    const componentFiles = collectLocalTemplateModules(sourceFile);
+    for (const file of componentFiles) {
+      const relative = path.relative(templatesDir, file);
+      const target = path.join(workspace, "src/templates", relative);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.copyFileSync(file, target);
+    }
     fs.copyFileSync(sharedKit, path.join(workspace, "src/kit.tsx"));
     fs.copyFileSync(sharedCss, path.join(workspace, "src/index.css"));
     fs.copyFileSync(previewCss, path.join(workspace, "preview.css"));
-    const assetCount = copyReferencedAssets(sourceFile, workspace, templateName);
+    const assetCount = componentFiles.reduce(
+      (total, file) => total + copyReferencedAssets(file, workspace, templateName),
+      0
+    );
 
     const entry = [
       'import React from "react";',

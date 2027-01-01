@@ -146,6 +146,8 @@ def write_catalog(rows):
         old=prior.get(item['id'],{})
         item['screenshot']=old.get('screenshot',item.get('screenshot',''))
         if old.get('screenshotStatus'): item['screenshotStatus']=old['screenshotStatus']
+        if old.get('previewStatus'): item['previewStatus']=old['previewStatus']
+        if old.get('previewWarnings'): item['previewWarnings']=old['previewWarnings']
     DOWNLOADS.mkdir(parents=True,exist_ok=True)
     SCREENSHOTS.mkdir(parents=True,exist_ok=True)
     (PUBLIC/'previews').mkdir(parents=True,exist_ok=True)
@@ -214,7 +216,7 @@ def package_react(entry,zf):
         '@tailwindcss/vite':'^4.1.17','tailwindcss':'^4.1.17','typescript':'^5.9.3'}
     }
     zf.writestr('package.json',json.dumps(pkg,ensure_ascii=False,indent=2))
-    zf.writestr('README.md',
+    zf.writestr('source/README.md',
       '# '+entry['title']+'\n\n'+entry['description']+
       '\n\n## Contents\n- Original TSX component\n- Shared component kit and stylesheet\n'
       '- Referenced local image assets\n- Vite entry point and configuration\n\n'

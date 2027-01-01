@@ -28,6 +28,9 @@ for (let i = 0; i < catalog.length; i++) {
   const item = catalog[i];
   const url = getUrl(item);
   const page = await context.newPage();
+  await page.route("**/_vercel/insights/script.js", route =>
+    route.fulfill({ status: 200, contentType: "application/javascript", body: "/* static Pages preview: analytics disabled */" })
+  );
   const pageErrors = [];
   const consoleErrors = [];
   const localErrors = [];

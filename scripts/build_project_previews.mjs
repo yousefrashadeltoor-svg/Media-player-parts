@@ -37,14 +37,13 @@ function walkFiles(directory) {
 }
 
 function rewritePreviewPaths(destination, projectBasePath) {
-  const textExtensions = new Set([".html", ".css"]);
+  const textExtensions = new Set([".html", ".css", ".js", ".mjs"]);
   let rewrittenFiles = 0;
   let removedAnalytics = 0;
 
   for (const file of walkFiles(destination)) {
     const extension = path.extname(file).toLowerCase();
     if (!textExtensions.has(extension)) continue;
-
     let content = fs.readFileSync(file, "utf8");
     const before = content;
 
@@ -65,6 +64,19 @@ function rewritePreviewPaths(destination, projectBasePath) {
           /<head\b[^>]*>/i,
           match => match + '<base href="' + projectBasePath + '/">'
         );
+      }
+    }
+
+    if (extension === ".js" || extension === ".mjs") {
+      content = content.replace(
+        /(["'\x60])\/(?!\/|Media-player-parts\/)([^"'\x60\s)]+)\1/g,
+        (_match, quote, assetPath) =>
+          quote + projectBasePath + "/" + assetPath + quote
+      );
+      if (projectBasePath.includes("chat-workspace-landing")) {
+        content = content
+          .replace(/(["'\x60])\/privacy\1/g, (_match, quote) => quote + "#privacy" + quote)
+          .replace(/(["'\x60])\/terms\1/g, (_match, quote) => quote + "#terms" + quote);
       }
     }
 

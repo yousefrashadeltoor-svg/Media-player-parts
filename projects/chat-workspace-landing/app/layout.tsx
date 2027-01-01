@@ -38,7 +38,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`font-sans antialiased ${plusJakartaSans.className}`}>
         {children}
-        <Analytics />
+        {process.env.GALLERY_STATIC_EXPORT !== "1" && <Analytics />}
       </body>
     </html>
   )

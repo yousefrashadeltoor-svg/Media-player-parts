@@ -17,16 +17,19 @@
 | [مكونات مجلدات المشروعات — <code>project-folder/</code>](./project-folder/) | مكونات مرئية وتفاعلية مستقلة تستدعيها صفحات التطبيق.    |
 | [عناصر واجهة المستخدم — <code>ui/</code>](./ui/)                            | عناصر واجهة أساسية، مثل الأزرار والقوائم وعناصر التحكم. |
 
+## 🧭 ملفات الدليل والتنقل / Navigation documents
+
+- [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)
+- [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)
+
 ## 📄 الملفات / Files
 
-| الملف بالعربية — الاسم التقني                                                                          | النوع                        |      الحجم | الوظيفة                                                  |
-| ------------------------------------------------------------------------------------------------------ | ---------------------------- | ---------: | -------------------------------------------------------- |
-| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                  | مستند Markdown               | 1,439 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
-| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                              | مستند Markdown               | 1,932 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
-| [ملف مكوّن React وTypeScript / TSX — ملف — <code>fullpage-loader.tsx</code>](./fullpage-loader.tsx)     | مكوّن React وTypeScript / TSX | 3,699 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
-| [ملف مكوّن React وTypeScript / TSX — مشروع — <code>new-project-slot.tsx</code>](./new-project-slot.tsx) | مكوّن React وTypeScript / TSX | 3,854 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
-| [ملف مكوّن React وTypeScript / TSX — ملف — <code>sidebar.tsx</code>](./sidebar.tsx)                     | مكوّن React وTypeScript / TSX | 8,664 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
-| [ملف مكوّن React وTypeScript / TSX — ملف — <code>theme-provider.tsx</code>](./theme-provider.tsx)       | مكوّن React وTypeScript / TSX |   292 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| الملف بالعربية — الاسم التقني                                                                                     | النوع                        |      الحجم | الوظيفة                                  |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------: | ---------------------------------------- |
+| [ملف مكوّن React وTypeScript / TSX — عنصر تقني غير مصنف — <code>fullpage-loader.tsx</code>](./fullpage-loader.tsx) | مكوّن React وTypeScript / TSX | 3,699 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React. |
+| [ملف مكوّن React وTypeScript / TSX — مشروع — <code>new-project-slot.tsx</code>](./new-project-slot.tsx)            | مكوّن React وTypeScript / TSX | 3,854 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React. |
+| [ملف مكوّن React وTypeScript / TSX — عنصر تقني غير مصنف — <code>sidebar.tsx</code>](./sidebar.tsx)                 | مكوّن React وTypeScript / TSX | 8,664 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React. |
+| [ملف مكوّن React وTypeScript / TSX — عنصر تقني غير مصنف — <code>theme-provider.tsx</code>](./theme-provider.tsx)   | مكوّن React وTypeScript / TSX |   292 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React. |
 
 ## 🧠 طريقة قراءة الفهرس / How to read
 

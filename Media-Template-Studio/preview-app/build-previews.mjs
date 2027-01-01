@@ -115,10 +115,6 @@ function copyReferencedAssets(source, workspace, templateName) {
   return copied;
 }
 
-function escapeInline(source, closingTag) {
-  return source.replace(new RegExp("<\\/" + closingTag, "gi"), "<\\/" + closingTag);
-}
-
 async function buildTemplate(sourceFile, templateName) {
   const workspace = fs.mkdtempSync(path.join(path.dirname(previewCss), ".build-" + templateName.toLowerCase() + "-"));
   const output = path.join(publicRoot, templateName);
@@ -202,20 +198,29 @@ async function buildTemplate(sourceFile, templateName) {
       throw new Error("Expected one bundled JavaScript file for " + templateName + ", found " + jsFiles.length);
     }
     const jsPath = jsFiles[0];
-    const js = escapeInline(fs.readFileSync(jsPath, "utf8"), "script");
-    const cssFiles = walkFiles(output).filter((file) => file.endsWith(".css"));
-    const cssBytes = cssFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
+    const jsRelative = path.relative(output, jsPath).split(path.sep).join("/");
     const htmlPath = path.join(output, "index.html");
     const builtHtml = fs.readFileSync(htmlPath, "utf8");
-    const scriptTag = /<script\b[^>]*\bsrc=["'][^"']+\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/i;
-    if (!scriptTag.test(builtHtml)) throw new Error("Built HTML does not reference its JavaScript bundle: " + templateName);
+    const scriptSources = [...builtHtml.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>\\s*<\\/script>/gi)]
+      .map((match) => match[1]);
+    if (scriptSources.length !== 1) {
+      throw new Error("Expected one external script reference for " + templateName + ", found " + scriptSources.length);
+    }
+    const resolvedScript = path.resolve(output, scriptSources[0]);
+    if (resolvedScript !== path.resolve(jsPath) || !fs.existsSync(resolvedScript)) {
+      throw new Error("Built HTML JavaScript path does not match the emitted bundle for " + templateName +
+        ": " + scriptSources[0]);
+    }
+
+    const cssFiles = walkFiles(output).filter((file) => file.endsWith(".css"));
+    const cssBytes = cssFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
     const processShim = '<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" }, browser: true };</script>';
-    const html = builtHtml.replace(
-      scriptTag,
-      processShim + "<script type=\"module\">" + js + "</script>"
-    );
+    const html = builtHtml.replace(/<\\/head>/i, processShim + "</head>");
+    if (html === builtHtml || !html.includes(jsRelative)) {
+      throw new Error("Preview runtime shim or JavaScript reference is missing for " + templateName);
+    }
     fs.writeFileSync(htmlPath, html, "utf8");
-    fs.unlinkSync(jsPath);
+
 
 
     const assetFiles = walkFiles(output).filter((file) => path.relative(output, file).split(path.sep)[0] === "assets").length;

@@ -121,7 +121,15 @@ for (let i = 0; i < catalog.length; i++) {
     const visible = await page.locator("body").evaluate(body => {
       const rect = body.getBoundingClientRect();
       const textLength = (body.innerText || "").trim().length;
-      return body.children.length > 0 && rect.width > 0 && rect.height > 80 && textLength > 20;
+      const media = [...body.querySelectorAll("img,video,canvas,svg,[role=img]")].some(element => {
+        const box = element.getBoundingClientRect();
+        if (box.width < 24 || box.height < 24) return false;
+        if (element instanceof HTMLImageElement) return element.complete && element.naturalWidth > 0;
+        if (element instanceof HTMLVideoElement) return element.readyState >= 2;
+        return true;
+      });
+      return body.children.length > 0 && rect.width > 0 && rect.height > 80 &&
+        (textLength > 20 || media);
     });
     if (!visible) throw new Error("Preview is visually empty or did not recover after hydration.");
 

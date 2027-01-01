@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 export function FooterLinks() {
-  const isStaticGalleryPreview = process.env.GALLERY_STATIC_EXPORT === "1"
+  const isStaticGalleryPreview = Boolean(process.env.NEXT_PUBLIC_GALLERY_BASE_PATH)
 
   return (
     <footer className="flex flex-col items-center justify-center gap-2 text-xs text-white/60">

@@ -31,7 +31,7 @@ for (const project of projects) {
   if (!fs.existsSync(path.join(dir, "package.json"))) throw new Error("Missing project manifest: " + project.path);
   const basePath = base + "/previews/projects/" + project.slug;
   console.log("\n=== Building project preview: " + project.slug + " ===");
-  run("npm", ["install", "--no-audit", "--no-fund"], dir, {});
+  run("npm", ["install", "--no-audit", "--no-fund", "--legacy-peer-deps"], dir, {});
   if (project.kind === "next") {
     run("npm", ["run", "build", "--", "--webpack"], dir, {
       GALLERY_STATIC_EXPORT: "1",

@@ -49,9 +49,10 @@ function rewritePreviewPaths(destination, projectBasePath, projectSlug) {
     let content = fs.readFileSync(file, "utf8");
     const before = content;
 
+    const analyticsScriptPattern = new RegExp("([\"'])/_vercel/insights/script[.]js([^\"']*)[\"']", "gi");
     content = content.replace(
-      /(["'])\/_vercel\/insights\/script\.js([^"']*)\1/gi,
-      ""
+      analyticsScriptPattern,
+      (_match, quote, suffix) => quote + projectBasePath + "/_vercel/insights/script.js" + suffix + quote
     );
     if (content !== before) removedAnalytics++;
 

@@ -1,0 +1,238 @@
+{
+  "generated_by": "scripts/prepare_repository.py",
+  "excluded_invalid_archive": "develop-use-player-application.zip.  لا تستخدمه هذا غير صالح",
+  "archives_found": 6,
+  "archives_extracted": 6,
+  "archives_blocked": 0,
+  "total_expanded_bytes": 30147409,
+  "archives": [
+    {
+      "index": 1,
+      "source": "H3/templates-30.zip",
+      "bytes": 3698535,
+      "sha256": "e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125",
+      "status": "extracted",
+      "files": 31,
+      "expanded_bytes": 5593210,
+      "extensions": {
+        ".html": 31
+      },
+      "entrypoints": [
+        "index.html"
+      ],
+      "directories": [],
+      "errors": [],
+      "html_files": [
+        "01-lisso.html",
+        "02-borderline.html",
+        "03-amazon.html",
+        "04-bts.html",
+        "05-cutcut.html",
+        "06-viva.html",
+        "07-exporter.html",
+        "08-momo.html",
+        "09-sense.html",
+        "10-pdflib.html",
+        "11-codepad.html",
+        "12-pdfdark.html",
+        "13-pdflight.html",
+        "14-musicon.html",
+        "15-torenno.html",
+        "16-faraway.html",
+        "17-fever.html",
+        "18-kolya.html",
+        "19-musyc.html",
+        "20-statue.html",
+        "21-lumen.html",
+        "index.html",
+        "new-cinema.html",
+        "new-course.html",
+        "new-gallery.html",
+        "new-hub.html",
+        "new-ide.html",
+        "new-layers.html",
+        "new-podcast.html",
+        "new-signer.html",
+        "new-vinyl.html"
+      ]
+    },
+    {
+      "index": 2,
+      "source": "H3/templates-31.zip",
+      "bytes": 5970669,
+      "sha256": "bc0cb8dfc39393af3c8b658b9d8f70e41bf211cb36710c7e7434870234a6bdf9",
+      "status": "extracted",
+      "files": 173,
+      "expanded_bytes": 7959249,
+      "extensions": {
+        ".css": 1,
+        ".html": 1,
+        ".jpg": 137,
+        ".md": 1,
+        ".tsx": 33
+      },
+      "entrypoints": [],
+      "directories": [
+        "src",
+        "src/assets",
+        "src/assets/t01",
+        "src/assets/t02",
+        "src/assets/t03",
+        "src/assets/t04",
+        "src/assets/t05",
+        "src/assets/t06",
+        "src/assets/t08",
+        "src/assets/t09",
+        "src/assets/t10",
+        "src/assets/t14",
+        "src/assets/t15",
+        "src/assets/t16",
+        "src/assets/t17",
+        "src/assets/t18",
+        "src/assets/t19",
+        "src/assets/t20",
+        "src/assets/t21",
+        "src/assets/x",
+        "src/templates"
+      ],
+      "errors": [],
+      "html_files": [
+        "open.html"
+      ]
+    },
+    {
+      "index": 3,
+      "source": "اشكال مشغلات فيديو مختلفة اضفهم ويمكن الاختيار بينهم من الاعدادات وكل واحد يظهر بشكله وفقط استخدم الشكل لا المحرك منهم/cineframe-12-video-players.zip",
+      "bytes": 351160,
+      "sha256": "a5b3e406325f7f6c1a4acd139016baa40e71cb32afda2bcd24da5347d1cde7c4",
+      "status": "extracted",
+      "files": 14,
+      "expanded_bytes": 348866,
+      "extensions": {
+        ".html": 13,
+        ".md": 1
+      },
+      "entrypoints": [
+        "cineframe-12-templates/index.html"
+      ],
+      "directories": [
+        "cineframe-12-templates"
+      ],
+      "errors": [],
+      "html_files": [
+        "cineframe-12-templates/alabaster-light.html",
+        "cineframe-12-templates/broadcast-live.html",
+        "cineframe-12-templates/cyber-hud.html",
+        "cineframe-12-templates/index.html",
+        "cineframe-12-templates/island-pill.html",
+        "cineframe-12-templates/neo-brutal.html",
+        "cineframe-12-templates/obsidian-cinema.html",
+        "cineframe-12-templates/pure-minimal.html",
+        "cineframe-12-templates/reels-vertical.html",
+        "cineframe-12-templates/retro-vhs.html",
+        "cineframe-12-templates/royal-aurum.html",
+        "cineframe-12-templates/studio-pro.html",
+        "cineframe-12-templates/vision-glass.html"
+      ]
+    },
+    {
+      "index": 4,
+      "source": "اشكال مشغلات فيديو مختلفة اضفهم ويمكن الاختيار بينهم من الاعدادات وكل واحد يظهر بشكله وفقط استخدم الشكل لا المحرك منهم/frame-10-video-players.zip",
+      "bytes": 6366219,
+      "sha256": "05efcdf31edaaf1ff09a008316188c39839370683ca20082b90ffcc68134d4d1",
+      "status": "extracted",
+      "files": 13,
+      "expanded_bytes": 6364151,
+      "extensions": {
+        ".html": 10,
+        ".jpg": 1,
+        ".mp4": 1,
+        ".txt": 1
+      },
+      "entrypoints": [],
+      "directories": [
+        "frame-video-players"
+      ],
+      "errors": [],
+      "html_files": [
+        "frame-video-players/frame-aurora.html",
+        "frame-video-players/frame-brutal.html",
+        "frame-video-players/frame-cinema.html",
+        "frame-video-players/frame-classic.html",
+        "frame-video-players/frame-editorial.html",
+        "frame-video-players/frame-glass.html",
+        "frame-video-players/frame-minimal.html",
+        "frame-video-players/frame-neon.html",
+        "frame-video-players/frame-orbit.html",
+        "frame-video-players/frame-sunset.html"
+      ]
+    },
+    {
+      "index": 5,
+      "source": "قوالب اخرى ميوزك بلاير للإختيارات/develop-music-player-templates.zip",
+      "bytes": 536878,
+      "sha256": "c2dbad7df8f9f9eefcb731bec6b1b35be044cc32edd979974eff6e8c339d98e0",
+      "status": "extracted",
+      "files": 23,
+      "expanded_bytes": 533880,
+      "extensions": {
+        ".css": 2,
+        ".html": 1,
+        ".jpg": 5,
+        ".json": 3,
+        ".ts": 7,
+        ".tsx": 5
+      },
+      "entrypoints": [
+        "index.html"
+      ],
+      "directories": [
+        "src",
+        "src/assets",
+        "src/player",
+        "src/utils"
+      ],
+      "errors": [],
+      "html_files": [
+        "index.html"
+      ]
+    },
+    {
+      "index": 6,
+      "source": "معرض او صفحة بالمعرض للذكريات او ما شابه ب تصميم معين/code.zip",
+      "bytes": 7943475,
+      "sha256": "b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2",
+      "status": "extracted",
+      "files": 71,
+      "expanded_bytes": 9348053,
+      "extensions": {
+        ".css": 1,
+        ".html": 1,
+        ".json": 5,
+        ".md": 3,
+        ".png": 40,
+        ".toml": 1,
+        ".ts": 2,
+        ".tsx": 2,
+        ".txt": 5,
+        ".yaml": 1,
+        "[no extension]": 10
+      },
+      "entrypoints": [
+        "index.html"
+      ],
+      "directories": [
+        ".figma",
+        ".figma/make",
+        ".figma/motion",
+        "public",
+        "public/assets",
+        "src"
+      ],
+      "errors": [],
+      "html_files": [
+        "index.html"
+      ]
+    }
+  ]
+}

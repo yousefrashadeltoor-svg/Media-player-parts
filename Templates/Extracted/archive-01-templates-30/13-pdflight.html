@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قارئ PDF — الوضع الفاتح</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 30% 20%,#fdfdfe,#e8eaee);-webkit-font-smoothing:antialiased;user-select:none;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0;direction:ltr}
+i,b{font-style:normal;display:block}
+svg{display:block}
+[data-play],[data-g],[data-tog],[data-toast],[data-seek],.sl,.hv{cursor:pointer}
+[data-play],[data-tog],[data-seek],.hv,[data-toast]{transition:filter .2s,transform .2s,opacity .2s,translate .2s,scale .15s}
+[data-play]:hover,[data-toast]:hover,[data-seek]:hover,[data-tog]:hover{filter:brightness(1.15) saturate(1.1)}
+[data-play]:active,[data-toast]:active,[data-seek]:active,[data-tog]:active{scale:.95}
+[data-g]{transition:background .25s,color .25s,box-shadow .25s}
+[data-g]:not(.on):hover{filter:brightness(1.12)}
+.hv:hover{translate:0 -3px;filter:brightness(1.05)}
+[data-tog].off{opacity:.35}
+.sl{touch-action:none}
+.wv i,.eq i{transition:transform .25s}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;background:#111d;color:#fff;padding:10px 18px;border-radius:99px;font:500 13px system-ui,sans-serif;transition:.3s;pointer-events:none;z-index:99;direction:rtl}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#stage{font-family:'IBM Plex Sans Arabic',sans-serif}
+</style></head><body>
+<div id="stage" data-w="1344" data-h="756"><div style="position:absolute;left:330px;top:75px;width:40px;height:5px;background:#bbb" ></div><div style="position:absolute;left:380px;top:75px;width:40px;height:5px;background:#bbb" ></div><div style="position:absolute;left:271px;top:78px;width:803px;height:604px;border-radius:40px;background:#0d0d0f;box-shadow:0 0 0 2px #9ea2a8,0 30px 60px rgba(40,50,70,.3)" ></div><div style="position:absolute;left:281px;top:375px;width:9px;height:9px;border-radius:50%;background:#1b2b45" ></div><div style="position:absolute;left:298px;top:101px;width:749px;height:555px;border-radius:14px;background:#eef0f3;overflow:hidden" ></div><div style="position:absolute;left:298px;top:101px;width:749px;height:50px;background:#fff;border-bottom:1px solid #e0e3e7;border-radius:14px 14px 0 0" ></div><div style="position:absolute;left:1014px;top:115px;width:22px;height:22px;border-radius:5px;background:#1d7a8c" ></div><div style="position:absolute;left:1018px;top:119px;width:14px;height:14px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 1006px);top:114.875px;font-size:13.5px;line-height:20.25px;color:#111;white-space:nowrap;font-weight:700" >قارئ PDF</div><div style="position:absolute;left:313px;top:113px;width:24px;height:24px;border-radius:6px;background:#e8eaee" data-mode="pen" data-toast="القلم"></div><div style="position:absolute;left:318px;top:118px;width:14px;height:14px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+</div><div style="position:absolute;left:343.5px;top:118px;width:15px;height:15px;border-radius:50%;background:#2b78b5;outline:1.5px solid #2b78b5;outline-offset:2px" class="hv" data-col="#2b78b5"></div><div style="position:absolute;left:365.5px;top:118px;width:15px;height:15px;border-radius:50%;background:#d93b3b;" class="hv" data-col="#d93b3b"></div><div style="position:absolute;left:387.5px;top:118px;width:15px;height:15px;border-radius:50%;background:#111111;" class="hv" data-col="#111111"></div><div style="position:absolute;left:409.5px;top:118px;width:15px;height:15px;border-radius:50%;background:#2fa45a;" class="hv" data-col="#2fa45a"></div><div style="position:absolute;left:436px;top:118px;width:1px;height:15px;background:#ddd" ></div><div style="position:absolute;left:443px;top:113px;width:24px;height:24px;border-radius:6px;background:#e8eaee" data-mode="hl" data-toast="قلم التظليل"></div><div style="position:absolute;left:448px;top:118px;width:14px;height:14px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+</svg>
+</div><div style="position:absolute;left:479px;top:113px;width:136px;height:24px;border-radius:6px;border:1px solid #d6dade" ></div><div style="position:absolute;left:597px;top:119px;width:12px;height:12px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#444"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</div><input dir="rtl" placeholder="بحث في المستند..." style="position:absolute;left:487px;top:117px;width:108px;border:0;background:none;outline:0;font:9.5px 'IBM Plex Sans Arabic'"/><div style="position:absolute;left:624px;top:117px;width:1px;height:16px;background:#ddd" ></div><div style="position:absolute;left:688px;top:118px;width:14px;height:14px;line-height:0;;" data-tog>
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 682px);top:117.65px;font-size:9.8px;line-height:14.700000000000001px;color:#222;white-space:nowrap;" >علامة مرجعية</div><div style="position:absolute;left:712px;top:117px;width:1px;height:16px;background:#ddd" ></div><div style="position:absolute;left:720px;top:119px;width:12px;height:12px;line-height:0;;" class="hv" data-zoom="-10">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+</svg>
+</div><div style="position:absolute;left:449px;width:600px;text-align:center;top:117.65px;font-size:10.5px;line-height:14.7px;color:#222;white-space:nowrap;pointer-events:none;" id="zv">100%</div><div style="position:absolute;left:767px;top:119px;width:12px;height:12px;line-height:0;;" class="hv" data-zoom="10">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div><div style="position:absolute;left:788px;top:117px;width:1px;height:16px;background:#ddd" ></div><div style="position:absolute;left:796.5px;top:117.5px;width:15px;height:15px;line-height:0;;" class="hv" data-toast="السطوع">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+</div><div style="position:absolute;left:823px;top:118px;width:14px;height:14px;line-height:0;;" class="hv" data-toast="مشاركة">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg>
+</div><div style="position:absolute;left:849px;top:118px;width:14px;height:14px;line-height:0;;" class="hv" data-toast="جارٍ الطباعة...">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</svg>
+</div><div style="position:absolute;left:874.5px;top:117.5px;width:15px;height:15px;line-height:0;;" class="hv" data-toast="الإعدادات">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</div><div style="position:absolute;left:0;top:0;width:1344px;height:756px;clip-path:inset(151px 468px 100px 298px)"><div id="page" style="position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:591px 161px;transition:transform .25s"><div style="position:absolute;left:375px;top:161px;width:433px;height:510px;background:#fff;box-shadow:0 3px 16px #0000001f" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:201.875px;font-size:13.5px;line-height:20.25px;color:#111;white-space:nowrap;font-weight:700" contenteditable="true">تقرير الاستدامة والتنمية الاقتصادية - الفصل الثالث</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:223.375px;font-size:11.5px;line-height:17.25px;color:#444;white-space:nowrap;" >تقرير الاستدامة والتنمية الاقتصادية - العدم السياقات</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:244.875px;font-size:9.5px;line-height:14.25px;color:#666;white-space:nowrap;" >صفحة ١٤ من ٢٥٠</div><div style="position:absolute;left:663px;top:279px;width:102px;height:20px;background:#fdeeb0;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:280px;font-size:12px;line-height:18px;color:#111;white-space:nowrap;font-weight:700" >الاستثمار المستدام</div><div style="position:absolute;left:420px;top:304px;width:345px;height:16px;background:#fdeeb0;border-radius:2px" ></div><div style="position:absolute;left:577px;top:321px;width:188px;height:16px;background:#fdeeb0;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:304.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">كفعت مائتة استعلي المستند المستخدم العميل الاقتصادي، ونقدل الاستثمار المستدام</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:321.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">ووالتثمار الموكن لتعلية الحمومط الأقترفية. اصمد التعالجيات على إحقاق تجميع</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:338.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">الاستثمار الردحوبي بطلوواً واصدا تعمل عادد وستوهي ثحطر الأول تحقيق المواد مع</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:355.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;" contenteditable="true" spellcheck="false">العندمة العامية المنحامة العتنمية.</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:378.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وكهلت الأفجار الاتصادي للتدرارات تتوتم النطاح المشرات على مهر النعمال الجاعي</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:395.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">دفم استمدم على أتن درار الاتصادية. استخدلم امولقمة، ووفر مع هذا المعلة بماعية</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:412.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;" contenteditable="true" spellcheck="false">وأندات على الندات التعليدية للتعصل المقالة.</div><div style="position:absolute;left:682px;top:446px;width:83px;height:20px;background:#c9eef0;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:447px;font-size:12px;line-height:18px;color:#111;white-space:nowrap;font-weight:700" >النمو الاقتصادي</div><div style="position:absolute;left:418px;top:471px;width:347px;height:16px;background:#c9eef0;border-radius:2px" ></div><div style="position:absolute;left:560px;top:488px;width:205px;height:16px;background:#c9eef0;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:471.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:345px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وأكد النمو الاقتصادي للتقرر انتجلانية الاستدامة التنتمية الاقتصادية، حتى ومو يتاهم</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:488.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:345px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">في النمو الاقتصادي في الحتصية بلولثر أز أكل قمتة بحلال التصامق الاقتصانة بالتطح</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:505.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:345px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">الاقتصادي للعمل تعميدم من الحصورين المثنقونوين المطوية بين المنصات الجعوية.</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:522.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:345px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">إلى التريح المستدام، وانواتعمم الامتحليات، والتي 11% رديم الربع القربع وستوكر من</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:539.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;" contenteditable="true" spellcheck="false">مسنتتوب. الربع الأول %12 ويديع الربع القعامية.</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:575.375px;font-size:11.5px;line-height:17.25px;color:#111;white-space:nowrap;font-weight:700" >مؤشرات الأداء استصاداد</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:599.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وقالل مؤشرات الأداء للاستحاد الاقتصادية موقة العدير الثتلثات، مؤشرات الاقتصادية</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:616.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">في لعمل التصول وولدة ولقيد المواد، حيث ان تتجام المقلوات العتنمعة العالة على</div><div dir="rtl" style="position:absolute;right:calc(100% - 763px);top:633.95px;font-size:9.4px;line-height:14.100000000000001px;color:#1d1d1f;white-space:nowrap;width:343px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">مصيل بوتقر بأومادة لإستقالي، إلى تتقات العواصل من مواع الدوار بريبر الاستقانين.</div><svg style="position:absolute;left:0;top:0;pointer-events:none" width="1344" height="756" fill="none" stroke-width="1.3" stroke-linecap="round"><g stroke="#2b6ca8"><path d="M413 304q-7 2-5 14q1 13-6 18q7 4 6 16q-2 18 5 20M400 340l-6 0M769 380q7 3 5 12q0 8 5 11q-6 3-5 10q1 10-6 12M821 366q-6 30-37 35M791 394l-9 8l11 3"/><ellipse cx="514" cy="532" rx="47" ry="9"/><path d="M553 414q50-4 125-3"/></g><g stroke="#c43d3d"><ellipse cx="692" cy="549" rx="39" ry="9"/><path d="M793 516q-10 10-23 6M776 515l-7 7l9 4"/></g></svg><div dir="rtl" style="position:absolute;right:calc(100% - 397px);top:330.25px;font-size:13px;line-height:19.5px;color:#2b5f93;white-space:nowrap;font-family:'Aref Ruqaa',serif" >ملاحظة هامة!</div><div dir="rtl" style="position:absolute;right:calc(100% - 854px);top:496.25px;font-size:13px;line-height:19.5px;color:#b23a3a;white-space:nowrap;font-family:'Aref Ruqaa',serif" >مقارنة مع</div><div dir="rtl" style="position:absolute;right:calc(100% - 854px);top:514.25px;font-size:13px;line-height:19.5px;color:#b23a3a;white-space:nowrap;font-family:'Aref Ruqaa',serif" >الربع الأول</div><canvas id="ink" width="866" height="990" style="position:absolute;left:375px;top:161px;width:433px;height:495px;z-index:4;touch-action:none;cursor:crosshair"></canvas></div></div><div style="position:absolute;left:876px;top:151px;width:171px;height:505px;background:#fff;border-left:1px solid #e0e3e7;border-radius:0 0 14px 0;overflow:hidden" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1035px);top:159.35px;font-size:10.2px;line-height:15.299999999999999px;color:#111;white-space:nowrap;font-weight:700" >جدول المحتويات والصفحات</div><div style="position:absolute;left:886.5px;top:160.5px;width:13px;height:13px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#222"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 17-5-5 5-5" />
+  <path d="m18 17-5-5 5-5" />
+</svg>
+</div><div style="position:absolute;left:877px;top:184px;width:170px;height:1px;background:#e0e3e7" ></div><div style="position:absolute;left:974px;top:185px;width:62px;height:34px;border-radius:5px;overflow:hidden;background:#fff;border:1px solid #d9dde2;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:44px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:19.4px;width:41px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:24.8px;width:38px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:35px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:35.6px;width:32px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:41px;width:43px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:40px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:37px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:57.2px;width:34px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:62.6px;width:31px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:68px;width:42px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:73.4px;width:39px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:36px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:84.2px;width:33px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:44px;height:1.5px;background:#555"></i></div><div style="position:absolute;left:705px;width:600px;text-align:center;top:222.35px;font-size:9.5px;line-height:13.299999999999999px;color:#444;white-space:nowrap;pointer-events:none;" >١٣</div><div style="position:absolute;left:970px;top:241px;width:71px;height:100px;background:#e4e7ec;border-radius:6px" ></div><div style="position:absolute;left:974px;top:245px;width:62px;height:78px;border-radius:5px;overflow:hidden;background:#fff;border:2px solid #1f6fa8;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:44px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:19.4px;width:41px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:24.8px;width:38px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:35px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:35.6px;width:32px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:41px;width:43px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:40px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:37px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:57.2px;width:34px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:62.6px;width:31px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:68px;width:42px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:73.4px;width:39px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:36px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:84.2px;width:33px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:44px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:44px;width:44px;height:3.5px;background:#d6a92c"></i><i style="position:absolute;right:8px;top:49px;width:34px;height:3.5px;background:#2fb8ac"></i></div><div style="position:absolute;left:705px;width:600px;text-align:center;top:325.35px;font-size:9.5px;line-height:13.299999999999999px;color:#111;white-space:nowrap;pointer-events:none;" >١٤</div><div style="position:absolute;left:974px;top:349px;width:62px;height:78px;border-radius:5px;overflow:hidden;background:#fff;border:1px solid #d9dde2;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:44px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:19.4px;width:41px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:24.8px;width:38px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:35px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:35.6px;width:32px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:41px;width:43px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:40px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:37px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:57.2px;width:34px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:62.6px;width:31px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:68px;width:42px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:73.4px;width:39px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:36px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:84.2px;width:33px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:44px;height:1.5px;background:#555"></i><div style="position:absolute;left:8px;right:8px;bottom:8px;height:34px;background:#fff"><svg width="100%" height="34" viewBox="0 0 60 34" preserveAspectRatio="none" fill="none" stroke="#2b78b5"><path d="M0 30L10 24L18 26L28 16L38 18L50 6L60 4M0 32L14 28L30 24L45 16L60 12"/></svg></div></div><div style="position:absolute;left:705px;width:600px;text-align:center;top:429.35px;font-size:9.5px;line-height:13.299999999999999px;color:#444;white-space:nowrap;pointer-events:none;" >١٥</div><div style="position:absolute;left:974px;top:453px;width:62px;height:77px;border-radius:5px;overflow:hidden;background:#fff;border:1px solid #d9dde2;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:44px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:19.4px;width:41px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:24.8px;width:38px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:35px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:35.6px;width:32px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:41px;width:43px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:40px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:37px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:57.2px;width:34px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:62.6px;width:31px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:68px;width:42px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:73.4px;width:39px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:36px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:84.2px;width:33px;height:1.5px;background:#555"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:44px;height:1.5px;background:#555"></i><div style="position:absolute;left:8px;right:8px;bottom:8px;height:34px;background:#fff"><svg width="100%" height="34" viewBox="0 0 60 34" preserveAspectRatio="none" fill="none" stroke="#2b78b5"><path stroke-width="4" d="M5 34v-8"/><path stroke-width="4" d="M13 34v-14"/><path stroke-width="4" d="M21 34v-11"/><path stroke-width="4" d="M29 34v-20"/><path stroke-width="4" d="M37 34v-17"/><path stroke-width="4" d="M45 34v-27"/><path stroke-width="4" d="M53 34v-30"/></svg></div></div><div style="position:absolute;left:705px;width:600px;text-align:center;top:532.35px;font-size:9.5px;line-height:13.299999999999999px;color:#444;white-space:nowrap;pointer-events:none;" >١٦</div><div style="position:absolute;left:887px;top:555px;width:149px;height:1px;background:#ddd" ></div><div style="position:absolute;left:886px;top:562px;width:151px;height:21px;border-radius:5px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1030px);top:564.875px;font-size:9.5px;line-height:14.25px;color:#111;white-space:nowrap;pointer-events:none" >المقدمة</div><div style="position:absolute;left:886px;top:583px;width:151px;height:21px;border-radius:5px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1030px);top:585.875px;font-size:9.5px;line-height:14.25px;color:#111;white-space:nowrap;pointer-events:none" >الفصل الأول: الإطار العام</div><div style="position:absolute;left:886px;top:604px;width:151px;height:21px;border-radius:5px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1030px);top:606.875px;font-size:9.5px;line-height:14.25px;color:#111;white-space:nowrap;pointer-events:none" >الفصل الثاني: التحليل الإحصائي</div><div style="position:absolute;left:886px;top:626px;width:151px;height:21px;border-radius:5px;background:#e2e5ea" data-g="ch" class="on"></div><div dir="rtl" style="position:absolute;right:calc(100% - 1030px);top:628.875px;font-size:9.5px;line-height:14.25px;color:#111;white-space:nowrap;pointer-events:none" >الفصل الثالث: مؤشرات الأداء</div></div><div id="toast"></div>
+<script>
+const S=document.getElementById('stage'),W=+S.dataset.w,H=+S.dataset.h,TH=document.body.hasAttribute('data-thumb');
+let K=1;function fit(){K=Math.min(innerWidth/W,innerHeight/H);S.style.transform='translate('+(innerWidth-W*K)/2+'px,'+(innerHeight-H*K)/2+'px) scale('+K+')'}
+addEventListener('resize',fit);fit();
+const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)];
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+let playing=!document.body.hasAttribute('data-paused');
+function setPlay(p){playing=p;$$('.ps').forEach(e=>e.style.display=p?'':'none');$$('.pl').forEach(e=>e.style.display=p?'none':'');$$('video').forEach(v=>p?v.play():v.pause())}
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function setSl(el,v){v=Math.max(0,Math.min(1,v));el.style.setProperty('--v',v);el.dispatchEvent(new CustomEvent('sl',{detail:v}));
+ if(el.dataset.prog){const d=+el.dataset.prog,p=el.dataset.pad;$$('[data-cur]').forEach(t=>t.textContent=(p?'0':'')+fmt(v*d));$$('[data-rem]').forEach(t=>t.textContent='-'+(p?'0':'')+fmt(d-v*d));
+ $$('[data-head]').forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b;h.style.transform='translateX('+((b-a)*v+a-+h.dataset.head)+'px)'});
+ $$('.sl[data-prog]').forEach(o=>o!==el&&o.style.setProperty('--v',v))}}
+document.addEventListener('pointerdown',e=>{const s=e.target.closest('.sl');if(!s)return;const mv=ev=>{const r=s.getBoundingClientRect();setSl(s,(ev.clientX-r.left)/r.width)};mv(e);
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+const PR=['background','color','boxShadow','borderColor','fontWeight'];
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-play],[data-g],[data-tog],[data-toast],[data-seek]');if(!c)return;
+ if(c.dataset.play!==undefined)setPlay(!playing);
+ if(c.dataset.g){const cur=$('[data-g="'+c.dataset.g+'"].on');if(cur!==c){if(cur){PR.forEach(p=>{const a=cur.style[p];cur.style[p]=c.style[p];c.style[p]=a});cur.classList.remove('on')}c.classList.add('on')}}
+ if(c.dataset.tog!==undefined){c.classList.toggle('off')}
+ if(c.dataset.seek){const s=$('.sl[data-prog]');if(s)setSl(s,+s.style.getPropertyValue('--v')+ +c.dataset.seek/+s.dataset.prog)}
+ if(c.dataset.toast)toast(c.dataset.toast);
+});
+if(!TH){let last=performance.now();setInterval(()=>{const n=performance.now(),d=(n-last)/1000;last=n;if(!playing)return;
+ const s=$('.sl[data-prog]');if(s&&!s.matches(':active')){let v=+s.style.getPropertyValue('--v')+d/+s.dataset.prog;setSl(s,v>=1?0:v)}
+ $$('.eq i').forEach(b=>b.style.transform='scaleY('+(0.35+Math.random()*0.9).toFixed(2)+')')},250)}
+const cv=$('#ink'),g=cv.getContext('2d');let mode='pen',col='#38bdf8',dn=false,hist=[];
+cv.onpointerdown=e=>{dn=true;hist.push(g.getImageData(0,0,cv.width,cv.height));g.beginPath();g.moveTo(...pt(e));cv.setPointerCapture(e.pointerId)};
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
+cv.onpointermove=e=>{if(!dn||mode==='sel')return;g.lineCap=g.lineJoin='round';g.globalCompositeOperation=mode==='erase'?'destination-out':'source-over';g.globalAlpha=mode==='hl'?.12:1;g.strokeStyle=col;g.lineWidth=mode==='hl'?22:mode==='erase'?36:4;g.lineTo(...pt(e));g.stroke();if(mode==='hl'){g.beginPath();g.moveTo(...pt(e))}};
+cv.onpointerup=()=>dn=false;
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;cv.style.pointerEvents=mode==='sel'?'none':'auto'}));
+$$('[data-col]').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.col;mode='pen';$$('[data-col]').forEach(x=>x.style.outline='0');b.style.outline='1.5px solid '+col;b.style.outlineOffset='2px'}));
+$$('[data-undo]').forEach(b=>b.addEventListener('click',()=>{const s=hist.pop();s?g.putImageData(s,0,0):toast('لا يوجد ما يمكن التراجع عنه')}));
+let z=100;$$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{z=Math.max(60,Math.min(160,z+ +b.dataset.zoom));$('#zv').textContent=z+'%';$('#page').style.transform='scale('+z/100+')'}));</script></body></html>

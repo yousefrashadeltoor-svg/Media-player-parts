@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+body { margin: 0; background: #0e0f12; font-family: "IBM Plex Sans Arabic", Inter, sans-serif; }
+button { cursor: pointer; }
+.tpl { -webkit-font-smoothing: antialiased; user-select: none; line-height: normal; }
+.tpl input, .tpl textarea { color: inherit; }
+.tpl .hit { cursor: pointer; }
+.tpl .lift { transition: transform .25s ease, filter .25s ease; }
+.tpl .lift:hover { transform: translateY(-3px); }
+
+@keyframes spin360 { to { rotate: 360deg; } }
+.spin-slow { animation: spin360 14s linear infinite; }
+@keyframes eq { 50% { transform: scaleY(.35); } }
+.eq { animation: eq .9s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translate(6px, -8px); } }
+.float { animation: floaty 4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.08); } }
+.breathe { animation: breathe 4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.blink { animation: blink 1s step-end infinite; }
+@keyframes fadeIn { from { opacity: 0; } }
+.fade-in { animation: fadeIn .35s ease; }
+@keyframes growUp { from { height: 0; } }
+.grow-up { animation: growUp .6s ease; }

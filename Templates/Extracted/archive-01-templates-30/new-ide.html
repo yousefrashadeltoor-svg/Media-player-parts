@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova IDE — محرر أكواد فاتح مع طرفية</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#d8dde6;-webkit-font-smoothing:antialiased;user-select:none;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;direction:ltr}
+i,b{font-style:normal;display:block}
+svg{display:block}
+[data-play],[data-g],[data-tog],[data-toast],[data-seek],.sl,.hv{cursor:pointer}
+[data-play],[data-tog],[data-seek],.hv,[data-toast]{transition:filter .2s,transform .2s,opacity .2s,translate .2s,scale .15s}
+[data-play]:hover,[data-toast]:hover,[data-seek]:hover,[data-tog]:hover{filter:brightness(1.15) saturate(1.1)}
+[data-play]:active,[data-toast]:active,[data-seek]:active,[data-tog]:active{scale:.95}
+[data-g]{transition:background .25s,color .25s,box-shadow .25s}
+[data-g]:not(.on):hover{filter:brightness(1.12)}
+.hv:hover{translate:0 -3px;filter:brightness(1.05)}
+[data-tog].off{opacity:.35}
+.sl{touch-action:none}
+.wv i,.eq i{transition:transform .25s}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;background:#111d;color:#fff;padding:10px 18px;border-radius:99px;font:500 13px system-ui,sans-serif;transition:.3s;pointer-events:none;z-index:99;direction:rtl}
+#toast.show{transform:translate(-50%,0);opacity:1}
+.f{display:flex;align-items:center}.c{display:flex;flex-direction:column}.g1{flex:1;min-width:0}.sb{justify-content:space-between}
+.ib{display:inline-grid;place-items:center;border-radius:10px;flex:none;cursor:pointer;transition:background .2s,scale .15s}.ib:hover{background:#8883}.ib:active{scale:.92}
+.cv{width:100%;height:100%;object-fit:cover;display:block}.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input,textarea{background:none;border:0;outline:0;color:inherit;font:inherit;user-select:text}.file{display:flex;gap:8px;align-items:center;padding:6px 10px;border-radius:7px;cursor:pointer}.file.on{background:#e3e9ff;color:#2447c6}.mono{font:12.5px/20px 'JetBrains Mono',monospace;white-space:pre}
+#src span[style*="#c792ea"]{color:#8b30c9!important}#src span[style*="#8fd49a"]{color:#1c7c3c!important}#src span[style*="#6ab0ff"]{color:#1f5fd1!important}#src span[style*="#f0a46a"]{color:#b45309!important}
+</style></head><body>
+<div id="stage" data-w="1280" data-h="800"><div style="position:absolute;left:24px;top:24px;width:1232px;height:752px;background:#fff;border-radius:16px;box-shadow:0 30px 60px #1b2a4a33;overflow:hidden;display:flex;flex-direction:column;color:#232936;font-size:12.5px">
+<header class="f sb" style="height:44px;background:#f4f5f8;border-bottom:1px solid #e3e5ec;padding:0 14px"><div class="f" style="gap:8px"><span style="width:12px;height:12px;border-radius:50%;background:#ff5f57"></span><span style="width:12px;height:12px;border-radius:50%;background:#febc2e"></span><span style="width:12px;height:12px;border-radius:50%;background:#28c840"></span></div><div style="background:#fff;border:1px solid #e3e5ec;border-radius:8px;padding:5px 120px;color:#667" class="f">sensor-hub — main.py</div><span id="run" class="f" style="gap:6px;background:#16a34a;color:#fff;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="12"
+  height="12"
+  viewBox="0 0 24 24"
+  fill="#fff"
+  stroke="#fff"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg>
+ Run</span></header>
+<div class="f g1" style="align-items:stretch;min-height:0"><aside class="c" style="width:220px;background:#fafbfc;border-right:1px solid #e9ebf0;padding:12px 8px;gap:2px"><div style="font-size:10.5px;font-weight:700;color:#8a90a0;padding:0 8px 6px">EXPLORER</div>
+<div class="file">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+</svg>
+ sensor-hub</div><div class="file on" data-f="main.py" style="padding-left:26px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+ main.py</div><div class="file" data-f="models.py" style="padding-left:26px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+ models.py</div><div class="file" data-f="config.toml" style="padding-left:26px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+ config.toml</div><div class="file" data-f="requirements.txt" style="padding-left:26px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+ requirements.txt</div><div class="file" data-f="README.md" style="padding-left:26px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+ README.md</div>
+<div class="g1"></div><div class="f" style="gap:8px;color:#667;padding:8px">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</svg>
+ feature/alerts</div></aside>
+<div class="c g1"><div class="f" style="height:36px;border-bottom:1px solid #e9ebf0;background:#fafbfc"><span id="tab" class="f" style="gap:8px;height:100%;padding:0 16px;background:#fff;border-top:2px solid #3b5bdb">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" />
+</svg>
+ main.py</span></div>
+<div class="f g1" style="align-items:flex-start;overflow:hidden;padding-top:8px;min-height:0"><div id="gut" class="mono" style="width:48px;text-align:right;color:#aab0bd;padding-right:12px">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20</div><div id="src" class="mono g1" contenteditable="true" spellcheck="false" style="height:100%;overflow:auto;outline:0;user-select:text"><span style="color:#c792ea">from</span> dataclasses <span style="color:#c792ea">import</span> dataclass
+<span style="color:#c792ea">import</span> statistics
+
+@dataclass
+<span style="color:#c792ea">class</span> Sensor:
+    name: str
+    readings: list[float]
+
+    <span style="color:#c792ea">def</span> <span style="color:#6ab0ff">average</span>(self) -> float:
+        <span style="color:#c792ea">return</span> <span style="color:#6ab0ff">round</span>(statistics.<span style="color:#6ab0ff">mean</span>(self.readings), <span style="color:#f0a46a">2</span>)
+
+sensors = [
+    <span style="color:#6ab0ff">Sensor</span>(<span style="color:#8fd49a">"greenhouse"</span>, [<span style="color:#f0a46a">22</span>.<span style="color:#f0a46a">4</span>, <span style="color:#f0a46a">23</span>.<span style="color:#f0a46a">1</span>, <span style="color:#f0a46a">24</span>.<span style="color:#f0a46a">0</span>, <span style="color:#f0a46a">23</span>.<span style="color:#f0a46a">6</span>]),
+    <span style="color:#6ab0ff">Sensor</span>(<span style="color:#8fd49a">"warehouse"</span>, [<span style="color:#f0a46a">18</span>.<span style="color:#f0a46a">2</span>, <span style="color:#f0a46a">17</span>.<span style="color:#f0a46a">9</span>, <span style="color:#f0a46a">18</span>.<span style="color:#f0a46a">4</span>, <span style="color:#f0a46a">18</span>.<span style="color:#f0a46a">1</span>]),
+    <span style="color:#6ab0ff">Sensor</span>(<span style="color:#8fd49a">"server-room"</span>, [<span style="color:#f0a46a">27</span>.<span style="color:#f0a46a">8</span>, <span style="color:#f0a46a">29</span>.<span style="color:#f0a46a">3</span>, <span style="color:#f0a46a">31</span>.<span style="color:#f0a46a">0</span>, <span style="color:#f0a46a">30</span>.<span style="color:#f0a46a">2</span>]),
+]
+
+<span style="color:#c792ea">for</span> s <span style="color:#c792ea">in</span> sensors:
+    status = <span style="color:#8fd49a">"HOT"</span> <span style="color:#c792ea">if</span> s.<span style="color:#6ab0ff">average</span>() > <span style="color:#f0a46a">26</span> else <span style="color:#8fd49a">"OK"</span>
+    <span style="color:#6ab0ff">print</span>(f<span style="color:#8fd49a">"{s.name:&lt;14} {s.average():>6}°C  {status}"</span>)</div>
+<div style="width:74px;padding:4px 8px"><i style="height:3px;margin-bottom:2px;width:39.6px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:20.4px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:0px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:12px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:15.6px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:15.6px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:30px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:0px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:37.199999999999996px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:58px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:0px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:13.2px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:58px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:58px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:58px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:1.2px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:0px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:20.4px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:57.599999999999994px;background:#c8cede"></i><i style="height:3px;margin-bottom:2px;width:58px;background:#c8cede"></i></div></div>
+<div style="height:210px;background:#111522;color:#d7dce8;display:flex;flex-direction:column"><div class="f" style="gap:20px;padding:9px 16px;font-size:11px;color:#8089a3;border-bottom:1px solid #222a40"><span style="color:#fff;border-bottom:2px solid #6c8cff;padding-bottom:4px">TERMINAL</span><span>PROBLEMS 0</span><span>OUTPUT</span></div><div id="term" class="mono g1" style="padding:10px 16px;overflow:auto;font-size:12px"><span style="color:#4ade80">➜ sensor-hub</span> python main.py
+greenhouse      23.27°C  OK
+warehouse       18.15°C  OK
+server-room     29.58°C  <span style="color:#fb7185">HOT</span>
+</div><div class="f mono" style="padding:0 16px 10px;gap:8px"><span style="color:#4ade80">➜</span><input id="cmd" class="g1" placeholder="type a command: help" style="color:#fff"/></div></div></div></div>
+<footer class="f sb" style="height:26px;background:#3b5bdb;color:#fff;padding:0 14px;font-size:11px"><span>⎇ feature/alerts &nbsp; ✓ 0 errors</span><span>Python 3.13 &nbsp; UTF-8 &nbsp; LF</span></footer></div></div><div id="toast"></div>
+<script>
+const S=document.getElementById('stage'),W=+S.dataset.w,H=+S.dataset.h,TH=document.body.hasAttribute('data-thumb');
+let K=1;function fit(){K=Math.min(innerWidth/W,innerHeight/H);S.style.transform='translate('+(innerWidth-W*K)/2+'px,'+(innerHeight-H*K)/2+'px) scale('+K+')'}
+addEventListener('resize',fit);fit();
+const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)];
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+let playing=!document.body.hasAttribute('data-paused');
+function setPlay(p){playing=p;$$('.ps').forEach(e=>e.style.display=p?'':'none');$$('.pl').forEach(e=>e.style.display=p?'none':'');$$('video').forEach(v=>p?v.play():v.pause())}
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function setSl(el,v){v=Math.max(0,Math.min(1,v));el.style.setProperty('--v',v);el.dispatchEvent(new CustomEvent('sl',{detail:v}));
+ if(el.dataset.prog){const d=+el.dataset.prog,p=el.dataset.pad;$$('[data-cur]').forEach(t=>t.textContent=(p?'0':'')+fmt(v*d));$$('[data-rem]').forEach(t=>t.textContent='-'+(p?'0':'')+fmt(d-v*d));
+ $$('[data-head]').forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b;h.style.transform='translateX('+((b-a)*v+a-+h.dataset.head)+'px)'});
+ $$('.sl[data-prog]').forEach(o=>o!==el&&o.style.setProperty('--v',v))}}
+document.addEventListener('pointerdown',e=>{const s=e.target.closest('.sl');if(!s)return;const mv=ev=>{const r=s.getBoundingClientRect();setSl(s,(ev.clientX-r.left)/r.width)};mv(e);
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+const PR=['background','color','boxShadow','borderColor','fontWeight'];
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-play],[data-g],[data-tog],[data-toast],[data-seek]');if(!c)return;
+ if(c.dataset.play!==undefined)setPlay(!playing);
+ if(c.dataset.g){const cur=$('[data-g="'+c.dataset.g+'"].on');if(cur!==c){if(cur){PR.forEach(p=>{const a=cur.style[p];cur.style[p]=c.style[p];c.style[p]=a});cur.classList.remove('on')}c.classList.add('on')}}
+ if(c.dataset.tog!==undefined){c.classList.toggle('off')}
+ if(c.dataset.seek){const s=$('.sl[data-prog]');if(s)setSl(s,+s.style.getPropertyValue('--v')+ +c.dataset.seek/+s.dataset.prog)}
+ if(c.dataset.toast)toast(c.dataset.toast);
+});
+if(!TH){let last=performance.now();setInterval(()=>{const n=performance.now(),d=(n-last)/1000;last=n;if(!playing)return;
+ const s=$('.sl[data-prog]');if(s&&!s.matches(':active')){let v=+s.style.getPropertyValue('--v')+d/+s.dataset.prog;setSl(s,v>=1?0:v)}
+ $$('.eq i').forEach(b=>b.style.transform='scaleY('+(0.35+Math.random()*0.9).toFixed(2)+')')},250)}
+const term=$('#term');const out=t=>{const d=document.createElement('div');d.textContent=t;term.append(d);term.scrollTop=9999};
+$('#run').onclick=()=>{out('➜ sensor-hub  python main.py');['greenhouse      23.27°C  OK','warehouse       18.15°C  OK','server-room     29.58°C  HOT'].forEach((l,i)=>setTimeout(()=>out(l),250+i*200))};
+$('#cmd').onkeydown=e=>{if(e.key!=='Enter')return;const c=e.target.value.trim();e.target.value='';if(!c)return;out('➜ '+c);if(c==='clear')term.textContent='';else if(c==='ls')out('main.py  models.py  config.toml  requirements.txt  README.md');else if(c==='help')out('commands: ls, clear, python main.py');else if(c.startsWith('python'))$('#run').click();else out('zsh: command not found: '+c)};
+$$('[data-f]').forEach(f=>f.onclick=()=>{$$('[data-f]').forEach(x=>x.classList.remove('on'));f.classList.add('on');$('#tab').lastChild.textContent=' '+f.dataset.f});
+const s=$('#src');s.oninput=()=>$('#gut').textContent=Array.from({length:s.innerText.split('\n').length},(_,i)=>i+1).join('\n');s.onscroll=()=>$('#gut').style.marginTop=-s.scrollTop+'px';</script></body></html>

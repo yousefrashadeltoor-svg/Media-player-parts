@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SignFlow — محرر وتوقيع PDF</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:#eceef2;-webkit-font-smoothing:antialiased;user-select:none;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;direction:ltr}
+i,b{font-style:normal;display:block}
+svg{display:block}
+[data-play],[data-g],[data-tog],[data-toast],[data-seek],.sl,.hv{cursor:pointer}
+[data-play],[data-tog],[data-seek],.hv,[data-toast]{transition:filter .2s,transform .2s,opacity .2s,translate .2s,scale .15s}
+[data-play]:hover,[data-toast]:hover,[data-seek]:hover,[data-tog]:hover{filter:brightness(1.15) saturate(1.1)}
+[data-play]:active,[data-toast]:active,[data-seek]:active,[data-tog]:active{scale:.95}
+[data-g]{transition:background .25s,color .25s,box-shadow .25s}
+[data-g]:not(.on):hover{filter:brightness(1.12)}
+.hv:hover{translate:0 -3px;filter:brightness(1.05)}
+[data-tog].off{opacity:.35}
+.sl{touch-action:none}
+.wv i,.eq i{transition:transform .25s}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;background:#111d;color:#fff;padding:10px 18px;border-radius:99px;font:500 13px system-ui,sans-serif;transition:.3s;pointer-events:none;z-index:99;direction:rtl}
+#toast.show{transform:translate(-50%,0);opacity:1}
+.f{display:flex;align-items:center}.c{display:flex;flex-direction:column}.g1{flex:1;min-width:0}.sb{justify-content:space-between}
+.ib{display:inline-grid;place-items:center;border-radius:10px;flex:none;cursor:pointer;transition:background .2s,scale .15s}.ib:hover{background:#8883}.ib:active{scale:.92}
+.cv{width:100%;height:100%;object-fit:cover;display:block}.nw{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input,textarea{background:none;border:0;outline:0;color:inherit;font:inherit;user-select:text}.tool{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e4e6ec;border-radius:10px;background:#fff;cursor:pointer;font-weight:500}.tool:hover{border-color:#6d4aff}
+</style></head><body>
+<div id="stage" data-w="1280" data-h="800"><div style="position:absolute;inset:0;display:flex;flex-direction:column;color:#1c1e26;font-size:13px">
+<header class="f sb" style="height:60px;background:#fff;border-bottom:1px solid #e4e6ec;padding:0 20px"><div class="f" style="gap:12px"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#6d4aff;color:#fff">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" />
+  <path d="M3 21h18" />
+</svg>
+</span><div><b style="display:inline">Service_Agreement_2026.pdf</b><div style="font-size:11px;color:#8a8f9c">Saved · 2 pages · 248 KB</div></div></div><div class="f" style="gap:8px"><span class="ib" style="width:34px;height:34px;" id="print">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+  <rect x="6" y="14" width="12" height="8" rx="1" />
+</svg>
+</span><span class="ib" style="width:34px;height:34px;" data-toast="تم نسخ الرابط">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg>
+</span><span id="finish" style="background:#6d4aff;color:#fff;border-radius:9px;padding:9px 18px;font-weight:600;cursor:pointer">Finish & sign</span></div></header>
+<div class="f g1" style="align-items:stretch;min-height:0">
+<aside class="c" style="width:220px;padding:16px;gap:8px;background:#f8f9fb;border-right:1px solid #e4e6ec"><b style="display:inline;font-size:11px;color:#8a8f9c">FILL & SIGN</b><div class="tool" data-add="sig">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284" />
+  <path d="M3 21h18" />
+</svg>
+ Signature</div><div class="tool" data-add="date">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+ Date</div><div class="tool" data-add="text">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 4v16" />
+  <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />
+  <path d="M9 20h6" />
+</svg>
+ Text box</div><div class="tool" data-add="check">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg>
+ Checkmark</div><div class="tool" data-add="hl">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+</svg>
+ Highlight</div><div class="g1"></div><div style="font-size:11.5px;color:#8a8f9c;line-height:17px">اسحب أي عنصر على الصفحة لتغيير مكانه، وانقر مرتين لحذفه.</div></aside>
+<main class="g1" style="overflow:auto;display:flex;justify-content:center;padding-top:20px"><div id="page" style="position:relative;width:600px;height:840px;background:#fff;box-shadow:0 10px 30px #1c1e2622;padding:52px 58px;font:12.5px/20px 'Source Serif 4',serif;flex:none">
+<div style="font:600 24px 'Source Serif 4';margin-bottom:4px">Service Agreement</div><div style="color:#777;margin-bottom:18px">Agreement No. SA-2026-0418</div>
+<p>This Agreement is entered into between <b style="display:inline">Northwind Studio Ltd.</b> (“Provider”) and <b style="display:inline">Atlas Retail Co.</b> (“Client”).</p>
+<div style="font-weight:600;margin:16px 0 4px">1. Scope of Services</div><p>The Provider will design and deliver a tablet point-of-sale interface, including research, wireframes, visual design and a documented component library.</p><div style="font-weight:600;margin:16px 0 4px">2. Fees and Payment</div><p>The Client agrees to pay USD 18,500 in three instalments: 40% on signature, 30% on design approval and 30% on final delivery. Invoices are due within 14 days.</p><div style="font-weight:600;margin:16px 0 4px">3. Intellectual Property</div><p>Upon full payment, all deliverables become the exclusive property of the Client. The Provider may display the work in its portfolio.</p><div style="font-weight:600;margin:16px 0 4px">4. Term</div><p>This Agreement begins on the date of signature and continues until the deliverables are accepted, unless terminated with 30 days written notice.</p>
+<div class="f sb" style="margin-top:56px;gap:40px"><div class="g1" style="border-top:1px solid #333;padding-top:6px;position:relative"><span style="position:absolute;bottom:30px;font:500 30px Caveat;color:#1d3fae">Mona Adel</span>Provider</div><div class="g1" style="border-top:1px solid #333;padding-top:6px">Client signature</div></div></div></main>
+<aside class="c" style="width:270px;background:#fff;border-left:1px solid #e4e6ec;padding:16px;gap:12px"><b style="display:inline">Signers</b><div class="f" style="gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#16a34a22;color:#16a34a;display:grid;place-items:center;font-weight:700;font-size:11px">MA</span><div><div style="font-weight:600">Mona Adel</div><div style="font-size:11px;color:#16a34a">Signed · 09:14</div></div></div><div class="f" style="gap:10px"><span style="width:34px;height:34px;border-radius:50%;background:#d9770622;color:#d97706;display:grid;place-items:center;font-weight:700;font-size:11px">KH</span><div><div style="font-weight:600">Karim Hassan</div><div style="font-size:11px;color:#d97706">Waiting for you</div></div></div>
+<div style="border-top:1px solid #eee;padding-top:12px"><b style="display:inline">Draw your signature</b></div><canvas id="pad" width="476" height="220" style="width:238px;height:110px;border:1.5px dashed #c9cbd6;border-radius:10px;touch-action:none;cursor:crosshair"></canvas><div class="f sb"><span id="clr" class="hv" style="color:#8a8f9c">Clear</span><span id="use" style="background:#1c1e26;color:#fff;border-radius:8px;padding:7px 14px;cursor:pointer">Place on page</span></div></aside></div></div></div><div id="toast"></div>
+<script>
+const S=document.getElementById('stage'),W=+S.dataset.w,H=+S.dataset.h,TH=document.body.hasAttribute('data-thumb');
+let K=1;function fit(){K=Math.min(innerWidth/W,innerHeight/H);S.style.transform='translate('+(innerWidth-W*K)/2+'px,'+(innerHeight-H*K)/2+'px) scale('+K+')'}
+addEventListener('resize',fit);fit();
+const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)];
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+let playing=!document.body.hasAttribute('data-paused');
+function setPlay(p){playing=p;$$('.ps').forEach(e=>e.style.display=p?'':'none');$$('.pl').forEach(e=>e.style.display=p?'none':'');$$('video').forEach(v=>p?v.play():v.pause())}
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function setSl(el,v){v=Math.max(0,Math.min(1,v));el.style.setProperty('--v',v);el.dispatchEvent(new CustomEvent('sl',{detail:v}));
+ if(el.dataset.prog){const d=+el.dataset.prog,p=el.dataset.pad;$$('[data-cur]').forEach(t=>t.textContent=(p?'0':'')+fmt(v*d));$$('[data-rem]').forEach(t=>t.textContent='-'+(p?'0':'')+fmt(d-v*d));
+ $$('[data-head]').forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b;h.style.transform='translateX('+((b-a)*v+a-+h.dataset.head)+'px)'});
+ $$('.sl[data-prog]').forEach(o=>o!==el&&o.style.setProperty('--v',v))}}
+document.addEventListener('pointerdown',e=>{const s=e.target.closest('.sl');if(!s)return;const mv=ev=>{const r=s.getBoundingClientRect();setSl(s,(ev.clientX-r.left)/r.width)};mv(e);
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+const PR=['background','color','boxShadow','borderColor','fontWeight'];
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-play],[data-g],[data-tog],[data-toast],[data-seek]');if(!c)return;
+ if(c.dataset.play!==undefined)setPlay(!playing);
+ if(c.dataset.g){const cur=$('[data-g="'+c.dataset.g+'"].on');if(cur!==c){if(cur){PR.forEach(p=>{const a=cur.style[p];cur.style[p]=c.style[p];c.style[p]=a});cur.classList.remove('on')}c.classList.add('on')}}
+ if(c.dataset.tog!==undefined){c.classList.toggle('off')}
+ if(c.dataset.seek){const s=$('.sl[data-prog]');if(s)setSl(s,+s.style.getPropertyValue('--v')+ +c.dataset.seek/+s.dataset.prog)}
+ if(c.dataset.toast)toast(c.dataset.toast);
+});
+if(!TH){let last=performance.now();setInterval(()=>{const n=performance.now(),d=(n-last)/1000;last=n;if(!playing)return;
+ const s=$('.sl[data-prog]');if(s&&!s.matches(':active')){let v=+s.style.getPropertyValue('--v')+d/+s.dataset.prog;setSl(s,v>=1?0:v)}
+ $$('.eq i').forEach(b=>b.style.transform='scaleY('+(0.35+Math.random()*0.9).toFixed(2)+')')},250)}
+const pad=$('#pad'),g=pad.getContext('2d');g.lineWidth=4;g.lineCap='round';g.strokeStyle='#1d3fae';let d=false,used=false;const pt=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width*476,(e.clientY-r.top)/r.height*220]};
+pad.onpointerdown=e=>{d=used=true;pad.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...pt(e))};pad.onpointermove=e=>{if(d){g.lineTo(...pt(e));g.stroke()}};pad.onpointerup=()=>d=false;$('#clr').onclick=()=>{g.clearRect(0,0,476,220);used=false};
+function add(node,x,y){const w=document.createElement('div');w.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;cursor:move;touch-action:none;border:1px dashed #6d4aff88;padding:2px 4px';w.append(node);$('#page').append(w);w.ondblclick=()=>w.remove();w.onpointerdown=e=>{if(e.target.isContentEditable)return;const sx=e.clientX,sy=e.clientY,l=w.offsetLeft,t=w.offsetTop;const mv=v=>{w.style.left=l+(v.clientX-sx)/K+'px';w.style.top=t+(v.clientY-sy)/K+'px'};addEventListener('pointermove',mv);addEventListener('pointerup',()=>removeEventListener('pointermove',mv),{once:true})}}
+let n=0;$$('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add,s=document.createElement('div');if(k==='sig'){s.textContent='Karim Hassan';s.style.cssText='font:500 30px Caveat;color:#1d3fae'}else if(k==='date')s.textContent=new Date().toLocaleDateString('en-GB');else if(k==='text'){s.contentEditable=true;s.textContent='Type here';s.style.userSelect='text'}else if(k==='check'){s.textContent='✔';s.style.cssText='font-size:22px;color:#16a34a'}else s.style.cssText='width:220px;height:18px;background:#ffe06680';add(s,330+(n%3)*14,610+(n++%5)*22);$('main').scrollTop=999});
+$('#use').onclick=()=>{if(!used)return toast('ارسم توقيعك أولاً');const i=new Image();i.src=pad.toDataURL();i.style.cssText='width:170px;display:block;pointer-events:none';add(i,340,590);$('main').scrollTop=999};$('#finish').onclick=()=>toast('✓ تم توقيع المستند وإرساله');$('#print').onclick=()=>print();</script></body></html>

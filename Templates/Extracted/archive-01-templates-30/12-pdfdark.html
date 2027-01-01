@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قارئ PDF — الوضع الداكن مع التعليقات</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden}
+body{background:radial-gradient(ellipse at 20% 0%,#3b434c,#2d323a 50%,#262b32);-webkit-font-smoothing:antialiased;user-select:none;font-family:Inter,system-ui,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:0 0;direction:ltr}
+i,b{font-style:normal;display:block}
+svg{display:block}
+[data-play],[data-g],[data-tog],[data-toast],[data-seek],.sl,.hv{cursor:pointer}
+[data-play],[data-tog],[data-seek],.hv,[data-toast]{transition:filter .2s,transform .2s,opacity .2s,translate .2s,scale .15s}
+[data-play]:hover,[data-toast]:hover,[data-seek]:hover,[data-tog]:hover{filter:brightness(1.15) saturate(1.1)}
+[data-play]:active,[data-toast]:active,[data-seek]:active,[data-tog]:active{scale:.95}
+[data-g]{transition:background .25s,color .25s,box-shadow .25s}
+[data-g]:not(.on):hover{filter:brightness(1.12)}
+.hv:hover{translate:0 -3px;filter:brightness(1.05)}
+[data-tog].off{opacity:.35}
+.sl{touch-action:none}
+.wv i,.eq i{transition:transform .25s}
+#toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,80px);opacity:0;background:#111d;color:#fff;padding:10px 18px;border-radius:99px;font:500 13px system-ui,sans-serif;transition:.3s;pointer-events:none;z-index:99;direction:rtl}
+#toast.show{transform:translate(-50%,0);opacity:1}
+#stage{font-family:'IBM Plex Sans Arabic',sans-serif}
+</style></head><body>
+<div id="stage" data-w="1344" data-h="756"><div style="position:absolute;left:311px;top:60px;width:40px;height:5px;background:#4a4d52;border-radius:3px 3px 0 0" ></div><div style="position:absolute;left:361px;top:60px;width:40px;height:5px;background:#4a4d52;border-radius:3px 3px 0 0" ></div><div style="position:absolute;left:221px;top:64px;width:901px;height:627px;border-radius:46px;background:#0a0a0b;border:2px solid #8b8f96;box-shadow:0 0 0 2px #3a3d42,0 40px 70px rgba(0,0,0,.45),inset 0 0 0 4px #17181a" ></div><div style="position:absolute;left:250px;top:93px;width:843px;height:569px;border-radius:20px;background:#181b21" ></div><div style="position:absolute;left:230px;top:372.5px;width:10px;height:10px;border-radius:50%;background:radial-gradient(#1d3656,#05070a)" ></div><div style="position:absolute;left:250px;top:93px;width:844px;height:36px;background:#1c2027;border-radius:18px 18px 0 0;border-bottom:1px solid #30353e" ></div><div style="position:absolute;left:261.5px;top:105.5px;width:15px;height:15px;line-height:0;;" class="hv" data-toast="فتح ملف جديد">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 598px);top:105.125px;font-size:10.5px;line-height:15.75px;color:#aab1bb;white-space:nowrap;" >أهداف التنمية المستدامة.pdf</div><div style="position:absolute;left:611px;top:105px;width:1px;height:16px;background:#444" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 762px);top:105.125px;font-size:10.5px;line-height:15.75px;color:#aab1bb;white-space:nowrap;" >دراسة السوق العقاري 2026.pdf</div><div style="position:absolute;left:774px;top:99px;width:240px;height:30px;background:#252a32;border-radius:8px 8px 0 0;border-bottom:2px solid #17b5d3" ></div><div style="position:absolute;left:783.5px;top:107.5px;width:11px;height:11px;line-height:0;;" class="hv" data-toast="لا يمكن إغلاق آخر مستند">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="11"
+  height="11"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 1003px);top:105.35px;font-size:10.2px;line-height:15.299999999999999px;color:#fff;white-space:nowrap;font-weight:600" >تقرير الاستدامة والتنمية الاقتصادية - الفصل ٣.pdf</div><div style="position:absolute;left:1064px;top:106px;width:14px;height:14px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 1056px);top:105.125px;font-size:10.5px;line-height:15.75px;color:#e2e6ea;white-space:nowrap;" >المكتبة</div><div style="position:absolute;left:250px;top:130px;width:844px;height:41px;background:#1c2027;border-bottom:1px solid #30353e" ></div><div style="position:absolute;left:1061px;top:142px;width:16px;height:16px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e8ebef"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 1054px);top:140.25px;font-size:13px;line-height:19.5px;color:#fff;white-space:nowrap;font-weight:700" >قارئ PDF</div><div style="position:absolute;left:984px;top:140px;width:1px;height:20px;background:#3a414c" ></div><div style="position:absolute;left:955.5px;top:143.5px;width:13px;height:13px;line-height:0;;" class="hv" data-pg="1">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 947px);top:142.125px;font-size:10.5px;line-height:15.75px;color:#c6ccd3;white-space:nowrap;" id="pg">صفحة ١٤ من ٣٥٠</div><div style="position:absolute;left:854.5px;top:143.5px;width:13px;height:13px;line-height:0;;" class="hv" data-pg="-1">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 18-6-6 6-6" />
+</svg>
+</div><div style="position:absolute;left:843px;top:140px;width:1px;height:20px;background:#3a414c" ></div><div style="position:absolute;left:811px;top:143px;width:14px;height:14px;line-height:0;;" data-tog>
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg>
+</div><div dir="rtl" style="position:absolute;right:calc(100% - 804px);top:142.125px;font-size:10.5px;line-height:15.75px;color:#e2e6ea;white-space:nowrap;" >علامة مرجعية</div><div style="position:absolute;left:512px;top:137px;width:215px;height:26px;border-radius:6px;border:1px solid #3a414c" ></div><div style="position:absolute;left:705.5px;top:143.5px;width:13px;height:13px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="13"
+  height="13"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#cfd4da"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg>
+</div><input dir="rtl" placeholder="بحث في المستند..." style="position:absolute;left:520px;top:141px;width:182px;border:0;background:none;outline:0;color:#fff;font:10.5px 'IBM Plex Sans Arabic'"/><div style="position:absolute;left:432px;top:143px;width:14px;height:14px;line-height:0;;" class="hv" data-zoom="10">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+</div><div style="position:absolute;left:110px;width:600px;text-align:center;top:142.3px;font-size:11px;line-height:15.399999999999999px;color:#e2e6ea;white-space:nowrap;pointer-events:none;" id="zv">100%</div><div style="position:absolute;left:374px;top:143px;width:14px;height:14px;line-height:0;;" class="hv" data-zoom="-10">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+</svg>
+</div><div style="position:absolute;left:361px;top:140px;width:1px;height:20px;background:#3a414c" ></div><div style="position:absolute;left:325px;top:137px;width:26px;height:26px;border-radius:6px;background:#333a44" data-toast="الوضع الليلي مفعّل"></div><div style="position:absolute;left:330.5px;top:142.5px;width:15px;height:15px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#fff"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</div><div style="position:absolute;left:299px;top:143px;width:14px;height:14px;line-height:0;;" class="hv" data-toast="مشاركة المستند">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 2v13" />
+  <path d="m16 6-4-4-4 4" />
+  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+</svg>
+</div><div style="position:absolute;left:267.5px;top:142.5px;width:15px;height:15px;line-height:0;;" class="hv" data-toast="الإعدادات">
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg>
+</div><div style="position:absolute;left:250px;top:171px;width:650px;height:492px;background:#15181d;overflow:hidden;border-radius:0 0 0 18px" ></div><div style="position:absolute;left:0;top:0;width:1344px;height:756px;clip-path:inset(172px 444px 94px 250px)"><div id="page" style="position:absolute;left:0;top:0;width:1344px;height:756px;transform-origin:594px 190px;transition:transform .25s"><div style="position:absolute;left:343px;top:190px;width:501px;height:480px;background:#23272e;box-shadow:0 6px 24px #0006" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 800px);top:234px;font-size:16px;line-height:24px;color:#fff;white-space:nowrap;font-weight:700" contenteditable="true">تقرير الاستدامة والتنمية الاقتصادية - الفصل الثالث</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:275.35px;font-size:10.2px;line-height:15.299999999999999px;color:#d3d7dc;white-space:nowrap;width:406px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">تقرير الاستدامة والتنمية الاقتصادية - الفصل الثالث: التفوق والتنمية المحمية الاقتصادية على</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:292.85px;font-size:10.2px;line-height:15.299999999999999px;color:#d3d7dc;white-space:nowrap;width:406px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">محدى تعدد التحديات، وذلك الاستثمار قابلية المعنية للفصل الفاعل من قطاع المستثمرين.</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:310.35px;font-size:10.2px;line-height:15.299999999999999px;color:#d3d7dc;white-space:nowrap;width:406px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">المستثمر والدومن وأكثر رأس المال الموثوق مقسماً من ملتمس، تتحرك إلى أنشطة على الميل</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:327.85px;font-size:10.2px;line-height:15.299999999999999px;color:#d3d7dc;white-space:nowrap;width:406px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وبما قبل النوعية في تحقيق ومن أكبر النقل تعالى وذلك تبعاً من التحول التقني من خلال</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:345.35px;font-size:10.2px;line-height:15.299999999999999px;color:#d3d7dc;white-space:nowrap;" contenteditable="true" spellcheck="false">العوامل الاقتصادية والتقسيمات المديدة.</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:380.25px;font-size:13px;line-height:19.5px;color:#fff;white-space:nowrap;font-weight:700" >الاستثمار المستدام</div><div style="position:absolute;left:422px;top:410px;width:376px;height:16px;background:#6b6128;border-radius:2px" ></div><div style="position:absolute;left:416px;top:428px;width:288px;height:16px;background:#1f5a66;border-radius:2px" ></div><div style="position:absolute;left:706px;top:428px;width:92px;height:16px;background:#6b6128;border-radius:2px" ></div><div style="position:absolute;left:404px;top:445px;width:131px;height:16px;background:#6a342f;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:410.35px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:396px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">بالاستثمار المستدام المحلية الأنظمة المتخصصة التي ستنفذ في مركز التمرين المتواصل</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:427.95000000000005px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:396px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">لسياقات خلال بالثقة والتقسيمية الاقتصادية النظام والتنمية تعمير المسلم في المتعاملة.</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:445.55px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:396px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وأرفق التركز الوطنية، كما يتمثل على أن النمو المتاح يجعل المؤشرات المتنمية المسلمة</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:463.15000000000003px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:396px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">والمخصص للعمالة الوفي المتجزئة القنوات تمديد العملية الفعال لتمليك الإنمائي في الاستثمار</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:480.75px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;" contenteditable="true" spellcheck="false">المستدام.</div><div dir="rtl" style="position:absolute;right:calc(100% - 799px);top:517.25px;font-size:13px;line-height:19.5px;color:#fff;white-space:nowrap;font-weight:700" >النمو الاقتصادي</div><div style="position:absolute;left:399px;top:599px;width:244px;height:16px;background:#6a342f;border-radius:2px" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:547.35px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:400px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">تستكمن النمو الاقتصادي في النمو مروم أن تعمل شهادة 1025 طلباً مع سموث والتوقع إلى</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:564.85px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:400px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">سانح ١٢٪ نمو سنوي وقيست الصلة محددين من ١٢٪ نمو سنوي وهنا جمع الأفكار المتعددة</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:582.35px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;" contenteditable="true" spellcheck="false">لأهداف المستدامة في نقاط العمال العام العلمي.</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:599.85px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:400px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">وتستعدت أيام مؤشرات الاقتصادي. النمو التنمية الاقتصادية في المطبقة والنقل انتقل تخفيفه</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:617.35px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;width:400px;text-align:justify;text-align-last:justify" contenteditable="true" spellcheck="false">مؤشرات وزال توضع على العلامة، أمرين التوصل الائتمانيات تلحق، ودأ مؤشرات الأداء المحددة</div><div dir="rtl" style="position:absolute;right:calc(100% - 798px);top:634.85px;font-size:10.2px;line-height:15.299999999999999px;color:#e4e7ea;white-space:nowrap;" contenteditable="true" spellcheck="false">العديد في مدين الدولي القادم.</div><svg style="position:absolute;left:0;top:0;pointer-events:none" width="1344" height="756" fill="none" stroke-width="1.6" stroke-linecap="round"><g stroke="#46c6e8"><path d="M803 410q7 2 5 9q-1 6 4 8q-5 2-4 8q2 9-6 9"/><ellipse cx="546" cy="574" rx="37" ry="12" transform="rotate(-3 546 574)"/><path d="M603 511q40-3 78-9M621 516q30-2 55-6"/><path d="M388 410q4 18 22 24M401 434l10 1l-3-10"/></g><g stroke="#ef6d66"><ellipse cx="738" cy="572" rx="36" ry="11" transform="rotate(2 738 572)"/><path d="M806 546q7 3 5 14q0 8 4 12q-5 3-4 10q1 14-7 16M445 641q35-4 80-4"/></g></svg><div dir="rtl" style="position:absolute;right:calc(100% - 435px);top:384.875px;font-size:13.5px;line-height:20.25px;color:#6fd3f0;white-space:nowrap;transform:rotate(-12deg);font-family:'Aref Ruqaa',cursive" >ملاحظة هامة!</div><div dir="rtl" style="position:absolute;right:calc(100% - 682px);top:484.625px;font-size:12.5px;line-height:18.75px;color:#6fd3f0;white-space:nowrap;transform:rotate(-4deg);font-family:'Aref Ruqaa',cursive" >مهم جداً للتحليل</div><canvas id="ink" width="1002" height="940" style="position:absolute;left:343px;top:190px;width:501px;height:470px;z-index:4;touch-action:none;cursor:crosshair"></canvas></div></div><div style="position:absolute;left:266px;top:252px;width:38px;height:330px;border-radius:19px;background:#262b33;box-shadow:0 8px 20px #0007;border:1px solid #3a414c" ></div><div style="position:absolute;left:271px;top:257px;width:28px;height:32px;border-radius:14px;background:#2a4e58" data-g="tool" data-mode="pen" class="on"></div><div style="position:absolute;left:276.5px;top:264.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#5fe0ee"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg>
+</div><div style="position:absolute;left:274.5px;top:294.5px;width:9px;height:9px;border-radius:50%;background:#4cc9f0" class="hv" data-col="#4cc9f0"></div><div style="position:absolute;left:286.5px;top:294.5px;width:9px;height:9px;border-radius:50%;background:#ef6d66" class="hv" data-col="#ef6d66"></div><div style="position:absolute;left:274.5px;top:306.5px;width:9px;height:9px;border-radius:50%;background:#ef6d66" class="hv" data-col="#ef6d66"></div><div style="position:absolute;left:286.5px;top:306.5px;width:9px;height:9px;border-radius:50%;background:#f5cd47" class="hv" data-col="#f5cd47"></div><div style="position:absolute;left:274.5px;top:318.5px;width:9px;height:9px;border-radius:50%;background:#ffffff" class="hv" data-col="#ffffff"></div><div style="position:absolute;left:271px;top:334px;width:28px;height:32px;border-radius:14px;" data-g="tool" data-mode="hl" ></div><div style="position:absolute;left:276.5px;top:341.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+</svg>
+</div><div style="position:absolute;left:271px;top:367px;width:28px;height:32px;border-radius:14px;" data-g="tool" data-mode="erase" ></div><div style="position:absolute;left:276.5px;top:374.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" />
+  <path d="m5.082 11.09 8.828 8.828" />
+</svg>
+</div><div style="position:absolute;left:271px;top:401px;width:28px;height:32px;border-radius:14px;" data-g="tool" data-mode="pen2" ></div><div style="position:absolute;left:276.5px;top:408.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+</svg>
+</div><div style="position:absolute;left:271px;top:435px;width:28px;height:32px;border-radius:14px;" data-g="tool" data-mode="sel" ></div><div style="position:absolute;left:276.5px;top:442.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.704 14.467a10 8 0 1 1 3.115 2.375" />
+  <path d="M7 22a5 5 0 0 1-2-3.994" />
+  <circle cx="5" cy="16" r="2" />
+</svg>
+</div><div style="position:absolute;left:271px;top:469px;width:28px;height:32px;border-radius:14px;" data-g="tool" data-mode="sel2" ></div><div style="position:absolute;left:276.5px;top:476.5px;width:17px;height:17px;line-height:0;;pointer-events:none" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="17"
+  height="17"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 4v16" />
+  <path d="M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2" />
+  <path d="M9 20h6" />
+</svg>
+</div><div style="position:absolute;left:274px;top:506px;width:22px;height:1px;background:#3a414c" ></div><div style="position:absolute;left:277px;top:519px;width:16px;height:16px;line-height:0;;" class="hv" data-undo>
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9 14 4 9l5-5" />
+  <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11" />
+</svg>
+</div><div style="position:absolute;left:277px;top:553px;width:16px;height:16px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="16"
+  height="16"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#666d77"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 14 5-5-5-5" />
+  <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5 5.5 5.5 0 0 0 9.5 20H13" />
+</svg>
+</div><div style="position:absolute;left:901px;top:171px;width:193px;height:492px;background:#1c2027;border-left:1px solid #30353e;border-radius:0 0 18px 0" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1080px);top:184.375px;font-size:11.5px;line-height:17.25px;color:#fff;white-space:nowrap;font-weight:700" >جدول المحتويات والصفحات</div><div style="position:absolute;left:915px;top:185px;width:14px;height:14px;line-height:0;;" >
+<svg
+  
+  xmlns="http://www.w3.org/2000/svg"
+  width="14"
+  height="14"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#e2e6ea"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 17 5-5-5-5" />
+  <path d="m13 17 5-5-5-5" />
+</svg>
+</div><div style="position:absolute;left:902px;top:213px;width:192px;height:1px;background:#30353e" ></div><div style="position:absolute;left:917px;top:228px;width:73px;height:105px;border-radius:5px;overflow:hidden;background:#20252c;border:1px solid #4a515b;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:55px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:19.4px;width:52px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:24.8px;width:49px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:46px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:35.6px;width:43px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:41px;width:54px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:51px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:48px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:57.2px;width:45px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:62.6px;width:42px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:68px;width:53px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:73.4px;width:50px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:47px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:84.2px;width:44px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:55px;height:1.5px;background:#8b939e"></i></div><div style="position:absolute;left:1003px;top:228px;width:74px;height:105px;border-radius:5px;overflow:hidden;background:#20252c;border:2px solid #dfe5ec;box-shadow:0 0 14px #fff4" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:56px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:19.4px;width:53px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:24.8px;width:50px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:47px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:35.6px;width:44px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:41px;width:55px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:52px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:49px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:57.2px;width:46px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:62.6px;width:43px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:68px;width:54px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:73.4px;width:51px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:48px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:84.2px;width:45px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:56px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:44px;width:56px;height:3.5px;background:#d6a92c"></i><i style="position:absolute;right:8px;top:49px;width:46px;height:3.5px;background:#2fb8ac"></i></div><div style="position:absolute;left:653px;width:600px;text-align:center;top:338.65px;font-size:10.5px;line-height:14.7px;color:#c6ccd3;white-space:nowrap;pointer-events:none;" >١٣</div><div style="position:absolute;left:1031px;top:338px;width:18px;height:16px;background:#3a414c;border-radius:3px" ></div><div style="position:absolute;left:740px;width:600px;text-align:center;top:338.65px;font-size:10.5px;line-height:14.7px;color:#fff;white-space:nowrap;pointer-events:none;" >١٤</div><div style="position:absolute;left:917px;top:367px;width:73px;height:105px;border-radius:5px;overflow:hidden;background:#20252c;border:1px solid #4a515b;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:55px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:19.4px;width:52px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:24.8px;width:49px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:46px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:35.6px;width:43px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:41px;width:54px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:51px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:48px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:57.2px;width:45px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:62.6px;width:42px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:68px;width:53px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:73.4px;width:50px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:47px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:84.2px;width:44px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:55px;height:1.5px;background:#8b939e"></i></div><div style="position:absolute;left:1003px;top:367px;width:74px;height:105px;border-radius:5px;overflow:hidden;background:#20252c;border:1px solid #4a515b;box-shadow:none" class="hv th" data-toast="انتقال إلى الصفحة"><i style="position:absolute;right:8px;top:14px;width:56px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:19.4px;width:53px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:24.8px;width:50px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:30.200000000000003px;width:47px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:35.6px;width:44px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:41px;width:55px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:46.400000000000006px;width:52px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:51.800000000000004px;width:49px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:57.2px;width:46px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:62.6px;width:43px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:68px;width:54px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:73.4px;width:51px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:78.80000000000001px;width:48px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:84.2px;width:45px;height:1.5px;background:#8b939e"></i><i style="position:absolute;right:8px;top:89.60000000000001px;width:56px;height:1.5px;background:#8b939e"></i></div><div style="position:absolute;left:653px;width:600px;text-align:center;top:478.65px;font-size:10.5px;line-height:14.7px;color:#c6ccd3;white-space:nowrap;pointer-events:none;" >١٥</div><div style="position:absolute;left:740px;width:600px;text-align:center;top:478.65px;font-size:10.5px;line-height:14.7px;color:#c6ccd3;white-space:nowrap;pointer-events:none;" >١٦</div><div style="position:absolute;left:902px;top:506px;width:192px;height:1px;background:#30353e" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1080px);top:518.375px;font-size:11.5px;line-height:17.25px;color:#fff;white-space:nowrap;font-weight:700" >فهرس المحتويات</div><div style="position:absolute;left:913px;top:542px;width:168px;height:26px;border-radius:6px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1073px);top:547.125px;font-size:10.5px;line-height:15.75px;color:#d5d9de;white-space:nowrap;pointer-events:none" >المقدمة</div><div style="position:absolute;left:913px;top:569px;width:168px;height:26px;border-radius:6px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1073px);top:574.125px;font-size:10.5px;line-height:15.75px;color:#d5d9de;white-space:nowrap;pointer-events:none" >الفصل الأول: الإطار العام</div><div style="position:absolute;left:913px;top:597px;width:168px;height:26px;border-radius:6px;" data-g="ch" ></div><div dir="rtl" style="position:absolute;right:calc(100% - 1073px);top:602.125px;font-size:10.5px;line-height:15.75px;color:#d5d9de;white-space:nowrap;pointer-events:none" >الفصل الثاني: التحليل الإحصائي</div><div style="position:absolute;left:913px;top:624px;width:168px;height:26px;border-radius:6px;background:#1d3a45" data-g="ch" class="on"></div><div dir="rtl" style="position:absolute;right:calc(100% - 1073px);top:629.125px;font-size:10.5px;line-height:15.75px;color:#4ad3e0;white-space:nowrap;pointer-events:none" >الفصل الثالث: مؤشرات الأداء</div></div><div id="toast"></div>
+<script>
+const S=document.getElementById('stage'),W=+S.dataset.w,H=+S.dataset.h,TH=document.body.hasAttribute('data-thumb');
+let K=1;function fit(){K=Math.min(innerWidth/W,innerHeight/H);S.style.transform='translate('+(innerWidth-W*K)/2+'px,'+(innerHeight-H*K)/2+'px) scale('+K+')'}
+addEventListener('resize',fit);fit();
+const $=(q,r)=>(r||document).querySelector(q),$$=(q,r)=>[...(r||document).querySelectorAll(q)];
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)}
+let playing=!document.body.hasAttribute('data-paused');
+function setPlay(p){playing=p;$$('.ps').forEach(e=>e.style.display=p?'':'none');$$('.pl').forEach(e=>e.style.display=p?'none':'');$$('video').forEach(v=>p?v.play():v.pause())}
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function setSl(el,v){v=Math.max(0,Math.min(1,v));el.style.setProperty('--v',v);el.dispatchEvent(new CustomEvent('sl',{detail:v}));
+ if(el.dataset.prog){const d=+el.dataset.prog,p=el.dataset.pad;$$('[data-cur]').forEach(t=>t.textContent=(p?'0':'')+fmt(v*d));$$('[data-rem]').forEach(t=>t.textContent='-'+(p?'0':'')+fmt(d-v*d));
+ $$('[data-head]').forEach(h=>{const a=+h.dataset.a,b=+h.dataset.b;h.style.transform='translateX('+((b-a)*v+a-+h.dataset.head)+'px)'});
+ $$('.sl[data-prog]').forEach(o=>o!==el&&o.style.setProperty('--v',v))}}
+document.addEventListener('pointerdown',e=>{const s=e.target.closest('.sl');if(!s)return;const mv=ev=>{const r=s.getBoundingClientRect();setSl(s,(ev.clientX-r.left)/r.width)};mv(e);
+ const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+const PR=['background','color','boxShadow','borderColor','fontWeight'];
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-play],[data-g],[data-tog],[data-toast],[data-seek]');if(!c)return;
+ if(c.dataset.play!==undefined)setPlay(!playing);
+ if(c.dataset.g){const cur=$('[data-g="'+c.dataset.g+'"].on');if(cur!==c){if(cur){PR.forEach(p=>{const a=cur.style[p];cur.style[p]=c.style[p];c.style[p]=a});cur.classList.remove('on')}c.classList.add('on')}}
+ if(c.dataset.tog!==undefined){c.classList.toggle('off')}
+ if(c.dataset.seek){const s=$('.sl[data-prog]');if(s)setSl(s,+s.style.getPropertyValue('--v')+ +c.dataset.seek/+s.dataset.prog)}
+ if(c.dataset.toast)toast(c.dataset.toast);
+});
+if(!TH){let last=performance.now();setInterval(()=>{const n=performance.now(),d=(n-last)/1000;last=n;if(!playing)return;
+ const s=$('.sl[data-prog]');if(s&&!s.matches(':active')){let v=+s.style.getPropertyValue('--v')+d/+s.dataset.prog;setSl(s,v>=1?0:v)}
+ $$('.eq i').forEach(b=>b.style.transform='scaleY('+(0.35+Math.random()*0.9).toFixed(2)+')')},250)}
+const cv=$('#ink'),g=cv.getContext('2d');let mode='pen',col='#38bdf8',dn=false,hist=[];
+cv.onpointerdown=e=>{dn=true;hist.push(g.getImageData(0,0,cv.width,cv.height));g.beginPath();g.moveTo(...pt(e));cv.setPointerCapture(e.pointerId)};
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*cv.width,(e.clientY-r.top)/r.height*cv.height]};
+cv.onpointermove=e=>{if(!dn||mode==='sel')return;g.lineCap=g.lineJoin='round';g.globalCompositeOperation=mode==='erase'?'destination-out':'source-over';g.globalAlpha=mode==='hl'?.12:1;g.strokeStyle=col;g.lineWidth=mode==='hl'?22:mode==='erase'?36:4;g.lineTo(...pt(e));g.stroke();if(mode==='hl'){g.beginPath();g.moveTo(...pt(e))}};
+cv.onpointerup=()=>dn=false;
+$$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;cv.style.pointerEvents=mode==='sel'?'none':'auto'}));
+$$('[data-col]').forEach(b=>b.addEventListener('click',()=>{col=b.dataset.col;mode='pen';$$('[data-col]').forEach(x=>x.style.outline='0');b.style.outline='1.5px solid '+col;b.style.outlineOffset='2px'}));
+$$('[data-undo]').forEach(b=>b.addEventListener('click',()=>{const s=hist.pop();s?g.putImageData(s,0,0):toast('لا يوجد ما يمكن التراجع عنه')}));
+let z=100;$$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{z=Math.max(60,Math.min(160,z+ +b.dataset.zoom));$('#zv').textContent=z+'%';$('#page').style.transform='scale('+z/100+')'}));let pn=14;const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);$$('[data-pg]').forEach(b=>b.addEventListener('click',()=>{pn=Math.max(1,Math.min(350,pn+ +b.dataset.pg));$('#pg').textContent='صفحة '+ar(pn)+' من ٣٥٠'}));</script></body></html>

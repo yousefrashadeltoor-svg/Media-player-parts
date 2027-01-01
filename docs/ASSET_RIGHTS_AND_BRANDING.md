@@ -1,21 +1,25 @@
-# Branding, personal imagery, and asset rights
+# سياسة العلامات التجارية والأصول والحقوق | Asset rights & branding
 
-The source collections may contain brand names, platform references, sample accounts, creator names, portraits, avatars and third-party images. These require deliberate review before presenting a template as neutral or redistributable.
+تحتوي بعض المصادر على أسماء شركات ومنصات وحسابات تجريبية وصور وأيقونات وخطوط ووسائط خارجية. وجود الملف داخل المستودع لا يمنح تلقائيًا حق إعادة توزيعه.
 
-## Review rules
+## سياسة المراجعة
 
-- Remove visible company, platform and product branding when it is not essential to the generic function of the template.
-- Preserve layout, controls, accessibility and intended interactions while changing visible labels to neutral names.
-- Do not blindly replace brand terms used by imports, APIs, package names or functional identifiers.
-- Visually inspect portrait and avatar images. A filename hint alone does not prove that an image depicts a person.
-- Replace images only with original work or assets whose redistribution terms are documented and compatible with the intended use.
-- Preserve source credits, third-party license files, font notices and attribution requirements.
-- Do not claim all branding or people have been removed until all visible screens and relevant images have been reviewed.
+1. إزالة العلامة التجارية الظاهرة من واجهة القالب عندما لا تكون جزءًا ضروريًا من وظيفته.
+2. الحفاظ على التخطيط والتفاعلات وإمكانية الوصول عند تعديل النصوص المرئية.
+3. عدم استبدال أسماء الحزم أو الدوال أو واجهات API أو مسارات الاستيراد لمجرد احتوائها على اسم علامة تجارية.
+4. مراجعة الصور بصريًا؛ اسم الملف وحده لا يثبت هوية صاحب الصورة أو حق إعادة استخدامها.
+5. استخدام صورة بديلة فقط عندما تكون أصلية أو توجد صلاحية واضحة لإعادة توزيعها.
+6. الحفاظ على نسب الفضل وإشعارات الترخيص ومتطلبات الخطوط والأيقونات والمكونات الخارجية.
+7. عدم الادعاء بإزالة جميع العلامات أو صور الأشخاص إلا بعد مراجعة كل واجهة وكل صورة مرشحة.
 
-## Current audit scope
+## أدوات التدقيق
 
-scripts/scan_branding_and_images.py produces candidate text matches and image filenames that suggest a portrait/avatar. It is a screening aid, not a complete visual-recognition or licensing system. It cannot decide whether a word appears visibly in a rendered interface or whether a third-party image may be redistributed.
+- <code>scripts/scan_branding_and_images.py</code>: فحص مرشحات النصوص وأسماء الصور.
+- <code>BRANDING_AND_IMAGE_AUDIT.md</code>: تقرير مراجعة المرشحات.
+- <code>BRANDING_AND_IMAGE_AUDIT.json</code>: نتائج منظمة للاستخدام الآلي.
+- <code>Media-Template-Studio/SCREENSHOT_REPORT.json</code>: نتائج المعاينة الفعلية.
 
-The earlier cleanup of visible labels was partial. The next build generates an audit report for the remaining review. The repository does not claim full branding or portrait neutralization until every candidate and screenshot has been inspected and replacements documented.
+> [!WARNING]
+> الفحص النصي لا يثبت أن العلامة تظهر للمستخدم، ولا يحدد وحده هوية شخص داخل صورة، ولا يثبت ترخيص الصورة. يلزم الفحص البصري والتحقق من المصدر.
 
-The root LICENSE applies only to original contributions and does not supersede third-party rights. Review THIRD_PARTY_NOTICES.md before redistribution.
+الترخيص الموجود في جذر المستودع يغطي المساهمات الأصلية فقط ولا يلغي تراخيص الأطراف الثالثة. راجع [إشعارات الأطراف الثالثة](../THIRD_PARTY_NOTICES.md) قبل إعادة التوزيع.

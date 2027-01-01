@@ -1,0 +1,7 @@
+node_modules/
+.git/
+Media-Template-Studio/public/
+**/node_modules/
+**/.next/
+**/dist/
+**/out/

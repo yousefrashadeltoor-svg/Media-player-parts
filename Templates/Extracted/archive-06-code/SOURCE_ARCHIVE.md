@@ -1,9 +1,13 @@
-# Source archive
+# بطاقة مصدر الأرشيف | Source archive record
 
-- Original path: source-archives/memories-gallery/code.zip
-- SHA-256: b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2
-- Compressed size: 7943475 bytes
-- Extracted file count: 71
-- Expanded size: 9348053 bytes
+| البيان | القيمة |
+|---|---|
+| الاسم العربي | أرشيف مشروع معرض الذكريات |
+| المسار الأصلي | <code>source-archives/memories-gallery/code.zip</code> |
+| مسار الاستخراج | <code>Templates/Extracted/archive-06-code/</code> |
+| بصمة SHA-256 | <code>b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2</code> |
+| الحجم المضغوط | 7,943,475 بايت |
+| الملفات المستخرجة | 71 |
+| الحجم بعد الاستخراج | 9,348,053 بايت |
 
-The original ZIP remains unchanged in its original repository path.
+الأرشيف الأصلي محفوظ دون تغيير في مساره الأصلي.

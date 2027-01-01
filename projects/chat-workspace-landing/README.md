@@ -1,23 +1,20 @@
-# Chat Workspace Landing Interface
+# واجهة مساحة الدردشة | Chat Workspace Landing
 
-An independent landing-page and chat-interface source project.
+مشروع مستقل لواجهة هبوط ومساحة دردشة غنية بالعناصر المرئية.
 
-## Purpose
+| المسار التقني | التسمية العربية | المسؤولية |
+|---|---|---|
+| <code>app/</code> | التطبيق | صفحات الواجهة والتخطيطات. |
+| <code>components/</code> | المكونات | بطاقات الدردشة والشارات والعناصر القابلة لإعادة الاستخدام. |
+| <code>components/icons/</code> | الأيقونات | رموز الواجهة. |
+| <code>public/</code> | الملفات العامة | الصور والأصول الثابتة. |
+| <code>styles/</code> | الأنماط | ملفات التنسيق. |
+| <code>hooks/</code> و<code>lib/</code> | الخطافات والمكتبات المساعدة | سلوك مشترك وبيانات مساعدة. |
 
-This directory contains the original Next.js source for a media-rich chat workspace landing experience.
+## البناء
 
-## Key paths
+اتبع أوامر وإصدارات الاعتماديات في ملف الحزمة. يجب الحفاظ على مسارات الأصول النسبية عند دمج الواجهة في مشروع آخر.
 
-- app/: page and application layout.
-- components/: chat card, identity badge, footer and reusable interface parts.
-- public/: static images, icons and other assets.
-- styles/: global design resources.
-- package.json and lockfile: dependencies and build configuration.
+## الحقوق
 
-## Build
-
-Follow the scripts and dependency versions in the included package manifest. Preserve the original relative asset paths.
-
-## Attribution and asset rights
-
-Review third-party images, fonts, icons, packages and their license notices before redistribution.
+راجع تراخيص الصور والخطوط والأيقونات والحزم قبل إعادة التوزيع.

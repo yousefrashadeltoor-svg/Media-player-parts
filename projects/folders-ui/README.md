@@ -1,26 +1,23 @@
-# Project Workspace Interface
+# واجهة إدارة المجلدات | Folders UI
 
-An independent interface project for organizing workspaces and project folders.
+مشروع مستقل مبني باستخدام Next.js لتنظيم مساحات العمل والمجلدات والمشروعات.
 
-## Purpose
+## خريطة الملفات
 
-This directory contains the original Next.js application source.
+| المسار التقني | الاسم العربي |
+|---|---|
+| <code>app/</code> | صفحات التطبيق والتخطيط العام |
+| <code>components/</code> | مكونات الواجهة ومكونات المجلدات |
+| <code>contexts/</code> | الحالة المشتركة وسياقات التطبيق |
+| <code>hooks/</code> | خطافات React والسلوك القابل لإعادة الاستخدام |
+| <code>lib/</code> | البيانات والدوال المساعدة |
+| <code>public/</code> | الأيقونات والأصول الثابتة |
+| <code>styles/</code> | التنسيقات العامة |
 
-## Key paths
+## التشغيل والبناء
 
-- app/: route entry points and shared page styling.
-- components/: reusable interface and project-folder components.
-- contexts/: shared application state and interaction providers.
-- hooks/: reusable state and interaction hooks.
-- lib/: project data and helper utilities.
-- public/: image and icon assets used by this project.
-- styles/: global stylesheet resources.
-- package.json and pnpm-lock.yaml: dependency and build configuration.
+استخدم مدير الحزم وإصدارات الاعتماديات المسجلة في <code>package.json</code> وملف القفل. لا تستبدل بنية المصدر قبل مراجعة الاستيرادات ومسارات الأصول.
 
-## Build
+## الحقوق
 
-Use the dependency manager and versions declared by the package manifest and lockfile. Do not replace the original source structure without checking imports and asset paths.
-
-## Attribution and asset rights
-
-Review image, icon, font and dependency licenses before redistribution. Original source files are preserved in this repository.
+راجع تراخيص الصور والأيقونات والخطوط والاعتماديات قبل إعادة التوزيع. يحتفظ المستودع بمصدر المشروع في مجلده المستقل.

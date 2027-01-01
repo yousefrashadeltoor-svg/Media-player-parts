@@ -1,25 +1,17 @@
-# Folder guide
+# دليل مجلد GitHub | GitHub folder guide
 
-**Path:** `.github/`
+**المسار التقني:** <code>.github/</code>
 
-## Purpose
+## الغرض
 
-GitHub repository metadata and automation configuration. The nested `workflows/` directory holds the CI, archive preparation, gallery build, and deployment pipeline definitions.
+يحتوي على بيانات وإعدادات المستودع وأتمتة GitHub. المجلد الفرعي <code>workflows/</code> يضم مسارات تجهيز المصدر وبناء المعرض والنشر.
 
-## Contents
+## المحتويات
 
-- Child directories: **1** (`workflows/`).
-- Direct file index: [FILE_INDEX.md](FILE_INDEX.md).
-- Automation overview: [README.md](README.md).
+- دليل هذا المجلد: <code>FOLDER_GUIDE.md</code>
+- الفهرس: <code>FILE_INDEX.md</code>
+- تعريفات الأتمتة: <code>workflows/</code>
 
-## Child directories
+## الصلاحيات والصيانة
 
-- `workflows/`: GitHub Actions workflow definitions. Each workflow declares its triggers, permissions, jobs, and steps.
-
-## File types
-
-This directory primarily contains YAML automation files in the nested workflows directory.
-
-## Safety and maintenance
-
-Review the permissions and branch restrictions of a workflow before changing it. Deployment uses the protected `github-pages` environment and a default-branch workflow. The invalid archive is not handled by GitHub Actions and must remain excluded.
+راجع صلاحيات كل Workflow والفرع الذي يعمل عليه قبل إجراء أي تعديل. يتم النشر عبر بيئة <code>github-pages</code> المحمية ومن خلال Workflow منفصل على الفرع الافتراضي.

@@ -1,3 +1,15 @@
-# Complete projects
+# المشروعات الكاملة | Complete projects
 
-These directories contain complete application projects rather than isolated components. Each project keeps its own package manifest, source structure, static assets and project guide. See the README.md and FILE_INDEX.md within each project. Two ZIP-based projects remain under their respective extraction folders to preserve provenance.
+تضم هذه المجموعة تطبيقات ومشروعات واجهة كاملة، وليست مجرد مكونات منفردة. يحتفظ كل مشروع بملف تعريف الحزم وهيكل المصدر والأصول الخاصة به.
+
+| الاسم العربي | المسار التقني | طبيعة المشروع |
+|---|---|---|
+| واجهة إدارة المجلدات | <code>folders-ui/</code> | تطبيق لتنظيم مساحات العمل والمجلدات. |
+| معرض الصور بالتمرير المستمر | <code>infinite-scrolling-images/</code> | واجهة معرض صور ذات تمرير مستمر. |
+| واجهة مساحة الدردشة | <code>chat-workspace-landing/</code> | صفحة هبوط ومكونات مساحة دردشة. |
+| مشغل الموسيقى | <code>music-player/</code> | واجهة مشغل وسائط ومكوناته. |
+
+يوجد مشروعان إضافيان داخل مجموعتي الاستخراج الخامسة والسادسة حتى تظل علاقتهما بالأرشيفين الأصليين موثقة.
+
+> [!NOTE]
+> لكل مشروع ملف README محلي وفهرس FILE_INDEX يشرح الملفات والمسارات.

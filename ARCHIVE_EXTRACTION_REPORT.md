@@ -1,63 +1,93 @@
-# Repository archive extraction audit
+# تقرير مراجعة واستخراج الأرشيفات | Archive extraction report
 
-- ZIP archives found: 6
-- Successfully extracted: 6
-- Blocked/failed: 0
-- Total expanded bytes: 30,147,409
-- Explicitly excluded invalid file: EXCLUDED-INVALID-ARCHIVE-DO-NOT-OPEN.txt (not opened or read).
+## الملخص التنفيذي
 
-Each archive is extracted into its own directory under Templates/Extracted/; source ZIPs are retained unchanged.
+| المؤشر | النتيجة |
+|---|---:|
+| أرشيفات ZIP الصالحة التي تم العثور عليها | **6** |
+| الأرشيفات المستخرجة بنجاح | **6** |
+| الأرشيفات الفاشلة أو المحجوبة | **0** |
+| الحجم الإجمالي بعد الاستخراج | **30,147,409 بايت** |
+| الملف المستبعد غير الصالح | <code>EXCLUDED-INVALID-ARCHIVE-DO-NOT-OPEN.txt</code> |
 
-## 1. source-archives/templates/templates-30.zip
+> [!IMPORTANT]
+> لكل أرشيف مجلد استخراج مستقل تحت <code>Templates/Extracted/</code>. الأرشيفات الأصلية محفوظة دون إعادة ضغط أو تعديل. الملف غير الصالح لم يُفتح أو يُقرأ.
 
-- Status: extracted
-- SHA-256: e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125
-- Compressed: 3,698,535 bytes; expanded: 5,593,210 bytes
-- Files extracted: 31
-- File types: .html: 31
-- Preview/entry files: index.html
+## 01 — ثلاثون قالب HTML
 
-## 2. source-archives/templates/templates-31.zip
+- **الأرشيف الأصلي:** <code>source-archives/templates/templates-30.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-01-templates-30/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125</code>
+- **الحجم المضغوط:** 3,698,535 بايت.
+- **الحجم بعد الاستخراج:** 5,593,210 بايت.
+- **عدد الملفات:** 31.
+- **الأنواع:** 31 ملف HTML.
+- **ملف الدخول المحدد:** <code>index.html</code>.
 
-- Status: extracted
-- SHA-256: bc0cb8dfc39393af3c8b658b9d8f70e41bf211cb36710c7e7434870234a6bdf9
-- Compressed: 5,970,669 bytes; expanded: 7,959,249 bytes
-- Files extracted: 173
-- File types: .css: 1, .html: 1, .jpg: 137, .md: 1, .tsx: 33
-- Preview/entry files: none identified
+## 02 — قوالب React وملفاتها
 
-## 3. source-archives/video-player-designs/cineframe-12-video-players.zip
+- **الأرشيف الأصلي:** <code>source-archives/templates/templates-31.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-02-templates-31/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>bc0cb8dfc39393af3c8b658b9d8f70e41bf211cb36710c7e7434870234a6bdf9</code>
+- **الحجم المضغوط:** 5,970,669 بايت.
+- **الحجم بعد الاستخراج:** 7,959,249 بايت.
+- **عدد الملفات:** 173.
+- **الأنواع:** ملف CSS واحد، ملف HTML واحد، 137 صورة JPEG، ملف Markdown واحد، و33 ملف TSX.
+- **ملفات دخول مستقلة:** لم يتم تحديد ملف واحد بوصفه نقطة دخول موحدة لكل المكونات.
 
-- Status: extracted
-- SHA-256: a5b3e406325f7f6c1a4acd139016baa40e71cb32afda2bcd24da5347d1cde7c4
-- Compressed: 351,160 bytes; expanded: 348,866 bytes
-- Files extracted: 14
-- File types: .html: 13, .md: 1
-- Preview/entry files: cineframe-12-templates/index.html
+## 03 — مجموعة CineFrame
 
-## 4. source-archives/video-player-designs/frame-10-video-players.zip
+- **الأرشيف الأصلي:** <code>source-archives/video-player-designs/cineframe-12-video-players.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-03-cineframe-12-video-players/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>a5b3e406325f7f6c1a4acd139016baa40e71cb32afda2bcd24da5347d1cde7c4</code>
+- **الحجم المضغوط:** 351,160 بايت.
+- **الحجم بعد الاستخراج:** 348,866 بايت.
+- **عدد الملفات:** 14.
+- **الأنواع:** 13 HTML وملف Markdown واحد.
+- **ملف الدخول:** <code>cineframe-12-templates/index.html</code>.
 
-- Status: extracted
-- SHA-256: 05efcdf31edaaf1ff09a008316188c39839370683ca20082b90ffcc68134d4d1
-- Compressed: 6,366,219 bytes; expanded: 6,364,151 bytes
-- Files extracted: 13
-- File types: .html: 10, .jpg: 1, .mp4: 1, .txt: 1
-- Preview/entry files: none identified
+## 04 — مجموعة Frame
 
-## 5. source-archives/music-player-options/develop-music-player-templates.zip
+- **الأرشيف الأصلي:** <code>source-archives/video-player-designs/frame-10-video-players.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-04-frame-10-video-players/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>05efcdf31edaaf1ff09a008316188c39839370683ca20082b90ffcc68134d4d1</code>
+- **الحجم المضغوط:** 6,366,219 بايت.
+- **الحجم بعد الاستخراج:** 6,364,151 بايت.
+- **عدد الملفات:** 13.
+- **الأنواع:** 10 HTML وصورة JPEG واحدة وفيديو MP4 واحد وملف نصي واحد.
+- **ملف دخول موحد:** لم يتم تحديده.
 
-- Status: extracted
-- SHA-256: c2dbad7df8f9f9eefcb731bec6b1b35be044cc32edd979974eff6e8c339d98e0
-- Compressed: 536,878 bytes; expanded: 533,880 bytes
-- Files extracted: 23
-- File types: .css: 2, .html: 1, .jpg: 5, .json: 3, .ts: 7, .tsx: 5
-- Preview/entry files: index.html
+## 05 — خيارات مشغلات الموسيقى
 
-## 6. source-archives/memories-gallery/code.zip
+- **الأرشيف الأصلي:** <code>source-archives/music-player-options/develop-music-player-templates.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-05-develop-music-player-templates/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>c2dbad7df8f9f9eefcb731bec6b1b35be044cc32edd979974eff6e8c339d98e0</code>
+- **الحجم المضغوط:** 536,878 بايت.
+- **الحجم بعد الاستخراج:** 533,880 بايت.
+- **عدد الملفات:** 23.
+- **الأنواع:** ملفا CSS، ملف HTML، خمس صور JPEG، ثلاثة ملفات JSON، سبعة ملفات TS، وخمسة ملفات TSX.
+- **ملف الدخول:** <code>index.html</code>.
 
-- Status: extracted
-- SHA-256: b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2
-- Compressed: 7,943,475 bytes; expanded: 9,348,053 bytes
-- Files extracted: 71
-- File types: .css: 1, .html: 1, .json: 5, .md: 3, .png: 40, .toml: 1, .ts: 2, .tsx: 2, .txt: 5, .yaml: 1, [no extension]: 10
-- Preview/entry files: index.html
+## 06 — مشروع معرض الذكريات
+
+- **الأرشيف الأصلي:** <code>source-archives/memories-gallery/code.zip</code>
+- **مجلد الاستخراج:** <code>Templates/Extracted/archive-06-code/</code>
+- **الحالة:** تم الاستخراج بنجاح.
+- **بصمة SHA-256:** <code>b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2</code>
+- **الحجم المضغوط:** 7,943,475 بايت.
+- **الحجم بعد الاستخراج:** 9,348,053 بايت.
+- **عدد الملفات:** 71.
+- **الأنواع:** CSS وHTML وJSON وMarkdown وPNG وTOML وTypeScript وTSX وTXT وYAML وملفات دون امتداد.
+- **ملف الدخول:** <code>index.html</code>.
+
+## ضوابط سلامة المصدر
+
+- لا تُدمج مجموعتان في مجلد استخراج واحد.
+- لا تُعدّل الأرشيفات الأصلية عند تحديث النسخ المستخرجة.
+- احتفظ ببصمة SHA-256 للمقارنة عند الحاجة.
+- لا تفتح الملف المستبعد ولا تمرره إلى أدوات استخراج أو فحص.

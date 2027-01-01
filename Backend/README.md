@@ -1,9 +1,21 @@
-# Backend
+# مرجع البنية الخلفية | Backend reference
 
-The Media Template Studio gallery is a static GitHub Pages site. It does not require an API server, database, API key, OAuth client, or private environment variable.
+**حالة المعرض:** موقع ثابت يتم بناؤه ونشره عبر GitHub Pages.
 
-The GitHub Actions workflow builds the gallery catalog, per-template downloadable ZIP packages, screenshot previews, and static previews for the complete music-player and memories-gallery projects.
+## هل يحتاج المعرض إلى خادم خلفي؟
 
-No server secrets are needed for these functions. Do not add private credentials to this directory.
+لا يحتاج التصفح أو البحث المحلي أو عرض المعاينات أو تنزيل الحزم إلى خادم API أو قاعدة بيانات أو مفتاح API أو عميل OAuth أو متغيرات بيئة سرية.
 
-If a future optional service requires configuration, document its exact environment variable name and purpose in this folder and add only a placeholder to .env.example.
+تُبنى البيانات والمعاينات والحزم في GitHub Actions، ثم تُنشر كملفات ثابتة.
+
+## مسار النشر
+
+1. تجهيز الأرشيفات والملفات.
+2. بناء الكتالوج والمعاينات والحزم.
+3. اختبار الصفحات والروابط وملفات ZIP.
+4. رفع مخرجات الموقع كـArtifact.
+5. نشر النسخة المعتمدة على GitHub Pages من الفرع المسموح له.
+
+## إدارة الأسرار
+
+لا تضع كلمات مرور أو مفاتيح أو رموز وصول في هذا المجلد. إذا أضيفت خدمة اختيارية مستقبلًا، وثّق اسم كل متغير وسبب استخدامه، وضع قيمًا وهمية فقط في <code>.env.example</code>.

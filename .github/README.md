@@ -1,5 +1,11 @@
-# GitHub automation
+# أتمتة المستودع | GitHub automation
 
-This directory contains repository automation configuration. Workflows live in the nested `workflows/` directory.
+هذا المجلد يضم إعدادات GitHub الخاصة بالمستودع. تعريفات الأتمتة موجودة داخل <code>workflows/</code>.
 
-See [FOLDER_GUIDE.md](FOLDER_GUIDE.md) for the folder purpose and [FILE_INDEX.md](FILE_INDEX.md) for the direct contents. GitHub Actions definitions should be reviewed before changing permissions, branch targets, or deployment behavior.
+## الملفات والمجلدات
+
+- <code>FOLDER_GUIDE.md</code> — دليل مجلد GitHub.
+- <code>FILE_INDEX.md</code> — فهرس المحتويات.
+- <code>workflows/</code> — تعريفات GitHub Actions للبناء وتجهيز المصادر والنشر.
+
+راجع الصلاحيات ومحفزات التشغيل والفروع المستهدفة قبل تعديل أي Workflow.

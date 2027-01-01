@@ -11,3 +11,6 @@
 .preview-source img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#090a0d}
 .preview-source span{max-width:34rem;padding:12px;text-align:center}
 .preview-actions a[hidden]{display:none}
+
+/* الهوية البصرية الأصلية — Original SVG identity */
+.brand-mark{background:transparent!important;box-shadow:none!important;overflow:hidden;padding:0}.brand-mark img{display:block;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 3px 9px #53d5b522)}

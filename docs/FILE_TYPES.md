@@ -1,23 +1,47 @@
-# File types
+# مرجع أنواع الملفات | File types reference
 
-| Extension | Type | Typical purpose |
+الاسم العربي يشرح وظيفة الامتداد، بينما يظل الامتداد التقني كما هو في الملفات.
+
+## ملفات الواجهات والمصدر
+
+| الامتداد | الاسم العربي | الاستخدام |
 |---|---|---|
-| .html / .htm | HTML document | Standalone template, web page or preview. |
-| .tsx / .jsx | React component | UI components and application screens. |
-| .ts / .js / .mjs | TypeScript / JavaScript | Application logic, build scripts and tooling. |
-| .py | Python source | Catalog generation, extraction, audits and documentation. |
-| .css / .scss | Stylesheet | Layout, typography and visual rules. |
-| .json | Structured data | Catalogs, manifests, dependency declarations and settings. |
-| .yml / .yaml | YAML configuration | GitHub Actions and project configuration. |
-| .md | Markdown | Project guides, folder guides, indexes, provenance and notices. |
-| .zip | ZIP archive | Original source collection or generated individual package. |
-| .png / .jpg / .jpeg / .webp | Image | Preview captures and visual assets. |
-| .svg | Vector image | Scalable icons or vector artwork. |
-| .mp4 / .mp3 / .wav / .webm | Media | Video and audio resources. |
-| .toml | TOML configuration | Tool or application settings. |
-| .txt | Plain text | Notes and text data. |
-| .woff / .woff2 | Web font | Local typography resources. |
+| <code>.html</code> / <code>.htm</code> | صفحة HTML | صفحة مستقلة أو نقطة دخول لمعاينة قالب. |
+| <code>.tsx</code> | مكوّن React مع TypeScript | مكوّن واجهة أو شاشة تطبيق. |
+| <code>.jsx</code> | مكوّن React | واجهة مبنية باستخدام React وJavaScript. |
+| <code>.ts</code> | مصدر TypeScript | منطق أو إعدادات أو تعريفات أنواع. |
+| <code>.js</code> | مصدر JavaScript | تفاعلات الواجهة أو منطق التطبيق. |
+| <code>.mjs</code> | وحدة JavaScript | أداة بناء أو سكربت ES Modules. |
+| <code>.py</code> | سكربت Python | فهرسة أو بناء أو فحص أو أتمتة. |
+| <code>.css</code> / <code>.scss</code> | ملف تنسيقات | الألوان والتخطيط والخطوط والتجاوب. |
 
-## Naming
+## البيانات والإعدادات والتوثيق
 
-Top-level folders use descriptive English slugs. Original archive filenames are preserved. Extracted folders use stable numbered names. Internal filenames inside source projects are retained where imports, routing or provenance may depend on them.
+| الامتداد | الاسم العربي | الاستخدام |
+|---|---|---|
+| <code>.json</code> | بيانات JSON | كتالوج أو إعدادات أو تعريف اعتماديات. |
+| <code>.yml</code> / <code>.yaml</code> | إعدادات YAML | مسارات GitHub Actions وإعدادات البناء. |
+| <code>.toml</code> | إعدادات TOML | إعدادات أدوات أو مشروع. |
+| <code>.lock</code> | ملف قفل الاعتماديات | تثبيت الإصدارات الدقيقة للحزم. |
+| <code>.md</code> | مستند Markdown | README والدليل والفهرس والتوثيق. |
+| <code>.txt</code> | ملف نصي | ملاحظة أو سجل أو محتوى بسيط. |
+| <code>.zip</code> | أرشيف ZIP | مجموعة أصلية أو حزمة تنزيل مستقلة. |
+
+## الصور والوسائط والخطوط
+
+| الامتداد | الاسم العربي | الاستخدام |
+|---|---|---|
+| <code>.png</code> | صورة PNG | صور شفافة أو لقطات شاشة. |
+| <code>.jpg</code> / <code>.jpeg</code> | صورة JPEG | صور فوتوغرافية ومعاينات. |
+| <code>.webp</code> | صورة WebP | صور محسنة للويب. |
+| <code>.svg</code> | رسم متجهي SVG | شعار وأيقونات ورسوم قابلة للتكبير. |
+| <code>.mp4</code> / <code>.webm</code> | فيديو | عينات وسائط أو مواد للقوالب. |
+| <code>.mp3</code> / <code>.wav</code> | صوت | ملفات صوتية للقوالب. |
+| <code>.woff</code> / <code>.woff2</code> | خط ويب | ملفات خطوط محلية للواجهة. |
+
+## قواعد التسمية
+
+- الاسم العربي يوضح وظيفة الملف في التوثيق.
+- الاسم الإنجليزي والامتداد يظلان مطابقين لمسار الملف الحقيقي.
+- ملفات قفل الاعتماديات تحفظ كما هي لضمان تكرار البناء.
+- لا يُعاد تسمية الصور أو المكونات المستوردة دون تحديث جميع المراجع إليها.

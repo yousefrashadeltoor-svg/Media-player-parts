@@ -1,3 +1,6 @@
-# Excluded source files
+# الملفات المستبعدة | Excluded files
 
-The file in this directory was explicitly marked invalid and not to be used. It has not been opened, parsed or extracted. Do not treat it as a usable ZIP archive.
+يضم هذا المجلد ملفًا تم تحديده صراحةً على أنه غير صالح وغير مطلوب استخدامه.
+
+> [!CAUTION]
+> لم يتم فتح الملف أو قراءته أو تحليله أو استخراجه. لا تتعامل معه على أنه أرشيف ZIP صالح ولا تحاول إدخاله في أي مسار بناء أو استخراج.

@@ -1,0 +1,24 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD033": false,
+    "MD034": false,
+    "MD041": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD036": false,
+    "MD046": {
+      "style": "fenced"
+    }
+  },
+  "globs": [
+    "**/*.md"
+  ],
+  "ignores": [
+    "node_modules/**",
+    ".git/**",
+    "Media-Template-Studio/public/**"
+  ]
+}

@@ -1,5 +1,13 @@
-# Original source archives
+# أرشيفات المصدر الأصلية | Original source archives
 
-Original uploaded ZIPs are grouped by source family. Their bytes are retained unchanged. Extracted copies are kept separately under Templates/Extracted/.
+تُحفظ هنا ملفات ZIP الأصلية بعد تصنيفها في مجموعات واضحة. لا تُخلط هذه الملفات بنسخ الاستخراج الموجودة تحت <code>Templates/Extracted/</code>.
 
-See docs/SOURCE_ARCHIVES.md for original paths, extraction destinations and SHA-256 checksums. The invalid file is isolated under excluded/ and must not be opened or extracted.
+| المجموعة العربية | المجلد التقني |
+|---|---|
+| قوالب HTML وReact | <code>templates/</code> |
+| تصميمات مشغلات الفيديو | <code>video-player-designs/</code> |
+| خيارات مشغلات الموسيقى | <code>music-player-options/</code> |
+| معرض الذكريات | <code>memories-gallery/</code> |
+| ملفات غير صالحة مستبعدة | <code>excluded/</code> |
+
+راجع [سجل الأرشيفات](../docs/SOURCE_ARCHIVES.md) للبصمات الرقمية والمسارات. لا تفتح الملف الموجود في <code>excluded/</code> أو تحاول استخراجه.

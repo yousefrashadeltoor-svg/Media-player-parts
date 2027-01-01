@@ -1,12 +1,10 @@
-# File index
+# فهرس مسارات الأتمتة | Workflow file index
 
-**Directory:** `.github/workflows/`
+**المسار التقني:** <code>.github/workflows/</code>
 
-## Files
-
-| File | Type | Description |
+| الاسم العربي | الملف التقني | الوظيفة |
 |---|---|---|
-| [pages.yml](<./pages.yml>) | GitHub Actions YAML workflow | Builds the full gallery, generates repository documentation, audits possible branding/image candidates, creates live previews and screenshots, validates downloads, and uploads the verified static site. |
-| [repository-prep.yml](<./repository-prep.yml>) | GitHub Actions YAML workflow | Runs the archive preparation and extraction/inventory workflow. |
+| بناء المعرض والتحقق منه | <code>pages.yml</code> | يولّد التوثيق، ويبني المعاينات، ويتحقق من الحزم، ويرفع الموقع الثابت. |
+| تجهيز الأرشيفات | <code>repository-prep.yml</code> | جرد الأرشيفات وفصل عمليات الاستخراج مع استبعاد الملف غير الصالح. |
 
-The Pages deployment workflow is present on the default branch under this same path as `pages-default-branch.yml`.
+ملف النشر <code>pages-default-branch.yml</code> موجود على الفرع الافتراضي ويستخدم Artifact البناء المعتمد.

@@ -1,14 +1,22 @@
-# Third-party notices and provenance
+# إشعارات الأطراف الثالثة ومصادر الأصول | Third-party notices
 
-The repository contains original source archives and projects that may include third-party components, dependencies, imagery, fonts, brand assets or license notices.
+يضم المستودع أرشيفات أصلية ومشروعات قد تحتوي على مكونات أو اعتماديات أو صور أو خطوط أو شعارات أو إشعارات تراخيص تابعة لأطراف أخرى.
 
-The root MITNC-1.0 license applies only to original portfolio contributions by Joseph M.R. It does not relicense third-party works.
+الترخيص الموجود في الجذر <code>MITNC-1.0</code> ينطبق فقط على المساهمات الأصلية التي أضافها Joseph M.R. ولا يعيد ترخيص أعمال الأطراف الثالثة.
 
-Before redistributing an extracted source or generated package:
-1. inspect the original archive README and embedded license notices;
-2. inspect dependency licenses from the relevant package manifests;
-3. preserve required notices;
-4. replace or remove material whose rights do not permit redistribution;
-5. record unresolved rights questions here.
+## قائمة المراجعة قبل إعادة التوزيع
 
-The archive inventory and source paths are documented in ARCHIVE_EXTRACTION_REPORT.md and REPOSITORY_INVENTORY.md.
+1. راجع ملفات README الأصلية وإشعارات الترخيص داخل كل مشروع أو أرشيف.
+2. راجع تراخيص الاعتماديات من ملفات <code>package.json</code> وما يرتبط بها.
+3. احتفظ بإشعارات النسب والحقوق المطلوبة.
+4. استبدل أو احذف الأصول التي لا تسمح شروطها بإعادة التوزيع.
+5. سجّل أي مسألة حقوق غير محسومة ولا تعرضها على أنها محسومة.
+
+## السجلات المرتبطة
+
+- [تقرير استخراج الأرشيفات](ARCHIVE_EXTRACTION_REPORT.md)
+- [سجل الأرشيفات والبصمات](docs/SOURCE_ARCHIVES.md)
+- [سياسة الأصول والعلامات](docs/ASSET_RIGHTS_AND_BRANDING.md)
+
+> [!WARNING]
+> وجود ملف داخل المستودع لا يمنح تلقائيًا حق إعادة نشره. يجب فحص المصدر وشروط الترخيص لكل أصل على حدة.

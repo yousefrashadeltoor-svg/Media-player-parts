@@ -1,1 +1,19 @@
-# Folder guide\n\n**Path:** .\n\n## Purpose\n\nRepository entry point for organized collections, project sources, build tooling, policies and the active gallery.\n\n## Contents\n\n- Direct files: **9**\n- Child directories: **9**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n- Project overview: [README.md](<./README.md>)\n- Build scripts and dependencies: inspect [package.json](<./package.json>).\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| File without recognized extension | 1 |\n| Markdown documentation | 6 |\n| Structured data or project configuration | 2 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n
+# دليل المستودع | Repository guide
+
+**الموقع:** جذر المستودع / Repository root  
+**الغرض:** نقطة الدخول التي تربط الأرشيفات والمشروعات والأدوات والتوثيق والمعرض.
+
+## طريقة الاستخدام
+
+1. ابدأ من [README.md — الدليل الرئيسي](README.md).
+2. اقرأ [خريطة المستودع](docs/REPOSITORY_MAP.md).
+3. استخدم [FILE_INDEX.md — فهرس الجذر](FILE_INDEX.md) للانتقال المباشر.
+4. افتح دليل المجلد داخل أي مجموعة لفهم وظيفتها.
+5. راجع بطاقة المصدر عند التعامل مع مجموعة مستخرجة.
+
+## قواعد الحفظ
+
+- الأرشيف الأصلي لا يختلط بنسخته المستخرجة.
+- الاسم التقني للمسار يظل كما هو حتى لا تنكسر الاستيرادات.
+- الاسم العربي يظهر بجواره في المستندات.
+- حقوق المصادر الخارجية تُراجع قبل التوزيع.

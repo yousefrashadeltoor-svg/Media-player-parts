@@ -22,22 +22,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: media-template-studio
-      - name: Generate folder guides and file indexes
-        run: python scripts/generate_repository_docs.py
-
-      - name: Commit generated documentation to the source branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- ':(glob)**/FOLDER_GUIDE.md' ':(glob)**/FILE_INDEX.md' FOLDER_GUIDE.md FILE_INDEX.md REPOSITORY_GUIDE.md
-          if ! git diff --cached --quiet; then
-            git commit -m "Generate folder guides and file indexes"
-            git push origin HEAD:media-template-studio
-          fi
-
-      - name: Generate branding and image audit candidates
-        run: python scripts/scan_branding_and_images.py
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -46,8 +30,28 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright tooling
+      - name: Install documentation and browser tooling
         run: npm install --no-audit --no-fund
+      - name: Generate Arabic-first folder guides and file indexes
+        run: python scripts/generate_repository_docs.py
+      - name: Format Markdown consistently
+        run: npm run docs:format
+      - name: Lint every Markdown file
+        run: npm run docs:lint
+
+      - name: Commit generated documentation to the source branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- README.md REPOSITORY_GUIDE.md FILE_INDEX.md FOLDER_GUIDE.md ARCHIVE_EXTRACTION_REPORT.md THIRD_PARTY_NOTICES.md Backend Media-Template-Studio/README.md docs projects source-archives Templates/Extracted assets/brand
+          if ! git diff --cached --quiet; then
+            git commit -m "Generate folder guides and file indexes"
+            git push origin HEAD:media-template-studio
+          fi
+
+      - name: Generate branding and image audit candidates
+        run: python scripts/scan_branding_and_images.py
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Stage React component source
@@ -71,8 +75,11 @@ jobs:
           cp -a Templates/Extracted/archive-03-cineframe-12-video-players Media-Template-Studio/public/Templates/Extracted/
           cp -a Templates/Extracted/archive-04-frame-10-video-players Media-Template-Studio/public/Templates/Extracted/
           cp -f assets/joseph-mr.jpg Media-Template-Studio/public/joseph-mr.jpg
+          mkdir -p Media-Template-Studio/public/brand
+          cp -a assets/brand/. Media-Template-Studio/public/brand/
           mkdir -p Media-Template-Studio/public/docs
           cp README.md ARCHIVE_EXTRACTION_REPORT.md THIRD_PARTY_NOTICES.md REPOSITORY_GUIDE.md FILE_INDEX.md Media-Template-Studio/public/docs/
+          cp -a assets/brand Media-Template-Studio/public/docs/brand
           cp docs/*.md Media-Template-Studio/public/docs/
           cp BRANDING_AND_IMAGE_AUDIT.md Media-Template-Studio/public/docs/ 2>/dev/null || true
           touch Media-Template-Studio/public/.nojekyll

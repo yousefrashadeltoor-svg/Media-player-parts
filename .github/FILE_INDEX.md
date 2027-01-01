@@ -1,14 +1,11 @@
-# File index
+# فهرس مجلد GitHub | GitHub file index
 
-**Directory:** `.github/`
+**المسار التقني:** <code>.github/</code>
 
-## Child folders
+## المجلدات الفرعية
 
-| Directory | Purpose |
-|---|---|
-| [workflows/](<./workflows/>) | GitHub Actions definitions for source preparation, gallery build, and deployment. |
+| الاسم العربي | الاسم التقني | الوظيفة |
+|---|---|---|
+| مسارات الأتمتة | <code>workflows/</code> | GitHub Actions لتجهيز الأرشيفات وبناء المعرض ونشره. |
 
-## Files
-
-No direct files.
-
+لا توجد ملفات مباشرة إضافية في هذا المجلد.

@@ -1,24 +1,23 @@
-# Music Player Interface
+# مشغل الموسيقى | Music Player
 
-An independent music-player interface project.
+مشروع واجهة مستقل مبني باستخدام Next.js لتجربة مشغل موسيقى.
 
-## Purpose
+## خريطة الملفات
 
-This directory contains a standalone Next.js source project for a music-player interface.
+| المسار التقني | الاسم العربي |
+|---|---|
+| <code>app/</code> | صفحة التشغيل والتخطيط والأنماط العامة |
+| <code>components/</code> | عناصر المشغل والواجهة |
+| <code>lib/</code> | المنطق والدوال المساعدة |
+| <code>public/</code> | الصور والملفات الصوتية والأيقونات |
+| <code>styles/</code> | ملفات التنسيق |
+| <code>package.json</code> | تعريف الحزم وأوامر المشروع |
+| <code>pnpm-lock.yaml</code> | قفل إصدارات الاعتماديات |
 
-## Key paths
+## البناء
 
-- app/: page entry point, layout and global styles.
-- components/: player UI and reusable interface components.
-- lib/: utilities and project logic.
-- public/: audio, image, icon and other static assets.
-- styles/: additional stylesheet resources.
-- package.json and pnpm-lock.yaml: dependency and build configuration.
+استخدم الاعتماديات والأوامر المحددة في ملفات المشروع. حافظ على مسارات الصور والصوت الأصلية عند دمج الواجهة.
 
-## Build
+## الحقوق
 
-Use the exact dependencies and scripts declared in the included package manifest and lockfile. Preserve the original image and audio paths when integrating the interface.
-
-## Attribution and asset rights
-
-Review all source media, images, fonts, dependencies and license notices before redistribution. This guide does not change third-party rights.
+راجع حقوق الوسائط والصور والخطوط والاعتماديات وإشعارات المصدر قبل إعادة التوزيع.

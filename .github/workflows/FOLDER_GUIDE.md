@@ -1,20 +1,20 @@
-# Folder guide
+# دليل مسارات الأتمتة | Workflow folder guide
 
-**Path:** `.github/workflows/`
+**المسار التقني:** <code>.github/workflows/</code>
 
-## Purpose
+## الغرض
 
-GitHub Actions automation for repository preparation and Media Template Studio gallery builds.
+تعريف أتمتة تجهيز المستودع وبناء معرض استوديو القوالب.
 
-## Workflow files
+## مسارات العمل
 
-- `pages.yml`: generates folder documentation, runs the branding/image candidate audit, builds isolated React and complete-project previews, captures real screenshots, builds individual ZIP packages, validates outputs, builds the static gallery, and uploads the site artifact.
-- `repository-prep.yml`: prepares archive inventory and extraction outputs while keeping source archives separate and excluding the invalid file.
+- <code>pages.yml</code>: توليد التوثيق العربي والفهارس، وفحص مرشحات العلامات والصور، وبناء معاينات React والمشروعات الكاملة، والتقاط الصور، وإنشاء حزم ZIP وفحصها، ثم رفع الموقع الثابت.
+- <code>repository-prep.yml</code>: إعداد جرد الأرشيفات ومخرجات الاستخراج مع فصل كل مصدر واستبعاد الملف غير الصالح.
 
-## Deployment flow
+## سياسة النشر
 
-The source workflow on `media-template-studio` only builds and uploads a verified site artifact. A separate workflow on the default branch downloads that artifact and deploys it to GitHub Pages using the `github-pages` environment. This avoids the protected-environment rule blocking a feature branch.
+فرع العمل <code>media-template-studio</code> يبني الموقع ويرفع Artifact فقط. يتولى Workflow منفصل على الفرع الافتراضي تنزيل النسخة المعتمدة ونشرها عبر بيئة <code>github-pages</code> المحمية.
 
-## Permissions and maintenance
+## الصلاحيات
 
-The source workflow needs `contents: write` only because it commits generated folder guides and indexes. It does not request workflow-file write permission. Deployment permissions are handled by the separate default-branch workflow.
+يحتاج Workflow البناء إلى صلاحية كتابة المحتوى لحفظ الأدلة والفهارس المولّدة. لا ينبغي منحه صلاحية تعديل ملفات Workflow نفسها ما لم توجد حاجة موثقة لذلك.

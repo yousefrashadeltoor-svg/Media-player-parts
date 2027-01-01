@@ -1,17 +1,53 @@
-# Preview system
+# نظام المعاينات | Preview system
 
-The gallery supports three preview types:
+## أنواع المعاينة
 
-1. HTML template: the original HTML page is served from its dedicated extraction group.
-2. React/TSX component: React source is compiled into one IIFE bundle and embedded in an HTML document. This avoids module-loading restrictions inside the gallery's opaque-origin sandbox iframe.
-3. Complete project: each Next.js or Vite project is built as a static site under public/previews/projects/<project-slug>/.
+| النوع | المصدر | طريقة العرض |
+|---|---|---|
+| HTML مستقل | صفحات المجموعات الأولى والثالثة والرابعة | تُعرض الصفحة الأصلية من مجموعة الاستخراج المخصصة. |
+| مكوّن React | ملفات TSX في المجموعة الثانية | تُجمع المكونات في حزمة IIFE وتُضمّن في صفحة معاينة معزولة. |
+| مشروع كامل | مشروعات Next.js وVite | يُبنى كل مشروع إلى نسخة ثابتة في مجلد معاينة مستقل. |
 
-## Release requirements
+## المعمارية
 
-Every catalog entry must have a non-empty preview route, an HTTP-successful response, a visible rendered page, no browser runtime exception detected by Playwright, no missing local resources or broken local images, a real PNG screenshot, and an individual ZIP containing README.md and its screenshot.
+~~~mermaid
+flowchart LR
+    A["HTML"] --> D["خادم المعاينة المحلي"]
+    B["React / TSX"] --> C["حزمة Vite IIFE"]
+    C --> D
+    E["مشروعات Next.js وVite"] --> F["Static export"]
+    F --> D
+    D --> G["Playwright"]
+    G --> H["لقطة PNG فعلية"]
+    G --> I["نتيجة تحقق لكل عنصر"]
+    H --> J["الكتالوج وحزم التنزيل"]
+    I --> J
+~~~
 
-If a preview fails, the build fails. A generic title card is not used as a substitute for a live preview.
+## شروط اعتماد المعاينة
 
-## Troubleshooting
+لا يُعتمد العنصر إلا إذا:
+1. كان له مسار معاينة صحيح.
+2. استجاب المسار برمز HTTP ناجح.
+3. ظهرت صفحة فعلية، وليست شاشة فارغة أو صفحة خطأ.
+4. لم يظهر خطأ JavaScript غير معالج.
+5. لم توجد موارد محلية مفقودة أو صور محلية معطلة.
+6. التُقطت صورة PNG من صفحة المعاينة نفسها.
+7. احتوت حزمة التنزيل على README وصورة المعاينة وملفات المصدر.
 
-Check SCREENSHOT_REPORT.json from the latest workflow artifact. For React entries inspect public/previews/react/index.html. For a complete project inspect public/previews/projects/<slug>/. For an HTML template verify its route against Templates/Extracted/.
+> [!CAUTION]
+> وجود صورة غلاف أو اسم قالب لا يعني أن معاينته تعمل. عند فشل المعاينة يجب أن يفشل البناء مع تسجيل العنصر وسبب الفشل، وليس إخفاء المشكلة بصورة بديلة.
+
+## أماكن الملفات
+
+| المسار | المحتوى |
+|---|---|
+| <code>public/catalog.json</code> | بيانات العناصر وروابط المعاينة والتنزيل. |
+| <code>public/previews/react/</code> | صفحة معاينة React المعزولة. |
+| <code>public/previews/projects/</code> | معاينات المشروعات الكاملة. |
+| <code>public/screenshots/</code> | لقطات PNG الفعلية. |
+| <code>public/downloads/</code> | حزم ZIP المستقلة. |
+
+## تشخيص المشكلات
+
+راجع <code>SCREENSHOT_REPORT.json</code> في مخرجات GitHub Actions. استخدم معرّف العنصر لتحديد مسار المعاينة والمشروع المصدر، ولا تعدّل ملفات المصدر عشوائيًا قبل معرفة ما إذا كان السبب في المسار أو الاعتماديات أو موارد الصفحة.

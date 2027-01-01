@@ -1,3 +1,8 @@
-# Original template archives
+# أرشيفات القوالب الأصلية | Original template archives
 
-Contains templates-30.zip and templates-31.zip plus the source note that arrived alongside them. Their extracted copies are stored separately under Templates/Extracted/archive-01 and archive-02.
+يحتوي هذا المجلد على:
+- <code>templates-30.zip</code> — أرشيف ثلاثين قالب HTML.
+- <code>templates-31.zip</code> — أرشيف قوالب React وملفاتها المساندة.
+- <code>source-notes.md</code> — ملاحظة المصدر المصاحبة للأرشيفات.
+
+النسخ المستخرجة موجودة بشكل مستقل في <code>Templates/Extracted/archive-01-templates-30/</code> و<code>Templates/Extracted/archive-02-templates-31/</code>.

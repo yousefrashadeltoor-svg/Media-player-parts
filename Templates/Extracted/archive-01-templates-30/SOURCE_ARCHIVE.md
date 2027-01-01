@@ -1,9 +1,13 @@
-# Source archive
+# بطاقة مصدر الأرشيف | Source archive record
 
-- Original path: source-archives/templates/templates-30.zip
-- SHA-256: e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125
-- Compressed size: 3698535 bytes
-- Extracted file count: 31
-- Expanded size: 5593210 bytes
+| البيان | القيمة |
+|---|---|
+| الاسم العربي | أرشيف ثلاثين قالب HTML |
+| المسار الأصلي | <code>source-archives/templates/templates-30.zip</code> |
+| مسار الاستخراج | <code>Templates/Extracted/archive-01-templates-30/</code> |
+| بصمة SHA-256 | <code>e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125</code> |
+| الحجم المضغوط | 3,698,535 بايت |
+| الملفات المستخرجة | 31 |
+| الحجم بعد الاستخراج | 5,593,210 بايت |
 
-The original ZIP remains unchanged in its original repository path.
+الأرشيف الأصلي محفوظ دون تغيير في مساره الأصلي.

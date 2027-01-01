@@ -1,3 +1,3 @@
-# Additional music-player archive
+# خيارات مشغلات الموسيقى | Additional music-player archive
 
-Contains the original develop-music-player-templates.zip. Its independent extraction is under Templates/Extracted/archive-05-develop-music-player-templates.
+يحتوي هذا المجلد على الأرشيف الأصلي <code>develop-music-player-templates.zip</code>. النسخة المستخرجة مستقلة في <code>Templates/Extracted/archive-05-develop-music-player-templates/</code>، ويجب الحفاظ على الصلة بين النسختين.

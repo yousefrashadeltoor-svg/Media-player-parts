@@ -1,12 +1,10 @@
-# GitHub Actions workflows
+# مسارات الأتمتة | GitHub Actions workflows
 
-This folder contains the automation definitions for preparing the repository and building the Media Template Studio gallery.
+يحتوي هذا المجلد على تعريفات عمليات الأتمتة الخاصة بالمستودع.
 
-## Current workflow files
+## الملفات
 
-- `pages.yml`: builds the gallery from `media-template-studio`, generates folder guides and file indexes, audits branding/image candidates, creates real previews and screenshots, packages templates, validates outputs, and uploads the static site artifact. It does not deploy directly.
-- `repository-prep.yml`: the archive preparation/inventory workflow. It preserves archive separation and explicitly excludes the invalid file.
+- <code>pages.yml</code> — يبني المعرض على فرع <code>media-template-studio</code>، ويولّد أدلة المجلدات والفهارس، ويبني المعاينات والحزم ويختبرها، ثم يرفع مخرجات الموقع كـArtifact.
+- <code>repository-prep.yml</code> — يجهّز جرد الأرشيفات وعمليات الاستخراج مع الحفاظ على فصل المصادر واستبعاد الملف غير الصالح.
 
-The actual Pages deployment workflow is stored on the default branch at `.github/workflows/pages-default-branch.yml`; that workflow deploys a successful artifact from the source branch through the protected `github-pages` environment.
-
-See [FOLDER_GUIDE.md](FOLDER_GUIDE.md) and [FILE_INDEX.md](FILE_INDEX.md).
+ملف النشر الفعلي موجود على الفرع الافتراضي داخل المسار التقني <code>.github/workflows/pages-default-branch.yml</code>، ويستخدم Artifact ناتجًا عن بناء ناجح للنشر عبر بيئة <code>github-pages</code>.

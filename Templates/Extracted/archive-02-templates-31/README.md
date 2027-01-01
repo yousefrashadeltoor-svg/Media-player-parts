@@ -1,41 +1,63 @@
-# القوالب المحمّلة
+# مكتبة القوالب المحمّلة | Extracted template library
 
-- Lisso — لوحة المهام والإنتاجية → src/templates/T01Lisso.tsx (1504×1128)
-- ودجت الأغاني المفضلة → src/templates/T02Spotify.tsx (1200×1200)
-- مشغل فيديو Amazon Rainforest → src/templates/T03Amazon.tsx (1200×853)
-- محرر فيديو للتابلت → src/templates/T04PadEditor.tsx (1200×926)
-- CutCut — محرر فيديو بالذكاء الاصطناعي → src/templates/T05CutCut.tsx (1372×1029)
-- مسجل ومشغل Viva La Vida → src/templates/T06Viva.tsx (1200×1500)
-- نافذة تصدير الصورة → src/templates/T07Export.tsx (640×480)
-- Momo — صانع الفيديو → src/templates/T08Momo.tsx (1200×900)
-- Sense — تطبيق تأمل وميديا → src/templates/T09Sense.tsx (1372×1029)
-- مكتبة ملفات PDF → src/templates/T10PdfLibrary.tsx (1344×756)
-- محرر الأكواد مع مساعد AI → src/templates/T11Code.tsx (1344×756)
-- قارئ ومحرر PDF — داكن → src/templates/T12PdfDark.tsx (1344×756)
-- قارئ ومحرر PDF — فاتح → src/templates/T13PdfLight.tsx (1344×756)
-- Musicon — مشغل موسيقى → src/templates/T14Musicon.tsx (1200×853)
-- Torenno — محرر فيديو → src/templates/T15Torenno.tsx (618×464)
-- مشغل زجاجي Far Away → src/templates/T16FarAway.tsx (1568×1192)
-- مشغل كلاسيكي على خشب → src/templates/T17WinPlayer.tsx (1200×764)
-- تطبيق موسيقى زجاجي — الرئيسية → src/templates/T18BlueHome.tsx (1200×900)
-- Musyc — تطبيق موسيقى → src/templates/T19Musyc.tsx (1200×900)
-- تطبيق موسيقى زجاجي — التشغيل → src/templates/T20BlueNow.tsx (1200×900)
-- محرر الصور → src/templates/T21ImageEditor.tsx (1568×1176)
-- مشغل أفلام ومسلسلات → src/templates/E01Cinema.tsx (1440×900)
-- مشغل دروس تعليمية → src/templates/E02Course.tsx (1440×900)
-- عارض ومكتبة صور → src/templates/E03PhotoLibrary.tsx (1440×900)
-- محرر صور بالطبقات → src/templates/E04LayerStudio.tsx (1366×1024)
-- توقيع وتعبئة PDF → src/templates/E05PdfSign.tsx (1440×960)
-- قارئ مجلة بصفحتين → src/templates/E06Magazine.tsx (1366×950)
-- دفتر Python تفاعلي → src/templates/E07Notebook.tsx (1440×960)
-- مراجعة الأكواد والطرفية → src/templates/E08Review.tsx (1440×960)
-- استوديو بودكاست متعدد المسارات → src/templates/E09Podcast.tsx (1440×900)
-- مشغل أسطوانات → src/templates/E10Vinyl.tsx (1366×900)
+<p align="right"><img src="../../../assets/brand/mark.svg" width="58" alt="شعار استوديو قوالب الوسائط"></p>
 
-## المعاينة
-افتح open.html في المتصفح (الخطوط تُحمّل من Google Fonts).
+تضم هذه المجموعة **31 مكوّن واجهة وتصميمًا** مع ملفات الصور والأنماط المرتبطة بها. الاسم التقني ومسار TSX مكتوبان بجوار الاسم العربي حتى يسهل الوصول إلى المصدر دون تغيير الاستيرادات.
 
-## الاستخدام في مشروع React + Vite + Tailwind 4
-1. npm install lucide-react
-2. انسخ مجلد src إلى مشروعك واستورد index.css
-3. استورد القالب واعرضه، مثال: import Tpl from "./templates/T01Lisso"
+## دليل القوالب
+
+| # | الاسم العربي | الاسم التقني / مسار المصدر | المقاس المرجعي |
+|---:|---|---|---:|
+| 01 | لوحة مهام وإنتاجية — Lisso | <code>T01Lisso.tsx</code> | 1504×1128 |
+| 02 | ودجت الأغاني المفضلة | <code>T02Spotify.tsx</code> | 1200×1200 |
+| 03 | واجهة مشغل فيديو Amazon Rainforest | <code>T03Amazon.tsx</code> | 1200×853 |
+| 04 | محرر فيديو للتابلت | <code>T04PadEditor.tsx</code> | 1200×926 |
+| 05 | محرر فيديو ذكي — CutCut | <code>T05CutCut.tsx</code> | 1372×1029 |
+| 06 | مسجل ومشغل Viva La Vida | <code>T06Viva.tsx</code> | 1200×1500 |
+| 07 | نافذة تصدير الصور | <code>T07Export.tsx</code> | 640×480 |
+| 08 | صانع الفيديو — Momo | <code>T08Momo.tsx</code> | 1200×900 |
+| 09 | التأمل والوسائط — Sense | <code>T09Sense.tsx</code> | 1372×1029 |
+| 10 | مكتبة ملفات PDF | <code>T10PdfLibrary.tsx</code> | 1344×756 |
+| 11 | محرر الأكواد ومساعد AI | <code>T11Code.tsx</code> | 1344×756 |
+| 12 | قارئ ومحرر PDF — داكن | <code>T12PdfDark.tsx</code> | 1344×756 |
+| 13 | قارئ ومحرر PDF — فاتح | <code>T13PdfLight.tsx</code> | 1344×756 |
+| 14 | مشغل موسيقى — Musicon | <code>T14Musicon.tsx</code> | 1200×853 |
+| 15 | محرر فيديو — Torenno | <code>T15Torenno.tsx</code> | 618×464 |
+| 16 | مشغل بتصميم زجاجي — Far Away | <code>T16FarAway.tsx</code> | 1568×1192 |
+| 17 | مشغل كلاسيكي بلمسة خشبية | <code>T17WinPlayer.tsx</code> | 1200×764 |
+| 18 | واجهة رئيسية لمشغل موسيقى زجاجي | <code>T18BlueHome.tsx</code> | 1200×900 |
+| 19 | تطبيق موسيقى — Musyc | <code>T19Musyc.tsx</code> | 1200×900 |
+| 20 | شاشة التشغيل لمشغل موسيقى زجاجي | <code>T20BlueNow.tsx</code> | 1200×900 |
+| 21 | محرر الصور | <code>T21ImageEditor.tsx</code> | 1568×1176 |
+| 22 | مشغل الأفلام والمسلسلات — Cinema | <code>E01Cinema.tsx</code> | 1440×900 |
+| 23 | مشغل الدروس التعليمية — Course | <code>E02Course.tsx</code> | 1440×900 |
+| 24 | مكتبة الصور — Photo Library | <code>E03PhotoLibrary.tsx</code> | 1440×900 |
+| 25 | محرر صور متعدد الطبقات — Layer Studio | <code>E04LayerStudio.tsx</code> | 1366×1024 |
+| 26 | توقيع وتعبئة PDF | <code>E05PdfSign.tsx</code> | 1440×960 |
+| 27 | قارئ مجلة بصفحتين — Magazine | <code>E06Magazine.tsx</code> | 1366×950 |
+| 28 | دفتر Python تفاعلي — Notebook | <code>E07Notebook.tsx</code> | 1440×960 |
+| 29 | مراجعة الأكواد والطرفية — Review | <code>E08Review.tsx</code> | 1440×960 |
+| 30 | استوديو بودكاست متعدد المسارات — Podcast | <code>E09Podcast.tsx</code> | 1440×900 |
+| 31 | مشغل أسطوانات — Vinyl | <code>E10Vinyl.tsx</code> | 1366×900 |
+
+## المعاينة المستقلة
+
+افتح <code>open.html</code> لمعاينة المجموعة محليًا. قد تعتمد بعض الخطوط في المصدر على خدمات خارجية عند الاتصال بالإنترنت.
+
+## الاستخدام داخل React وVite
+
+1. ثبّت الاعتماديات المطلوبة حسب <code>package.json</code>.
+2. انقل مجلد <code>src/</code> مع الأصول المرتبطة به.
+3. استورد <code>index.css</code> من نقطة دخول التطبيق.
+4. استورد المكوّن المطلوب من <code>src/templates/</code> واعرضه داخل React.
+
+~~~tsx
+import Template from "./templates/T01Lisso";
+
+export default function Page() {
+  return <Template />;
+}
+~~~
+
+> [!NOTE]
+> أسماء الملفات والمكونات تظل كما هي في المصدر؛ الترجمة هنا لأغراض الفهم والفهرسة فقط.

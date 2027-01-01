@@ -1,3 +1,3 @@
-# Memories gallery archive
+# أرشيف معرض الذكريات | Memories gallery archive
 
-Contains the original code.zip archive. Its extracted copy remains under Templates/Extracted/archive-06-code.
+يحتوي هذا المجلد على الأرشيف الأصلي <code>code.zip</code>. النسخة المستخرجة توجد في <code>Templates/Extracted/archive-06-code/</code> مع الاحتفاظ ببنية المشروع الأصلية.

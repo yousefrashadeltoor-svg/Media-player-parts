@@ -1,14 +1,20 @@
 {
   "name": "media-template-studio-gallery",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Build and screenshot tooling for the static template portfolio",
+  "description": "معرض قوالب الوسائط — بناء المعاينات والكتالوج وتوثيق عربي أولاً",
   "scripts": {
     "build:catalog": "python scripts/build_portfolio.py",
     "build:site": "python scripts/build_portfolio.py --site",
-    "capture:previews": "node scripts/capture_previews.mjs"
+    "capture:previews": "node scripts/capture_previews.mjs",
+    "docs:generate": "python scripts/generate_repository_docs.py",
+    "docs:format": "prettier --write \"**/*.md\" --ignore-path .prettierignore",
+    "docs:format:check": "prettier --check \"**/*.md\" --ignore-path .prettierignore",
+    "docs:lint": "markdownlint-cli2 \"**/*.md\""
   },
   "devDependencies": {
-    "playwright": "1.58.2"
+    "markdownlint-cli2": "0.25.0",
+    "playwright": "1.58.2",
+    "prettier": "3.10.3"
   }
 }

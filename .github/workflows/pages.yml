@@ -1,0 +1,139 @@
+name: Build and deploy Media Template Studio
+
+on:
+  push:
+    branches:
+      - media-template-studio
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages-media-template-studio
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout template collection
+        uses: actions/checkout@v4
+        with:
+          ref: media-template-studio
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install gallery screenshot tooling
+        run: npm install
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build complete music player project
+        working-directory: Templates/Extracted/archive-05-develop-music-player-templates
+        run: |
+          npm ci
+          npm run build -- --base=/Media-player-parts/previews/music/
+          mkdir -p "$GITHUB_WORKSPACE/previews/music"
+          cp -a dist/. "$GITHUB_WORKSPACE/previews/music/"
+
+      - name: Build complete memories gallery project
+        working-directory: Templates/Extracted/archive-06-code
+        env:
+          FIGMA_PUBLIC_URL: Media-player-parts/previews/memories
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.34.3 --activate
+          pnpm install --frozen-lockfile
+          pnpm build
+          mkdir -p "$GITHUB_WORKSPACE/previews/memories"
+          cp -a dist/. "$GITHUB_WORKSPACE/previews/memories/"
+
+      - name: Generate the complete template catalog
+        run: python scripts/build_portfolio.py --manifest-only
+
+      - name: Start local server for true template screenshots
+        shell: bash
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
+          echo $! > /tmp/media-gallery-http.pid
+          for i in {1..25}; do
+            if curl -fsS http://127.0.0.1:4173/index.html >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/media-gallery-http.log
+          exit 1
+
+      - name: Capture actual template previews
+        run: node scripts/capture_previews.mjs
+
+      - name: Stop local server
+        if: always()
+        run: |
+          if [ -f /tmp/media-gallery-http.pid ]; then
+            kill "$(cat /tmp/media-gallery-http.pid)" || true
+          fi
+
+      - name: Build individual template downloads
+        run: python scripts/build_portfolio.py
+
+      - name: Build GitHub Pages output
+        run: python scripts/build_portfolio.py --site
+
+      - name: Verify gallery deliverables
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys
+          root = pathlib.Path(".")
+          catalog = json.loads((root / "data/templates.json").read_text("utf-8"))
+          entries = catalog["templates"]
+          missing = []
+          for item in entries:
+              for key in ("download", "screenshot"):
+                  if not (root / item[key]).exists():
+                      missing.append((item["id"], key, item[key]))
+          packages = list((root / "downloads").glob("*.zip"))
+          screenshots = list((root / "assets/previews").glob("*.jpg"))
+          if not (root / "dist" / "index.html").exists():
+              missing.append(("gallery", "index", "dist/index.html"))
+          print(json.dumps({
+              "catalog_entries": len(entries),
+              "download_packages": len(packages),
+              "preview_screenshots": len(screenshots),
+              "missing": missing
+          }, ensure_ascii=False, indent=2))
+          if missing or len(packages) != len(entries) or len(screenshots) != len(entries):
+              sys.exit(1)
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

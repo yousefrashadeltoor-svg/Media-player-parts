@@ -178,12 +178,24 @@ function listTree(directory) {
   return count;
 }
 
-const templateFiles = fs.readdirSync(templatesDir)
-  .filter((name) => name.endsWith(".tsx"))
+const catalogSource = fs.readFileSync(path.join(root, "scripts/build_studio_catalog.py"), "utf8");
+const catalogReactBlock = catalogSource.match(/REACT\\s*=\\s*\\{([\\s\\S]*?)\\n\\}/);
+if (!catalogReactBlock) throw new Error("The registered React catalog map could not be read.");
+const registeredNames = new Set(
+  [...catalogReactBlock[1].matchAll(/['"]([A-Za-z][A-Za-z0-9]*)['"]\\s*:/g)].map((match) => match[1])
+);
+const allTemplateFiles = fs.readdirSync(templatesDir).filter((name) => name.endsWith(".tsx"));
+const templateFiles = allTemplateFiles
+  .filter((name) => registeredNames.has(path.basename(name, ".tsx")))
   .sort();
-if (templateFiles.length !== 31) {
-  throw new Error("Expected 31 original React templates, found " + templateFiles.length);
+if (templateFiles.length !== registeredNames.size || templateFiles.length !== 31) {
+  throw new Error("Catalog expects 31 registered React templates; found " + templateFiles.length +
+    " template sources for " + registeredNames.size + " registered names.");
 }
+console.log(JSON.stringify({
+  registeredReactTemplates: templateFiles.length,
+  excludedUnregisteredSourceFiles: allTemplateFiles.length - templateFiles.length
+}));
 
 fs.rmSync(publicRoot, { recursive: true, force: true });
 fs.mkdirSync(publicRoot, { recursive: true });

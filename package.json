@@ -1,0 +1,14 @@
+{
+  "name": "media-template-studio-gallery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build and screenshot tooling for the static template portfolio",
+  "scripts": {
+    "build:catalog": "python scripts/build_portfolio.py",
+    "build:site": "python scripts/build_portfolio.py --site",
+    "capture:previews": "node scripts/capture_previews.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

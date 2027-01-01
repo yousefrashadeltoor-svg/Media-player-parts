@@ -61,11 +61,13 @@ jobs:
           cp -a Templates/Extracted/archive-02-templates-31/src/assets Media-Template-Studio/preview-app/src/
           cp Templates/Extracted/archive-02-templates-31/src/kit.tsx Media-Template-Studio/preview-app/src/kit.tsx
           cp Templates/Extracted/archive-02-templates-31/src/index.css Media-Template-Studio/preview-app/src/index.css
-      - name: Build React sandbox preview bundle
+      - name: Build sandbox-safe React preview bundle
         working-directory: Media-Template-Studio/preview-app
         run: |
           npm install --no-audit --no-fund
           npm run build
+      - name: Inline the small sandbox-safe React runtime
+        run: node scripts/inline_react_preview.mjs
       - name: Copy standalone HTML template sources
         run: |
           mkdir -p Media-Template-Studio/public/Templates/Extracted

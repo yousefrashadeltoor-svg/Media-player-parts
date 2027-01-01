@@ -1,1 +1,33 @@
-# File index\n\n**Directory:** docs\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [ASSET_RIGHTS_AND_BRANDING.md](<./ASSET_RIGHTS_AND_BRANDING.md>) | Markdown documentation | 1,884 bytes | Documentation, provenance or plain-text source note. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,430 bytes | Documentation and navigation for this directory. |\n| [FILE_TYPES.md](<./FILE_TYPES.md>) | Markdown documentation | 1,442 bytes | Documentation, provenance or plain-text source note. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 722 bytes | Documentation and navigation for this directory. |\n| [PREVIEW_SYSTEM.md](<./PREVIEW_SYSTEM.md>) | Markdown documentation | 1,180 bytes | Documentation, provenance or plain-text source note. |\n| [README.md](<./README.md>) | Markdown documentation | 168 bytes | Documentation and navigation for this directory. |\n| [REPOSITORY_MAP.md](<./REPOSITORY_MAP.md>) | Markdown documentation | 1,845 bytes | Documentation, provenance or plain-text source note. |\n| [SOURCE_ARCHIVES.md](<./SOURCE_ARCHIVES.md>) | Markdown documentation | 1,590 bytes | Documentation, provenance or plain-text source note. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../assets/brand/icons/documentation.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>docs</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                                | النوع          |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------------------------------------------ | -------------- | ---------: | -------------------------------------------------------- |
+| [سياسة الأصول والعلامات والحقوق — <code>ASSET_RIGHTS_AND_BRANDING.md</code>](./ASSET_RIGHTS_AND_BRANDING.md) | مستند Markdown | 2,508 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                        | مستند Markdown | 1,430 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [مرجع أنواع الملفات والامتدادات — <code>FILE_TYPES.md</code>](./FILE_TYPES.md)                               | مستند Markdown | 3,368 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                                    | مستند Markdown | 1,970 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل نظام المعاينات — <code>PREVIEW_SYSTEM.md</code>](./PREVIEW_SYSTEM.md)                                  | مستند Markdown | 2,898 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                               | مستند Markdown | 1,275 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [خريطة بنية المستودع — <code>REPOSITORY_MAP.md</code>](./REPOSITORY_MAP.md)                                  | مستند Markdown | 4,610 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [سجل الأرشيفات الأصلية وبصماتها — <code>SOURCE_ARCHIVES.md</code>](./SOURCE_ARCHIVES.md)                     | مستند Markdown | 2,237 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

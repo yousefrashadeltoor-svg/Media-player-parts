@@ -1,1 +1,32 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-06-code/.figma/motion\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [107-270.txt](<./107-270.txt>) | Plain-text note or data file | 246,947 bytes | Documentation, provenance or plain-text source note. |\n| [17-1202.txt](<./17-1202.txt>) | Plain-text note or data file | 282,396 bytes | Documentation, provenance or plain-text source note. |\n| [17-70.txt](<./17-70.txt>) | Plain-text note or data file | 199,012 bytes | Documentation, provenance or plain-text source note. |\n| [93-1115.txt](<./93-1115.txt>) | Plain-text note or data file | 323,132 bytes | Documentation, provenance or plain-text source note. |\n| [99-250.txt](<./99-250.txt>) | Plain-text note or data file | 388,604 bytes | Documentation, provenance or plain-text source note. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,313 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 808 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-06-code/.figma/motion</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |        الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------- | -------------- | -----------: | -------------------------------------------------------- |
+| [ملف ملف نصي — ملف — <code>107-270.txt</code>](./107-270.txt)             | ملف نصي        | 246,947 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [قالب رقم 17 — ملف — <code>17-1202.txt</code>](./17-1202.txt)             | ملف نصي        | 282,396 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [قالب رقم 17 — ملف — <code>17-70.txt</code>](./17-70.txt)                 | ملف نصي        | 199,012 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [قالب رقم 93 — ملف — <code>93-1115.txt</code>](./93-1115.txt)             | ملف نصي        | 323,132 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [قالب رقم 99 — ملف — <code>99-250.txt</code>](./99-250.txt)               | ملف نصي        | 388,604 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown |   1,313 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown |   1,882 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

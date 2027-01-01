@@ -1,1 +1,32 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-05-develop-music-player-templates/src/assets\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [cover-haze.jpg](<./cover-haze.jpg>) | JPEG image asset | 59,606 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [cover-orchard.jpg](<./cover-orchard.jpg>) | JPEG image asset | 93,573 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [cover-velvet.jpg](<./cover-velvet.jpg>) | JPEG image asset | 71,472 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,410 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 756 bytes | Documentation and navigation for this directory. |\n| [wall-dark.jpg](<./wall-dark.jpg>) | JPEG image asset | 52,498 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [wall-light.jpg](<./wall-light.jpg>) | JPEG image asset | 54,335 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../assets/brand/icons/assets.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-05-develop-music-player-templates/src/assets</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                               | النوع          |       الحجم | الوظيفة                                                      |
+| --------------------------------------------------------------------------- | -------------- | ----------: | ------------------------------------------------------------ |
+| [ملف صورة JPEG — ملف — <code>cover-haze.jpg</code>](./cover-haze.jpg)       | صورة JPEG      | 59,606 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>cover-orchard.jpg</code>](./cover-orchard.jpg) | صورة JPEG      | 93,573 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>cover-velvet.jpg</code>](./cover-velvet.jpg)   | صورة JPEG      | 71,472 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)       | مستند Markdown |  1,410 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)   | مستند Markdown |  1,931 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — ملف — <code>wall-dark.jpg</code>](./wall-dark.jpg)         | صورة JPEG      | 52,498 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>wall-light.jpg</code>](./wall-light.jpg)       | صورة JPEG      | 54,335 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

@@ -1,1 +1,34 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31/src/assets/t10\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [d0.jpg](<./d0.jpg>) | JPEG image asset | 2,504 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [d1.jpg](<./d1.jpg>) | JPEG image asset | 2,149 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [d2.jpg](<./d2.jpg>) | JPEG image asset | 2,400 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [d3.jpg](<./d3.jpg>) | JPEG image asset | 2,063 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [d4.jpg](<./d4.jpg>) | JPEG image asset | 1,993 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [d5.jpg](<./d5.jpg>) | JPEG image asset | 2,248 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,567 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 779 bytes | Documentation and navigation for this directory. |\n| [me.jpg](<./me.jpg>) | JPEG image asset | 593 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31/src/assets/t10</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |      الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------- | -------------- | ---------: | ------------------------------------------------------------ |
+| [ملف صورة JPEG — ملف — <code>d0.jpg</code>](./d0.jpg)                     | صورة JPEG      | 2,504 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>d1.jpg</code>](./d1.jpg)                     | صورة JPEG      | 2,149 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>d2.jpg</code>](./d2.jpg)                     | صورة JPEG      | 2,400 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>d3.jpg</code>](./d3.jpg)                     | صورة JPEG      | 2,063 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>d4.jpg</code>](./d4.jpg)                     | صورة JPEG      | 1,993 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>d5.jpg</code>](./d5.jpg)                     | صورة JPEG      | 2,248 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown | 1,567 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown | 1,902 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — ملف — <code>me.jpg</code>](./me.jpg)                     | صورة JPEG      |   593 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

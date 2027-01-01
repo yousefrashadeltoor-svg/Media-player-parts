@@ -1,1 +1,42 @@
-# File index\n\n**Directory:** projects/music-player/public\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [album-art.png](<./album-art.png>) | PNG image asset | 581,680 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [beautifulthings.jpg](<./beautifulthings.jpg>) | JPEG image asset | 87,269 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [bg-img.jpg](<./bg-img.jpg>) | JPEG image asset | 51,268 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [birdsofafeather.webp](<./birdsofafeather.webp>) | WebP image asset | 76,266 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [diewithasmile.jpeg](<./diewithasmile.jpeg>) | JPEG image asset | 114,723 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [espresso.jpeg](<./espresso.jpeg>) | JPEG image asset | 118,774 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [fateofophelia.jpg](<./fateofophelia.jpg>) | JPEG image asset | 49,257 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,924 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 828 bytes | Documentation and navigation for this directory. |\n| [goodluckbabe.jpeg](<./goodluckbabe.jpeg>) | JPEG image asset | 110,598 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [loosecontrols.jpg](<./loosecontrols.jpg>) | JPEG image asset | 30,493 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [music-1.jpg](<./music-1.jpg>) | JPEG image asset | 169,891 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [placeholder-logo.png](<./placeholder-logo.png>) | PNG image asset | 568 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [placeholder-logo.svg](<./placeholder-logo.svg>) | SVG vector asset | 3,208 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [placeholder-user.jpg](<./placeholder-user.jpg>) | JPEG image asset | 1,635 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [placeholder.jpg](<./placeholder.jpg>) | JPEG image asset | 1,064 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [placeholder.svg](<./placeholder.svg>) | SVG vector asset | 3,253 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/assets.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects/music-player/public</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                         | النوع          |        الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------------------- | -------------- | -----------: | ------------------------------------------------------------ |
+| [ملف صورة PNG — ملف — <code>album-art.png</code>](./album-art.png)                    | صورة PNG       | 581,680 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>beautifulthings.jpg</code>](./beautifulthings.jpg)       | صورة JPEG      |  87,269 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>bg-img.jpg</code>](./bg-img.jpg)                         | صورة JPEG      |  51,268 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة WebP — ملف — <code>birdsofafeather.webp</code>](./birdsofafeather.webp)     | صورة WebP      |  76,266 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>diewithasmile.jpeg</code>](./diewithasmile.jpeg)         | صورة JPEG      | 114,723 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>espresso.jpeg</code>](./espresso.jpeg)                   | صورة JPEG      | 118,774 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>fateofophelia.jpg</code>](./fateofophelia.jpg)           | صورة JPEG      |  49,257 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                 | مستند Markdown |   2,924 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)             | مستند Markdown |   1,978 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — ملف — <code>goodluckbabe.jpeg</code>](./goodluckbabe.jpeg)           | صورة JPEG      | 110,598 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>loosecontrols.jpg</code>](./loosecontrols.jpg)           | صورة JPEG      |  30,493 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — موسيقى — <code>music-1.jpg</code>](./music-1.jpg)                    | صورة JPEG      | 169,891 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة PNG — ملف — <code>placeholder-logo.png</code>](./placeholder-logo.png)      | صورة PNG       |     568 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف رسم متجهي SVG — ملف — <code>placeholder-logo.svg</code>](./placeholder-logo.svg) | رسم متجهي SVG  |   3,208 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>placeholder-user.jpg</code>](./placeholder-user.jpg)     | صورة JPEG      |   1,635 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>placeholder.jpg</code>](./placeholder.jpg)               | صورة JPEG      |   1,064 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف رسم متجهي SVG — ملف — <code>placeholder.svg</code>](./placeholder.svg)           | رسم متجهي SVG  |   3,253 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

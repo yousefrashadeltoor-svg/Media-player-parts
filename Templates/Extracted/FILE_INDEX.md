@@ -1,1 +1,38 @@
-# File index\n\n**Directory:** Templates/Extracted\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [archive-01-templates-30/](<./archive-01-templates-30/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n| [archive-02-templates-31/](<./archive-02-templates-31/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n| [archive-03-cineframe-12-video-players/](<./archive-03-cineframe-12-video-players/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n| [archive-04-frame-10-video-players/](<./archive-04-frame-10-video-players/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n| [archive-05-develop-music-player-templates/](<./archive-05-develop-music-player-templates/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n| [archive-06-code/](<./archive-06-code/>) | One archive's independent extracted source; see SOURCE_ARCHIVE.md. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,515 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 717 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                                                                                                  | الغرض                                                                        |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [المجموعة 01 — ثلاثون قالب HTML — <code>archive-01-templates-30/</code>](./archive-01-templates-30/)                                            | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+| [المجموعة 02 — قوالب React وواجهات إضافية — <code>archive-02-templates-31/</code>](./archive-02-templates-31/)                                  | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+| [المجموعة 03 — اثنا عشر تصميمًا من CineFrame — <code>archive-03-cineframe-12-video-players/</code>](./archive-03-cineframe-12-video-players/)    | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+| [المجموعة 04 — عشرة تصميمات Frame — <code>archive-04-frame-10-video-players/</code>](./archive-04-frame-10-video-players/)                      | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+| [المجموعة 05 — مشروعات مشغلات الموسيقى — <code>archive-05-develop-music-player-templates/</code>](./archive-05-develop-music-player-templates/) | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+| [المجموعة 06 — مشروع معرض الذكريات — <code>archive-06-code/</code>](./archive-06-code/)                                                         | نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------- | -------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown | 1,515 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown | 1,913 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

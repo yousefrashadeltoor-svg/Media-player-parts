@@ -1,1 +1,28 @@
-# File index\n\n**Directory:** projects/infinite-scrolling-images/lib\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 745 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 803 bytes | Documentation and navigation for this directory. |\n| [utils.ts](<./utils.ts>) | TypeScript source or configuration | 166 bytes | Application, build, audit or automation source. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects/infinite-scrolling-images/lib</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                     | النوع                |      الحجم | الوظيفة                                                  |
+| --------------------------------------------------------------------------------- | -------------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)             | مستند Markdown       |   745 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)         | مستند Markdown       | 1,894 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف مصدر TypeScript / TS — الأدوات المساعدة — <code>utils.ts</code>](./utils.ts) | مصدر TypeScript / TS |   166 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

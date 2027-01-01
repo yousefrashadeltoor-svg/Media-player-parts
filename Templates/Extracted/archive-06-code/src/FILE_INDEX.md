@@ -1,1 +1,31 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-06-code/src\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [App.tsx](<./App.tsx>) | React and TypeScript component | 4,658 bytes | React UI component or application screen. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,101 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 822 bytes | Documentation and navigation for this directory. |\n| [index.css](<./index.css>) | Stylesheet | 5,004 bytes | Visual layout, style and presentation rules. |\n| [main.tsx](<./main.tsx>) | React and TypeScript component | 232 bytes | React UI component or application screen. |\n| [vite-env.d.ts](<./vite-env.d.ts>) | TypeScript source or configuration | 38 bytes | Application, build, audit or automation source. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-06-code/src</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                  | النوع                        |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------------ | ---------------------------- | ---------: | -------------------------------------------------------- |
+| [المكوّن الرئيسي للتطبيق — <code>App.tsx</code>](./App.tsx)                     | مكوّن React وTypeScript / TSX | 4,658 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)          | مستند Markdown               | 1,101 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)      | مستند Markdown               | 1,941 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف الأنماط العام — <code>index.css</code>](./index.css)                      | ملف تنسيقات / CSS            | 5,004 بايت | قواعد التنسيق المرئي والتخطيط والخطوط والألوان.          |
+| [نقطة تشغيل واجهة React — <code>main.tsx</code>](./main.tsx)                   | مكوّن React وTypeScript / TSX |   232 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مصدر TypeScript / TS — ملف — <code>vite-env.d.ts</code>](./vite-env.d.ts) | مصدر TypeScript / TS         |    38 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

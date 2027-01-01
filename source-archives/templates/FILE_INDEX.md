@@ -1,1 +1,31 @@
-# File index\n\n**Directory:** source-archives/templates\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,137 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 774 bytes | Documentation and navigation for this directory. |\n| [README.md](<./README.md>) | Markdown documentation | 225 bytes | Documentation and navigation for this directory. |\n| [source-notes.md](<./source-notes.md>) | Markdown documentation | 489 bytes | Documentation, provenance or plain-text source note. |\n| [templates-30.zip](<./templates-30.zip>) | ZIP archive | 3,698,535 bytes | Original source archive or generated independent package. |\n| [templates-31.zip](<./templates-31.zip>) | ZIP archive | 5,970,669 bytes | Original source archive or generated independent package. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>source-archives/templates</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                         | النوع             |          الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------------------- | ----------------- | -------------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                 | مستند Markdown    |     1,137 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)             | مستند Markdown    |     2,005 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                        | مستند Markdown    |       576 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف مستند Markdown — مصدر ملاحظات — <code>source-notes.md</code>](./source-notes.md) | مستند Markdown    |       489 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [ملف أرشيف مضغوط / ZIP — قوالب — <code>templates-30.zip</code>](./templates-30.zip)   | أرشيف مضغوط / ZIP | 3,698,535 بايت | أرشيف مصدر أصلي أو حزمة تنزيل مستقلة.                    |
+| [ملف أرشيف مضغوط / ZIP — قوالب — <code>templates-31.zip</code>](./templates-31.zip)   | أرشيف مضغوط / ZIP | 5,970,669 بايت | أرشيف مصدر أصلي أو حزمة تنزيل مستقلة.                    |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

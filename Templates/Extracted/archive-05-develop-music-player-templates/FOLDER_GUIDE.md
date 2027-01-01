@@ -1,1 +1,46 @@
-# Folder guide\n\n**Path:** Templates/Extracted/archive-05-develop-music-player-templates\n\n## Purpose\n\nOne archive's independent extracted source; see SOURCE_ARCHIVE.md.\n\n## Contents\n\n- Direct files: **8**\n- Child directories: **1**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n- Provenance: [SOURCE_ARCHIVE.md](<./SOURCE_ARCHIVE.md>)\n- Build scripts and dependencies: inspect [package.json](<./package.json>).\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| HTML page or preview | 1 |\n| Markdown documentation | 3 |\n| Structured data or project configuration | 3 |\n| TypeScript source or configuration | 1 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n
+# دليل المجلد | Folder guide
+
+<p align="right">
+  <img src="../../../assets/brand/icons/archive.svg" width="34" height="34" alt="أيقونة المجلد" />
+  <strong>توثيق عربي أولًا · اسم تقني محفوظ</strong>
+</p>
+
+**المسار التقني / Path:** <code>Templates/Extracted/archive-05-develop-music-player-templates</code>
+
+> [!NOTE]
+> الاسم العربي للقراءة والفهم، أما الاسم الإنجليزي فيُحفظ كما هو عند استخدام المسارات أو الاستيرادات البرمجية.
+
+## 🎯 الغرض من المجلد / Purpose
+
+نسخة مستقلة مستخرجة من أرشيف واحد؛ راجع سجل المصدر ولا تخلطها بمجموعات أخرى.
+
+## 📦 ملخص المحتويات / Contents
+
+| البيان           |                                                            القيمة |
+| ---------------- | ----------------------------------------------------------------: |
+| الملفات المباشرة |                                                             **8** |
+| المجلدات الفرعية |                                                             **1** |
+| أنواع الملفات    |                                                             **5** |
+| فهرس الملفات     | [فتح الفهرس العربي — <code>FILE_INDEX.md</code>](./FILE_INDEX.md) |
+| بطاقة المصدر     |          [قراءة SOURCE_ARCHIVE — سجل المصدر](./SOURCE_ARCHIVE.md) |
+| تعريف الحزمة     |              [فتح package.json — إعدادات المشروع](./package.json) |
+
+## 🧩 أنواع الملفات / File types
+
+| النوع                              | العدد |
+| ---------------------------------- | ----: |
+| بيانات أو إعدادات منظمة / JSON     |     2 |
+| صفحة ويب مستقلة / HTML             |     1 |
+| قفل إصدارات الاعتماديات / Lockfile |     1 |
+| مستند Markdown                     |     3 |
+| مصدر TypeScript / TS               |     1 |
+
+## 🧭 التنقل / Navigation
+
+افتح <code>FILE_INDEX.md</code> للوصول إلى كل ملف ومجلد فرعي. لكل مجلد تابع دليل وفهرس مستقلان.
+
+## 🛡️ الدقة والحقوق / Accuracy & rights
+
+هذا الدليل مولّد من بنية المستودع وامتدادات الملفات وأحجامها. لا يثبت وحده سلامة التشغيل أو ملكية الأصول أو ترخيص إعادة التوزيع. راجع <code>THIRD_PARTY_NOTICES.md</code> وملفات المصدر قبل إعادة الاستخدام.
+
+<sub>توثيق مولّد · العربية أولًا · المسارات التقنية محفوظة كما هي.</sub>

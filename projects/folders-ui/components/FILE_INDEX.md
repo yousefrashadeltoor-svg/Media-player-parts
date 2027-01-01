@@ -1,1 +1,38 @@
-# File index\n\n**Directory:** projects/folders-ui/components\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [project-folder/](<./project-folder/>) | Reusable visual components and interaction units for the parent application. |\n| [ui/](<./ui/>) | Reusable low-level interface primitives used by the parent project. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,439 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 763 bytes | Documentation and navigation for this directory. |\n| [fullpage-loader.tsx](<./fullpage-loader.tsx>) | React and TypeScript component | 3,699 bytes | React UI component or application screen. |\n| [new-project-slot.tsx](<./new-project-slot.tsx>) | React and TypeScript component | 3,854 bytes | React UI component or application screen. |\n| [sidebar.tsx](<./sidebar.tsx>) | React and TypeScript component | 8,664 bytes | React UI component or application screen. |\n| [theme-provider.tsx](<./theme-provider.tsx>) | React and TypeScript component | 292 bytes | React UI component or application screen. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects/folders-ui/components</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                              | الغرض                                                   |
+| --------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [مكونات مجلدات المشروعات — <code>project-folder/</code>](./project-folder/) | مكونات مرئية وتفاعلية مستقلة تستدعيها صفحات التطبيق.    |
+| [عناصر واجهة المستخدم — <code>ui/</code>](./ui/)                            | عناصر واجهة أساسية، مثل الأزرار والقوائم وعناصر التحكم. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                          | النوع                        |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                  | مستند Markdown               | 1,439 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                              | مستند Markdown               | 1,932 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>fullpage-loader.tsx</code>](./fullpage-loader.tsx)     | مكوّن React وTypeScript / TSX | 3,699 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — مشروع — <code>new-project-slot.tsx</code>](./new-project-slot.tsx) | مكوّن React وTypeScript / TSX | 3,854 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>sidebar.tsx</code>](./sidebar.tsx)                     | مكوّن React وTypeScript / TSX | 8,664 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>theme-provider.tsx</code>](./theme-provider.tsx)       | مكوّن React وTypeScript / TSX |   292 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

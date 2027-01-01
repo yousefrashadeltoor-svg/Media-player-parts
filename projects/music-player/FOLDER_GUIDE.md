@@ -1,1 +1,46 @@
-# Folder guide\n\n**Path:** projects/music-player\n\n## Purpose\n\nComplete music-player interface project.\n\n## Contents\n\n- Direct files: **10**\n- Child directories: **5**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n- Project overview: [README.md](<./README.md>)\n- Build scripts and dependencies: inspect [package.json](<./package.json>).\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| File without recognized extension | 1 |\n| JavaScript module or build script | 2 |\n| Markdown documentation | 3 |\n| Structured data or project configuration | 3 |\n| YAML configuration | 1 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n
+# دليل المجلد | Folder guide
+
+<p align="right">
+  <img src="../../assets/brand/icons/project.svg" width="34" height="34" alt="أيقونة المجلد" />
+  <strong>توثيق عربي أولًا · اسم تقني محفوظ</strong>
+</p>
+
+**المسار التقني / Path:** <code>projects/music-player</code>
+
+> [!NOTE]
+> الاسم العربي للقراءة والفهم، أما الاسم الإنجليزي فيُحفظ كما هو عند استخدام المسارات أو الاستيرادات البرمجية.
+
+## 🎯 الغرض من المجلد / Purpose
+
+مشروع واجهة مشغل الموسيقى، مع الصفحات والمكونات والمنطق والأصول السمعية والبصرية.
+
+## 📦 ملخص المحتويات / Contents
+
+| البيان           |                                                            القيمة |
+| ---------------- | ----------------------------------------------------------------: |
+| الملفات المباشرة |                                                            **10** |
+| المجلدات الفرعية |                                                             **5** |
+| أنواع الملفات    |                                                             **5** |
+| فهرس الملفات     | [فتح الفهرس العربي — <code>FILE_INDEX.md</code>](./FILE_INDEX.md) |
+| دليل المشروع     |                     [قراءة README — الدليل التعريفي](./README.md) |
+| تعريف الحزمة     |              [فتح package.json — إعدادات المشروع](./package.json) |
+
+## 🧩 أنواع الملفات / File types
+
+| النوع                              | العدد |
+| ---------------------------------- | ----: |
+| بيانات أو إعدادات منظمة / JSON     |     3 |
+| قفل إصدارات الاعتماديات / Lockfile |     1 |
+| مستند Markdown                     |     3 |
+| ملف دون امتداد معروف               |     1 |
+| وحدة JavaScript / MJS              |     2 |
+
+## 🧭 التنقل / Navigation
+
+افتح <code>FILE_INDEX.md</code> للوصول إلى كل ملف ومجلد فرعي. لكل مجلد تابع دليل وفهرس مستقلان.
+
+## 🛡️ الدقة والحقوق / Accuracy & rights
+
+هذا الدليل مولّد من بنية المستودع وامتدادات الملفات وأحجامها. لا يثبت وحده سلامة التشغيل أو ملكية الأصول أو ترخيص إعادة التوزيع. راجع <code>THIRD_PARTY_NOTICES.md</code> وملفات المصدر قبل إعادة الاستخدام.
+
+<sub>توثيق مولّد · العربية أولًا · المسارات التقنية محفوظة كما هي.</sub>

@@ -1,1 +1,39 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-05-develop-music-player-templates\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [src/](<./src/>) | Application source code, components, styles and project logic. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,657 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 1,003 bytes | Documentation and navigation for this directory. |\n| [index.html](<./index.html>) | HTML page or preview | 903 bytes | Standalone HTML interface, application page or preview. |\n| [package-lock.json](<./package-lock.json>) | Structured data or project configuration | 89,681 bytes | Dependency lockfile; keep aligned with the project manifest. |\n| [package.json](<./package.json>) | Structured data or project configuration | 662 bytes | Project manifest: scripts and dependencies. |\n| [SOURCE_ARCHIVE.md](<./SOURCE_ARCHIVE.md>) | Markdown documentation | 341 bytes | Source archive provenance, checksum and extraction record. |\n| [tsconfig.json](<./tsconfig.json>) | Structured data or project configuration | 681 bytes | Structured project metadata or configuration. |\n| [vite.config.ts](<./vite.config.ts>) | TypeScript source or configuration | 666 bytes | Application, build, audit or automation source. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-05-develop-music-player-templates</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني               | الغرض                          |
+| -------------------------------------------- | ------------------------------ |
+| [المصدر البرمجي — <code>src/</code>](./src/) | المصدر البرمجي الفعلي للمشروع. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                            | النوع                              |       الحجم | الوظيفة                                                  |
+| ---------------------------------------------------------------------------------------- | ---------------------------------- | ----------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                    | مستند Markdown                     |  1,657 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                | مستند Markdown                     |  2,340 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [صفحة الدخول أو المعاينة الرئيسية — <code>index.html</code>](./index.html)               | صفحة ويب مستقلة / HTML             |    903 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [قفل إصدارات الاعتماديات — <code>package-lock.json</code>](./package-lock.json)          | قفل إصدارات الاعتماديات / Lockfile | 89,681 بايت | يثبّت شجرة الاعتماديات بإصدارات محددة لضمان تكرار البناء. |
+| [تعريف المشروع والحزم والأوامر — <code>package.json</code>](./package.json)              | بيانات أو إعدادات منظمة / JSON     |    662 بايت | يعرّف اسم المشروع وأوامره واعتماديات التشغيل والبناء.     |
+| [بطاقة مصدر الأرشيف — <code>SOURCE_ARCHIVE.md</code>](./SOURCE_ARCHIVE.md)               | مستند Markdown                     |    775 بايت | يوثق مسار الأرشيف الأصلي وبصمة SHA-256 وحجم الاستخراج.   |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>tsconfig.json</code>](./tsconfig.json) | بيانات أو إعدادات منظمة / JSON     |    681 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.         |
+| [إعدادات بناء Vite — <code>vite.config.ts</code>](./vite.config.ts)                      | مصدر TypeScript / TS               |    666 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

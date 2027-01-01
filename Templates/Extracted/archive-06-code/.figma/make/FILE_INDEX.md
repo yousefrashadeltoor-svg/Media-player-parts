@@ -1,1 +1,37 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-06-code/.figma/make\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [analyze-routes](<./analyze-routes>) | File without recognized extension | 70 bytes | Repository file; see the nearest project guide for context. |\n| [deploy](<./deploy>) | File without recognized extension | 88 bytes | Repository file; see the nearest project guide for context. |\n| [deploy-preview](<./deploy-preview>) | File without recognized extension | 163 bytes | Repository file; see the nearest project guide for context. |\n| [deploy.json](<./deploy.json>) | Structured data or project configuration | 26 bytes | Structured project metadata or configuration. |\n| [dev](<./dev>) | File without recognized extension | 52 bytes | Repository file; see the nearest project guide for context. |\n| [dev.json](<./dev.json>) | Structured data or project configuration | 937 bytes | Structured project metadata or configuration. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,014 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 862 bytes | Documentation and navigation for this directory. |\n| [format](<./format>) | File without recognized extension | 63 bytes | Repository file; see the nearest project guide for context. |\n| [install](<./install>) | File without recognized extension | 90 bytes | Repository file; see the nearest project guide for context. |\n| [langserver](<./langserver>) | File without recognized extension | 106 bytes | Repository file; see the nearest project guide for context. |\n| [site.json](<./site.json>) | Structured data or project configuration | 3 bytes | Structured project metadata or configuration. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-06-code/.figma/make</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                        | النوع                          |      الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------------------ | ------------------------------ | ---------: | ------------------------------------------------------------ |
+| [ملف ملف دون امتداد معروف — ملف — <code>analyze-routes</code>](./analyze-routes)     | ملف دون امتداد معروف           |    70 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — ملف — <code>deploy</code>](./deploy)                     | ملف دون امتداد معروف           |    88 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — معاينة — <code>deploy-preview</code>](./deploy-preview)  | ملف دون امتداد معروف           |   163 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>deploy.json</code>](./deploy.json) | بيانات أو إعدادات منظمة / JSON |    26 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [ملف ملف دون امتداد معروف — ملف — <code>dev</code>](./dev)                           | ملف دون امتداد معروف           |    52 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>dev.json</code>](./dev.json)       | بيانات أو إعدادات منظمة / JSON |   937 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                | مستند Markdown                 | 2,014 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)            | مستند Markdown                 | 1,928 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف ملف دون امتداد معروف — تنسيق — <code>format</code>](./format)                   | ملف دون امتداد معروف           |    63 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — ملف — <code>install</code>](./install)                   | ملف دون امتداد معروف           |    90 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — ملف — <code>langserver</code>](./langserver)             | ملف دون امتداد معروف           |   106 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>site.json</code>](./site.json)     | بيانات أو إعدادات منظمة / JSON |     3 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

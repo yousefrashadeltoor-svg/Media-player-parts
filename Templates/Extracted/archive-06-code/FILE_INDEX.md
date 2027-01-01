@@ -1,1 +1,46 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-06-code\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [.figma/](<./.figma/>) | Nested collection in the parent project. Its direct files and child folders are listed in FILE_INDEX.md. |\n| [public/](<./public/>) | Static resources served by the parent project; check their rights and origins. |\n| [src/](<./src/>) | Application source code, components, styles and project logic. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [.gitattributes](<./.gitattributes>) | File without recognized extension | 7,728 bytes | Repository file; see the nearest project guide for context. |\n| [.gitignore](<./.gitignore>) | File without recognized extension | 424 bytes | Repository file; see the nearest project guide for context. |\n| [.mise.toml](<./.mise.toml>) | TOML configuration | 43 bytes | Structured project metadata or configuration. |\n| [AGENTS.md](<./AGENTS.md>) | Markdown documentation | 2,999 bytes | Documentation, provenance or plain-text source note. |\n| [CLAUDE.md](<./CLAUDE.md>) | Markdown documentation | 11 bytes | Documentation, provenance or plain-text source note. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,511 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 1,077 bytes | Documentation and navigation for this directory. |\n| [index.html](<./index.html>) | HTML page or preview | 440 bytes | Standalone HTML interface, application page or preview. |\n| [package.json](<./package.json>) | Structured data or project configuration | 586 bytes | Project manifest: scripts and dependencies. |\n| [pnpm-lock.yaml](<./pnpm-lock.yaml>) | YAML configuration | 34,666 bytes | Dependency lockfile; keep aligned with the project manifest. |\n| [SOURCE_ARCHIVE.md](<./SOURCE_ARCHIVE.md>) | Markdown documentation | 313 bytes | Source archive provenance, checksum and extraction record. |\n| [tsconfig.json](<./tsconfig.json>) | Structured data or project configuration | 556 bytes | Structured project metadata or configuration. |\n| [vite.config.ts](<./vite.config.ts>) | TypeScript source or configuration | 34,715 bytes | Application, build, audit or automation source. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-06-code</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                             | الغرض                                                           |
+| ---------------------------------------------------------- | --------------------------------------------------------------- |
+| [إعدادات Figma — <code>.figma/</code>](./.figma/)          | ملفات مساعدة وإعدادات مولّدة لبيئة Figma Make وCode Layers.      |
+| [الأصول والملفات العامة — <code>public/</code>](./public/) | ملفات ثابتة تُقدَّم مباشرة للمتصفح، مثل الصور والأيقونات والوسائط. |
+| [المصدر البرمجي — <code>src/</code>](./src/)               | المصدر البرمجي الفعلي للمشروع.                                  |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                            | النوع                              |       الحجم | الوظيفة                                                      |
+| ---------------------------------------------------------------------------------------- | ---------------------------------- | ----------: | ------------------------------------------------------------ |
+| [ملف ملف دون امتداد معروف — ملف — <code>.gitattributes</code>](./.gitattributes)         | ملف دون امتداد معروف               |  7,728 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — ملف — <code>.gitignore</code>](./.gitignore)                 | ملف دون امتداد معروف               |    424 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف إعدادات TOML — ملف — <code>.mise.toml</code>](./.mise.toml)                     | ملف إعدادات TOML                   |     43 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [تعليمات وكيل التطوير — <code>AGENTS.md</code>](./AGENTS.md)                             | مستند Markdown                     |  4,335 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+| [تعليمات Claude — <code>CLAUDE.md</code>](./CLAUDE.md)                                   | مستند Markdown                     |    349 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                    | مستند Markdown                     |  2,511 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                | مستند Markdown                     |  2,396 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [صفحة الدخول أو المعاينة الرئيسية — <code>index.html</code>](./index.html)               | صفحة ويب مستقلة / HTML             |    440 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [تعريف المشروع والحزم والأوامر — <code>package.json</code>](./package.json)              | بيانات أو إعدادات منظمة / JSON     |    586 بايت | يعرّف اسم المشروع وأوامره واعتماديات التشغيل والبناء.         |
+| [قفل إصدارات حزم pnpm — <code>pnpm-lock.yaml</code>](./pnpm-lock.yaml)                   | قفل إصدارات الاعتماديات / Lockfile | 34,666 بايت | يثبّت شجرة الاعتماديات بإصدارات محددة لضمان تكرار البناء.     |
+| [بطاقة مصدر الأرشيف — <code>SOURCE_ARCHIVE.md</code>](./SOURCE_ARCHIVE.md)               | مستند Markdown                     |    698 بايت | يوثق مسار الأرشيف الأصلي وبصمة SHA-256 وحجم الاستخراج.       |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>tsconfig.json</code>](./tsconfig.json) | بيانات أو إعدادات منظمة / JSON     |    556 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [إعدادات بناء Vite — <code>vite.config.ts</code>](./vite.config.ts)                      | مصدر TypeScript / TS               | 34,715 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                     |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

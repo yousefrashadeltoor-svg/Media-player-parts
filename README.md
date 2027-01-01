@@ -17,9 +17,8 @@
 <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-
-
 # مكتبة واجهات الوسائط والقوالب
+
 **Media Template Studio · مستودع منظم بواسطة Joseph M.R.**
 
 مستودع يجمع قوالب واجهات الاستخدام، وتصميمات مشغلات الوسائط، ومشروعات واجهات كاملة. تم تقسيم المحتوى إلى أرشيفات أصلية، ونسخ مستخرجة مستقلة، ومشروعات منفصلة، وأدوات بناء وتوثيق، ومعرض قابل للتصفح.
@@ -29,28 +28,28 @@
 
 ## بوابتك الرئيسية
 
-| القسم | الوصف | الانتقال |
-|---|---|---|
-| <img src="assets/brand/icons/gallery.svg" width="24" alt="المعرض"> **المعرض المباشر** | تصفح القوالب وشاهد المعاينات وحمّل العناصر منفردة أو مجمعة. | [فتح المعرض](https://yousefrashadeltoor-svg.github.io/Media-player-parts/) |
-| <img src="assets/brand/icons/documentation.svg" width="24" alt="التوثيق"> **خريطة المستودع** | فهم المجموعات ومسارات الملفات قبل التعديل. | [خريطة المستودع](docs/REPOSITORY_MAP.md) |
-| <img src="assets/brand/icons/archive.svg" width="24" alt="الأرشيفات"> **سجل الأرشيفات** | معرفة مصدر كل مجموعة وبصمتها الرقمية ومسار استخراجها. | [سجل الأرشيفات](docs/SOURCE_ARCHIVES.md) |
-| <img src="assets/brand/icons/code.svg" width="24" alt="أنواع الملفات"> **مرجع الملفات** | فهم الامتدادات والأدوات والمكتبات المستخدمة. | [دليل أنواع الملفات](docs/FILE_TYPES.md) |
-| <img src="assets/brand/icons/project.svg" width="24" alt="المعاينات"> **نظام المعاينات** | معرفة آلية عرض HTML وReact والمشروعات الكاملة واختبارها. | [دليل المعاينات](docs/PREVIEW_SYSTEM.md) |
-| <img src="assets/brand/icons/assets.svg" width="24" alt="الحقوق"> **الحقوق والأصول** | مراجعة العلامات والصور والخطوط وتراخيص الأطراف الثالثة. | [سياسة الأصول](docs/ASSET_RIGHTS_AND_BRANDING.md) |
+| القسم                                                                                        | الوصف                                                      | الانتقال                                                                   |
+| -------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------- |
+| <img src="assets/brand/icons/gallery.svg" width="24" alt="المعرض"> **المعرض المباشر**        | تصفح القوالب وشاهد المعاينات وحمّل العناصر منفردة أو مجمعة. | [فتح المعرض](https://yousefrashadeltoor-svg.github.io/Media-player-parts/) |
+| <img src="assets/brand/icons/documentation.svg" width="24" alt="التوثيق"> **خريطة المستودع** | فهم المجموعات ومسارات الملفات قبل التعديل.                 | [خريطة المستودع](docs/REPOSITORY_MAP.md)                                   |
+| <img src="assets/brand/icons/archive.svg" width="24" alt="الأرشيفات"> **سجل الأرشيفات**      | معرفة مصدر كل مجموعة وبصمتها الرقمية ومسار استخراجها.      | [سجل الأرشيفات](docs/SOURCE_ARCHIVES.md)                                   |
+| <img src="assets/brand/icons/code.svg" width="24" alt="أنواع الملفات"> **مرجع الملفات**      | فهم الامتدادات والأدوات والمكتبات المستخدمة.               | [دليل أنواع الملفات](docs/FILE_TYPES.md)                                   |
+| <img src="assets/brand/icons/project.svg" width="24" alt="المعاينات"> **نظام المعاينات**     | معرفة آلية عرض HTML وReact والمشروعات الكاملة واختبارها.   | [دليل المعاينات](docs/PREVIEW_SYSTEM.md)                                   |
+| <img src="assets/brand/icons/assets.svg" width="24" alt="الحقوق"> **الحقوق والأصول**         | مراجعة العلامات والصور والخطوط وتراخيص الأطراف الثالثة.    | [سياسة الأصول](docs/ASSET_RIGHTS_AND_BRANDING.md)                          |
 
 ## خريطة المجلدات الرئيسية
 
-| الرمز | الاسم العربي | الاسم التقني | المحتويات |
-|---|---|---|---|
-| <img src="assets/brand/icons/archive.svg" width="26" alt=""> | أرشيفات المصدر الأصلية | <code>source-archives/</code> | ملفات ZIP الأصلية، مصنفة حسب المجموعة. |
-| <img src="assets/brand/icons/archive.svg" width="26" alt=""> | القوالب المستخرجة | <code>Templates/Extracted/</code> | ست مجموعات استخراج مستقلة، دون خلط المصادر. |
-| <img src="assets/brand/icons/project.svg" width="26" alt=""> | المشروعات الكاملة | <code>projects/</code> | تطبيقات ومشروعات واجهة مستقلة. |
-| <img src="assets/brand/icons/gallery.svg" width="26" alt=""> | استوديو القوالب | <code>Media-Template-Studio/</code> | واجهة التصفح والكتالوج والمعاينات والتنزيلات. |
-| <img src="assets/brand/icons/code.svg" width="26" alt=""> | أدوات البناء والأتمتة | <code>scripts/</code> | التوثيق والفهرسة والمعاينات والاختبارات. |
-| <img src="assets/brand/icons/documentation.svg" width="26" alt=""> | مركز التوثيق | <code>docs/</code> | الأدلة والسياسات وخرائط المصدر. |
-| <img src="assets/brand/icons/assets.svg" width="26" alt=""> | الأصول المشتركة | <code>assets/</code> | الشعار والأيقونات والصور. |
-| <img src="assets/brand/icons/folder.svg" width="26" alt=""> | التجارب المحفوظة | <code>experiments/</code> | نماذج سابقة مفصولة عن مسار النشر النشط. |
-| <img src="assets/brand/icons/folder.svg" width="26" alt=""> | مراجع البنية الخلفية | <code>Backend/</code> | توضيح أن المعرض الحالي ثابت ولا يحتاج خادم API. |
+| الرمز                                                              | الاسم العربي           | الاسم التقني                        | المحتويات                                       |
+| ------------------------------------------------------------------ | ---------------------- | ----------------------------------- | ----------------------------------------------- |
+| <img src="assets/brand/icons/archive.svg" width="26" alt="">       | أرشيفات المصدر الأصلية | <code>source-archives/</code>       | ملفات ZIP الأصلية، مصنفة حسب المجموعة.          |
+| <img src="assets/brand/icons/archive.svg" width="26" alt="">       | القوالب المستخرجة      | <code>Templates/Extracted/</code>   | ست مجموعات استخراج مستقلة، دون خلط المصادر.     |
+| <img src="assets/brand/icons/project.svg" width="26" alt="">       | المشروعات الكاملة      | <code>projects/</code>              | تطبيقات ومشروعات واجهة مستقلة.                  |
+| <img src="assets/brand/icons/gallery.svg" width="26" alt="">       | استوديو القوالب        | <code>Media-Template-Studio/</code> | واجهة التصفح والكتالوج والمعاينات والتنزيلات.   |
+| <img src="assets/brand/icons/code.svg" width="26" alt="">          | أدوات البناء والأتمتة  | <code>scripts/</code>               | التوثيق والفهرسة والمعاينات والاختبارات.        |
+| <img src="assets/brand/icons/documentation.svg" width="26" alt=""> | مركز التوثيق           | <code>docs/</code>                  | الأدلة والسياسات وخرائط المصدر.                 |
+| <img src="assets/brand/icons/assets.svg" width="26" alt="">        | الأصول المشتركة        | <code>assets/</code>                | الشعار والأيقونات والصور.                       |
+| <img src="assets/brand/icons/folder.svg" width="26" alt="">        | التجارب المحفوظة       | <code>experiments/</code>           | نماذج سابقة مفصولة عن مسار النشر النشط.         |
+| <img src="assets/brand/icons/folder.svg" width="26" alt="">        | مراجع البنية الخلفية   | <code>Backend/</code>               | توضيح أن المعرض الحالي ثابت ولا يحتاج خادم API. |
 
 ## المشروعات الرئيسية
 
@@ -63,7 +62,7 @@
 
 ## كيف تم تنظيم المصادر؟
 
-~~~mermaid
+```mermaid
 flowchart TD
     A["الأرشيفات الأصلية<br/>source-archives"] --> B["مجموعات الاستخراج<br/>Templates/Extracted"]
     B --> C["المشروعات المستقلة<br/>projects"]
@@ -73,34 +72,34 @@ flowchart TD
     E --> F
     F --> G["حزم تنزيل منفردة ومجمعة"]
     F --> H["GitHub Pages"]
-~~~
+```
 
 ## نظام التوثيق
 
-| الملف | الاسم العربي | الوظيفة |
-|---|---|---|
-| <code>FOLDER_GUIDE.md</code> | دليل المجلد | الغرض والمسار وعدد الملفات والمجلدات الفرعية وأنواع المحتويات. |
-| <code>FILE_INDEX.md</code> | فهرس الملفات | قائمة مباشرة بالملفات والمجلدات مع الاسم العربي والاسم التقني والنوع والحجم والوصف. |
-| <code>README.md</code> | دليل المشروع | نظرة عامة وطريقة الاستخدام والبناء والحقوق. |
-| <code>SOURCE_ARCHIVE.md</code> | بطاقة المصدر | مسار الأرشيف الأصلي وبصمة SHA-256 وبيانات الاستخراج. |
+| الملف                          | الاسم العربي | الوظيفة                                                                             |
+| ------------------------------ | ------------ | ----------------------------------------------------------------------------------- |
+| <code>FOLDER_GUIDE.md</code>   | دليل المجلد  | الغرض والمسار وعدد الملفات والمجلدات الفرعية وأنواع المحتويات.                      |
+| <code>FILE_INDEX.md</code>     | فهرس الملفات | قائمة مباشرة بالملفات والمجلدات مع الاسم العربي والاسم التقني والنوع والحجم والوصف. |
+| <code>README.md</code>         | دليل المشروع | نظرة عامة وطريقة الاستخدام والبناء والحقوق.                                         |
+| <code>SOURCE_ARCHIVE.md</code> | بطاقة المصدر | مسار الأرشيف الأصلي وبصمة SHA-256 وبيانات الاستخراج.                                |
 
 ## أدوات التوثيق والجودة
 
-| الأداة | الاستخدام |
-|---|---|
-| **Prettier** | تنسيق Markdown بصورة موحدة. |
-| **markdownlint-cli2** | فحص قواعد Markdown والعناوين والجداول والروابط. |
-| **GitHub Actions** | توليد الأدلة والفهارس وتشغيل الفحص والبناء. |
-| **Playwright** | فتح المعاينات في متصفح حقيقي والتحقق منها والتقاط صورها. |
-| **Mermaid** | رسم مخططات البنية وتدفق العمل داخل Markdown. |
-| **Shields.io** | شارات تقنية مرئية للأدوات المستخدمة. |
-| **SVG** | شعار وأيقونات متجهية أصلية وخفيفة. |
+| الأداة                | الاستخدام                                                |
+| --------------------- | -------------------------------------------------------- |
+| **Prettier**          | تنسيق Markdown بصورة موحدة.                              |
+| **markdownlint-cli2** | فحص قواعد Markdown والعناوين والجداول والروابط.          |
+| **GitHub Actions**    | توليد الأدلة والفهارس وتشغيل الفحص والبناء.              |
+| **Playwright**        | فتح المعاينات في متصفح حقيقي والتحقق منها والتقاط صورها. |
+| **Mermaid**           | رسم مخططات البنية وتدفق العمل داخل Markdown.             |
+| **Shields.io**        | شارات تقنية مرئية للأدوات المستخدمة.                     |
+| **SVG**               | شعار وأيقونات متجهية أصلية وخفيفة.                       |
 
 ## البناء والتحقق
 
 يتطلب البناء Node.js 22+ وPython 3.12+ وChromium الخاص بـPlaywright.
 
-~~~bash
+```bash
 npm install
 npx playwright install chromium
 python scripts/generate_repository_docs.py
@@ -111,7 +110,7 @@ node scripts/build_project_previews.mjs
 node Media-Template-Studio/capture-screenshots.mjs
 python scripts/build_studio_catalog.py --packages-only
 python scripts/check_gallery_integrity.py
-~~~
+```
 
 > [!WARNING]
 > لا يُعتبر القالب جاهزًا للعرض لمجرد وجود صورة غلاف. يجب أن يفتح مسار المعاينة الحقيقي، وتظهر الصفحة، وتنجح اختبارات المتصفح، ثم تُلتقط صورة فعلية من نفس المسار.
@@ -128,6 +127,5 @@ python scripts/check_gallery_integrity.py
 - **المنسّق:** Joseph M.R.
 - **لغة التوثيق:** العربية أولًا، مع الاسم الإنجليزي بجوار المصطلح التقني.
 - **المعرض:** [yousefrashadeltoor-svg.github.io/Media-player-parts](https://yousefrashadeltoor-svg.github.io/Media-player-parts/)
-
 
 <p align="center"><sub>توثيق واضح للمستخدم، دقيق للمطور، وقابل للصيانة على المدى الطويل.</sub></p>

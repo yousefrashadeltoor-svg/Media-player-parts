@@ -1,1 +1,36 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [src/](<./src/>) | Application source code, components, styles and project logic. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,171 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 862 bytes | Documentation and navigation for this directory. |\n| [open.html](<./open.html>) | HTML page or preview | 5,519,645 bytes | Standalone HTML interface, application page or preview. |\n| [README.md](<./README.md>) | Markdown documentation | 3,027 bytes | Documentation and navigation for this directory. |\n| [SOURCE_ARCHIVE.md](<./SOURCE_ARCHIVE.md>) | Markdown documentation | 315 bytes | Source archive provenance, checksum and extraction record. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني               | الغرض                          |
+| -------------------------------------------- | ------------------------------ |
+| [المصدر البرمجي — <code>src/</code>](./src/) | المصدر البرمجي الفعلي للمشروع. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                              | النوع                  |          الحجم | الوظيفة                                                  |
+| -------------------------------------------------------------------------- | ---------------------- | -------------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)      | مستند Markdown         |     1,171 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)  | مستند Markdown         |     2,161 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>open.html</code>](./open.html)   | صفحة ويب مستقلة / HTML | 5,519,645 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)             | مستند Markdown         |     4,508 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [بطاقة مصدر الأرشيف — <code>SOURCE_ARCHIVE.md</code>](./SOURCE_ARCHIVE.md) | مستند Markdown         |       722 بايت | يوثق مسار الأرشيف الأصلي وبصمة SHA-256 وحجم الاستخراج.   |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

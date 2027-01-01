@@ -1,1 +1,40 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-04-frame-10-video-players/frame-video-players\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [demo-cliffs.jpg](<./demo-cliffs.jpg>) | JPEG image asset | 252,623 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [demo-cliffs.mp4](<./demo-cliffs.mp4>) | MP4 video asset | 5,855,212 bytes | Audio/video media resource used by the parent collection. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,522 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 915 bytes | Documentation and navigation for this directory. |\n| [frame-aurora.html](<./frame-aurora.html>) | HTML page or preview | 25,525 bytes | Standalone HTML interface, application page or preview. |\n| [frame-brutal.html](<./frame-brutal.html>) | HTML page or preview | 25,516 bytes | Standalone HTML interface, application page or preview. |\n| [frame-cinema.html](<./frame-cinema.html>) | HTML page or preview | 25,549 bytes | Standalone HTML interface, application page or preview. |\n| [frame-classic.html](<./frame-classic.html>) | HTML page or preview | 25,535 bytes | Standalone HTML interface, application page or preview. |\n| [frame-editorial.html](<./frame-editorial.html>) | HTML page or preview | 25,538 bytes | Standalone HTML interface, application page or preview. |\n| [frame-glass.html](<./frame-glass.html>) | HTML page or preview | 25,542 bytes | Standalone HTML interface, application page or preview. |\n| [frame-minimal.html](<./frame-minimal.html>) | HTML page or preview | 25,525 bytes | Standalone HTML interface, application page or preview. |\n| [frame-neon.html](<./frame-neon.html>) | HTML page or preview | 25,521 bytes | Standalone HTML interface, application page or preview. |\n| [frame-orbit.html](<./frame-orbit.html>) | HTML page or preview | 25,520 bytes | Standalone HTML interface, application page or preview. |\n| [frame-sunset.html](<./frame-sunset.html>) | HTML page or preview | 25,521 bytes | Standalone HTML interface, application page or preview. |\n| [README.txt](<./README.txt>) | Plain-text note or data file | 1,024 bytes | Documentation, provenance or plain-text source note. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-04-frame-10-video-players/frame-video-players</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                   | النوع                  |          الحجم | الوظيفة                                                      |
+| ----------------------------------------------------------------------------------------------- | ---------------------- | -------------: | ------------------------------------------------------------ |
+| [ملف صورة JPEG — ملف — <code>demo-cliffs.jpg</code>](./demo-cliffs.jpg)                         | صورة JPEG              |   252,623 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف فيديو MP4 — ملف — <code>demo-cliffs.mp4</code>](./demo-cliffs.mp4)                         | فيديو MP4              | 5,855,212 بايت | ملف وسائط يستخدمه المشروع أو القالب.                         |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                           | مستند Markdown         |     2,522 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                       | مستند Markdown         |     2,066 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-aurora.html</code>](./frame-aurora.html)       | صفحة ويب مستقلة / HTML |    25,525 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-brutal.html</code>](./frame-brutal.html)       | صفحة ويب مستقلة / HTML |    25,516 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-cinema.html</code>](./frame-cinema.html)       | صفحة ويب مستقلة / HTML |    25,549 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-classic.html</code>](./frame-classic.html)     | صفحة ويب مستقلة / HTML |    25,535 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-editorial.html</code>](./frame-editorial.html) | صفحة ويب مستقلة / HTML |    25,538 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-glass.html</code>](./frame-glass.html)         | صفحة ويب مستقلة / HTML |    25,542 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-minimal.html</code>](./frame-minimal.html)     | صفحة ويب مستقلة / HTML |    25,525 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-neon.html</code>](./frame-neon.html)           | صفحة ويب مستقلة / HTML |    25,521 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-orbit.html</code>](./frame-orbit.html)         | صفحة ويب مستقلة / HTML |    25,520 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف صفحة ويب مستقلة / HTML — إطار — <code>frame-sunset.html</code>](./frame-sunset.html)       | صفحة ويب مستقلة / HTML |    25,521 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.                 |
+| [ملف ملف نصي — دليل تعريفي — <code>README.txt</code>](./README.txt)                             | ملف نصي                |     1,024 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

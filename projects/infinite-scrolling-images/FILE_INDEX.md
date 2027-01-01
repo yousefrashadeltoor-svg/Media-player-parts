@@ -1,1 +1,45 @@
-# File index\n\n**Directory:** projects/infinite-scrolling-images\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [app/](<./app/>) | Application routes, page composition and layouts. |\n| [components/](<./components/>) | Reusable visual components and interaction units for the parent application. |\n| [hooks/](<./hooks/>) | Reusable React hooks and shared stateful UI behavior. |\n| [lib/](<./lib/>) | Nested collection in the parent project. Its direct files and child folders are listed in FILE_INDEX.md. |\n| [public/](<./public/>) | Static resources served by the parent project; check their rights and origins. |\n| [styles/](<./styles/>) | Nested collection in the parent project. Its direct files and child folders are listed in FILE_INDEX.md. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [.gitignore](<./.gitignore>) | File without recognized extension | 313 bytes | Repository file; see the nearest project guide for context. |\n| [components.json](<./components.json>) | Structured data or project configuration | 427 bytes | Structured project metadata or configuration. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,305 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 986 bytes | Documentation and navigation for this directory. |\n| [next.config.mjs](<./next.config.mjs>) | JavaScript module or build script | 333 bytes | Application, build, audit or automation source. |\n| [package.json](<./package.json>) | Structured data or project configuration | 2,426 bytes | Project manifest: scripts and dependencies. |\n| [postcss.config.mjs](<./postcss.config.mjs>) | JavaScript module or build script | 144 bytes | Application, build, audit or automation source. |\n| [README.md](<./README.md>) | Markdown documentation | 708 bytes | Documentation and navigation for this directory. |\n| [tsconfig.json](<./tsconfig.json>) | Structured data or project configuration | 695 bytes | Structured project metadata or configuration. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../assets/brand/icons/project.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects/infinite-scrolling-images</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                  | الغرض                                                                  |
+| --------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [التطبيق والمسارات — <code>app/</code>](./app/)                 | مسارات التطبيق وصفحاته وتخطيطاته الرئيسية.                             |
+| [المكونات البرمجية — <code>components/</code>](./components/)   | مكونات واجهة قابلة لإعادة الاستخدام بدل تكرار عناصر الشاشة في كل صفحة. |
+| [خطافات React — <code>hooks/</code>](./hooks/)                  | خطافات React لإعادة استخدام السلوك والحالة والتفاعلات.                 |
+| [المكتبات المساعدة والمنطق المشترك — <code>lib/</code>](./lib/) | منطق مساعد وبيانات ووظائف مشتركة يستخدمها التطبيق.                     |
+| [الأصول والملفات العامة — <code>public/</code>](./public/)      | ملفات ثابتة تُقدَّم مباشرة للمتصفح، مثل الصور والأيقونات والوسائط.        |
+| [ملفات الأنماط والتنسيق — <code>styles/</code>](./styles/)      | قواعد التنسيق والألوان والخطوط والتخطيط.                               |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                              | النوع                          |      الحجم | الوظيفة                                                      |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------ | ---------: | ------------------------------------------------------------ |
+| [ملف ملف دون امتداد معروف — ملف — <code>.gitignore</code>](./.gitignore)                                   | ملف دون امتداد معروف           |   313 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف بيانات أو إعدادات منظمة / JSON — المكونات البرمجية — <code>components.json</code>](./components.json) | بيانات أو إعدادات منظمة / JSON |   427 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                      | مستند Markdown                 | 2,305 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                                  | مستند Markdown                 | 2,246 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [إعدادات بناء Next.js — <code>next.config.mjs</code>](./next.config.mjs)                                   | وحدة JavaScript / MJS          |   333 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                     |
+| [تعريف المشروع والحزم والأوامر — <code>package.json</code>](./package.json)                                | بيانات أو إعدادات منظمة / JSON | 2,426 بايت | يعرّف اسم المشروع وأوامره واعتماديات التشغيل والبناء.         |
+| [ملف وحدة JavaScript / MJS — ملف — <code>postcss.config.mjs</code>](./postcss.config.mjs)                  | وحدة JavaScript / MJS          |   144 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                     |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                             | مستند Markdown                 | 1,135 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>tsconfig.json</code>](./tsconfig.json)                   | بيانات أو إعدادات منظمة / JSON |   695 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

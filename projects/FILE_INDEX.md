@@ -1,1 +1,37 @@
-# File index\n\n**Directory:** projects\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [chat-workspace-landing/](<./chat-workspace-landing/>) | Complete chat-workspace landing interface source project. |\n| [folders-ui/](<./folders-ui/>) | Complete Folders UI application source, components, styling and static assets. |\n| [infinite-scrolling-images/](<./infinite-scrolling-images/>) | Complete continuous-scrolling image-gallery application source and assets. |\n| [music-player/](<./music-player/>) | Complete music-player interface project. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,233 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 747 bytes | Documentation and navigation for this directory. |\n| [README.md](<./README.md>) | Markdown documentation | 359 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../assets/brand/icons/project.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                                                        | الغرض                                                                                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [واجهة مساحة الدردشة — <code>chat-workspace-landing/</code>](./chat-workspace-landing/)               | مشروع واجهة هبوط ومساحة دردشة، مع المكونات المرئية والأيقونات والأصول.                            |
+| [واجهة إدارة المجلدات — <code>folders-ui/</code>](./folders-ui/)                                      | المصدر الكامل لواجهة تنظيم مساحات العمل والمجلدات، بما يشمل المكونات والسياقات والخطافات والأصول. |
+| [معرض الصور بالتمرير المستمر — <code>infinite-scrolling-images/</code>](./infinite-scrolling-images/) | مشروع كامل لمعرض صور بتمرير مستمر، مع الصفحات والمكونات والأصول وأنماط العرض.                     |
+| [مشغل الموسيقى — <code>music-player/</code>](./music-player/)                                         | مشروع واجهة مشغل الموسيقى، مع الصفحات والمكونات والمنطق والأصول السمعية والبصرية.                 |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------- | -------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown | 1,233 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown | 1,984 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)            | مستند Markdown | 1,267 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

@@ -1,1 +1,42 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31/src/assets/t19\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [banner.jpg](<./banner.jpg>) | JPEG image asset | 16,199 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,642 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 781 bytes | Documentation and navigation for this directory. |\n| [m0.jpg](<./m0.jpg>) | JPEG image asset | 4,173 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [m1.jpg](<./m1.jpg>) | JPEG image asset | 2,892 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [m2.jpg](<./m2.jpg>) | JPEG image asset | 3,965 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [m3.jpg](<./m3.jpg>) | JPEG image asset | 3,696 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [m4.jpg](<./m4.jpg>) | JPEG image asset | 2,481 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [me.jpg](<./me.jpg>) | JPEG image asset | 904 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [now.jpg](<./now.jpg>) | JPEG image asset | 1,619 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [p0.jpg](<./p0.jpg>) | JPEG image asset | 1,294 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [p1.jpg](<./p1.jpg>) | JPEG image asset | 1,193 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [s0.jpg](<./s0.jpg>) | JPEG image asset | 1,244 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [s1.jpg](<./s1.jpg>) | JPEG image asset | 1,134 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [s2.jpg](<./s2.jpg>) | JPEG image asset | 1,039 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [s3.jpg](<./s3.jpg>) | JPEG image asset | 1,023 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [s4.jpg](<./s4.jpg>) | JPEG image asset | 1,023 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31/src/assets/t19</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |       الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------- | -------------- | ----------: | ------------------------------------------------------------ |
+| [ملف صورة JPEG — ملف — <code>banner.jpg</code>](./banner.jpg)             | صورة JPEG      | 16,199 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown |  2,642 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown |  1,904 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — ملف — <code>m0.jpg</code>](./m0.jpg)                     | صورة JPEG      |  4,173 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>m1.jpg</code>](./m1.jpg)                     | صورة JPEG      |  2,892 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>m2.jpg</code>](./m2.jpg)                     | صورة JPEG      |  3,965 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>m3.jpg</code>](./m3.jpg)                     | صورة JPEG      |  3,696 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>m4.jpg</code>](./m4.jpg)                     | صورة JPEG      |  2,481 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>me.jpg</code>](./me.jpg)                     | صورة JPEG      |    904 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>now.jpg</code>](./now.jpg)                   | صورة JPEG      |  1,619 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>p0.jpg</code>](./p0.jpg)                     | صورة JPEG      |  1,294 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>p1.jpg</code>](./p1.jpg)                     | صورة JPEG      |  1,193 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>s0.jpg</code>](./s0.jpg)                     | صورة JPEG      |  1,244 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>s1.jpg</code>](./s1.jpg)                     | صورة JPEG      |  1,134 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>s2.jpg</code>](./s2.jpg)                     | صورة JPEG      |  1,039 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>s3.jpg</code>](./s3.jpg)                     | صورة JPEG      |  1,023 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>s4.jpg</code>](./s4.jpg)                     | صورة JPEG      |  1,023 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

@@ -1,1 +1,35 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-06-code/public\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [assets/](<./assets/>) | Shared visual assets used by the gallery. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [.gitattributes](<./.gitattributes>) | File without recognized extension | 125 bytes | Repository file; see the nearest project guide for context. |\n| [favicon.png](<./favicon.png>) | PNG image asset | 2,410 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,050 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 805 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../assets/brand/icons/assets.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-06-code/public</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                      | الغرض                                                  |
+| --------------------------------------------------- | ------------------------------------------------------ |
+| [الأصول والوسائط — <code>assets/</code>](./assets/) | الأصول المشتركة، مثل الصور والشعار والأيقونات والخطوط. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                    | النوع                |      الحجم | الوظيفة                                                      |
+| -------------------------------------------------------------------------------- | -------------------- | ---------: | ------------------------------------------------------------ |
+| [ملف ملف دون امتداد معروف — ملف — <code>.gitattributes</code>](./.gitattributes) | ملف دون امتداد معروف |   125 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف صورة PNG — ملف — <code>favicon.png</code>](./favicon.png)                   | صورة PNG             | 2,410 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)            | مستند Markdown       | 1,050 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)        | مستند Markdown       | 1,965 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

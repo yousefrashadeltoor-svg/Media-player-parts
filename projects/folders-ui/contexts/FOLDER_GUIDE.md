@@ -1,1 +1,41 @@
-# Folder guide\n\n**Path:** projects/folders-ui/contexts\n\n## Purpose\n\nReact context providers and shared application state.\n\n## Contents\n\n- Direct files: **3**\n- Child directories: **0**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| Markdown documentation | 2 |\n| React and TypeScript component | 1 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n
+# دليل المجلد | Folder guide
+
+<p align="right">
+  <img src="../../../assets/brand/icons/folder.svg" width="34" height="34" alt="أيقونة المجلد" />
+  <strong>توثيق عربي أولًا · اسم تقني محفوظ</strong>
+</p>
+
+**المسار التقني / Path:** <code>projects/folders-ui/contexts</code>
+
+> [!NOTE]
+> الاسم العربي للقراءة والفهم، أما الاسم الإنجليزي فيُحفظ كما هو عند استخدام المسارات أو الاستيرادات البرمجية.
+
+## 🎯 الغرض من المجلد / Purpose
+
+موفّرات الحالة المشتركة والسياقات التي تربط أجزاء التطبيق.
+
+## 📦 ملخص المحتويات / Contents
+
+| البيان           |                                                            القيمة |
+| ---------------- | ----------------------------------------------------------------: |
+| الملفات المباشرة |                                                             **3** |
+| المجلدات الفرعية |                                                             **0** |
+| أنواع الملفات    |                                                             **2** |
+| فهرس الملفات     | [فتح الفهرس العربي — <code>FILE_INDEX.md</code>](./FILE_INDEX.md) |
+
+## 🧩 أنواع الملفات / File types
+
+| النوع                        | العدد |
+| ---------------------------- | ----: |
+| مستند Markdown               |     2 |
+| مكوّن React وTypeScript / TSX |     1 |
+
+## 🧭 التنقل / Navigation
+
+افتح <code>FILE_INDEX.md</code> للوصول إلى كل ملف ومجلد فرعي. لكل مجلد تابع دليل وفهرس مستقلان.
+
+## 🛡️ الدقة والحقوق / Accuracy & rights
+
+هذا الدليل مولّد من بنية المستودع وامتدادات الملفات وأحجامها. لا يثبت وحده سلامة التشغيل أو ملكية الأصول أو ترخيص إعادة التوزيع. راجع <code>THIRD_PARTY_NOTICES.md</code> وملفات المصدر قبل إعادة الاستخدام.
+
+<sub>توثيق مولّد · العربية أولًا · المسارات التقنية محفوظة كما هي.</sub>

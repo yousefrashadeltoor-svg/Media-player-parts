@@ -1,1 +1,38 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31/src/assets/t04\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [f0.jpg](<./f0.jpg>) | JPEG image asset | 2,077 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [f1.jpg](<./f1.jpg>) | JPEG image asset | 3,212 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [f2.jpg](<./f2.jpg>) | JPEG image asset | 3,039 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [f3.jpg](<./f3.jpg>) | JPEG image asset | 1,727 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,120 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 781 bytes | Documentation and navigation for this directory. |\n| [preview.jpg](<./preview.jpg>) | JPEG image asset | 23,025 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th0.jpg](<./th0.jpg>) | JPEG image asset | 2,398 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th1.jpg](<./th1.jpg>) | JPEG image asset | 1,462 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th2.jpg](<./th2.jpg>) | JPEG image asset | 1,248 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th3.jpg](<./th3.jpg>) | JPEG image asset | 1,693 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th4.jpg](<./th4.jpg>) | JPEG image asset | 698 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th5.jpg](<./th5.jpg>) | JPEG image asset | 988 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31/src/assets/t04</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |       الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------- | -------------- | ----------: | ------------------------------------------------------------ |
+| [ملف صورة JPEG — ملف — <code>f0.jpg</code>](./f0.jpg)                     | صورة JPEG      |  2,077 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>f1.jpg</code>](./f1.jpg)                     | صورة JPEG      |  3,212 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>f2.jpg</code>](./f2.jpg)                     | صورة JPEG      |  3,039 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>f3.jpg</code>](./f3.jpg)                     | صورة JPEG      |  1,727 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown |  2,120 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown |  1,904 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — معاينة — <code>preview.jpg</code>](./preview.jpg)        | صورة JPEG      | 23,025 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th0.jpg</code>](./th0.jpg)                   | صورة JPEG      |  2,398 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th1.jpg</code>](./th1.jpg)                   | صورة JPEG      |  1,462 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th2.jpg</code>](./th2.jpg)                   | صورة JPEG      |  1,248 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th3.jpg</code>](./th3.jpg)                   | صورة JPEG      |  1,693 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th4.jpg</code>](./th4.jpg)                   | صورة JPEG      |    698 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th5.jpg</code>](./th5.jpg)                   | صورة JPEG      |    988 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

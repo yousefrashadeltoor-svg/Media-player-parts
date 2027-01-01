@@ -1,1 +1,50 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31/src/assets\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [t01/](<./t01/>) | Static resources served by the parent project; check their rights and origins. |\n| [t02/](<./t02/>) | Static resources served by the parent project; check their rights and origins. |\n| [t03/](<./t03/>) | Static resources served by the parent project; check their rights and origins. |\n| [t04/](<./t04/>) | Static resources served by the parent project; check their rights and origins. |\n| [t05/](<./t05/>) | Static resources served by the parent project; check their rights and origins. |\n| [t06/](<./t06/>) | Static resources served by the parent project; check their rights and origins. |\n| [t08/](<./t08/>) | Static resources served by the parent project; check their rights and origins. |\n| [t09/](<./t09/>) | Static resources served by the parent project; check their rights and origins. |\n| [t10/](<./t10/>) | Static resources served by the parent project; check their rights and origins. |\n| [t14/](<./t14/>) | Static resources served by the parent project; check their rights and origins. |\n| [t15/](<./t15/>) | Static resources served by the parent project; check their rights and origins. |\n| [t16/](<./t16/>) | Static resources served by the parent project; check their rights and origins. |\n| [t17/](<./t17/>) | Static resources served by the parent project; check their rights and origins. |\n| [t18/](<./t18/>) | Static resources served by the parent project; check their rights and origins. |\n| [t19/](<./t19/>) | Static resources served by the parent project; check their rights and origins. |\n| [t20/](<./t20/>) | Static resources served by the parent project; check their rights and origins. |\n| [t21/](<./t21/>) | Static resources served by the parent project; check their rights and origins. |\n| [x/](<./x/>) | Static resources served by the parent project; check their rights and origins. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,546 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 713 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../assets/brand/icons/assets.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31/src/assets</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                    | الغرض                                         |
+| ------------------------------------------------- | --------------------------------------------- |
+| [أصول القالب 01 — <code>t01/</code>](./t01/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 02 — <code>t02/</code>](./t02/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 03 — <code>t03/</code>](./t03/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 04 — <code>t04/</code>](./t04/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 05 — <code>t05/</code>](./t05/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 06 — <code>t06/</code>](./t06/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 08 — <code>t08/</code>](./t08/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 09 — <code>t09/</code>](./t09/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 10 — <code>t10/</code>](./t10/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 14 — <code>t14/</code>](./t14/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 15 — <code>t15/</code>](./t15/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 16 — <code>t16/</code>](./t16/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 17 — <code>t17/</code>](./t17/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 18 — <code>t18/</code>](./t18/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 19 — <code>t19/</code>](./t19/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 20 — <code>t20/</code>](./t20/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول القالب 21 — <code>t21/</code>](./t21/)      | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+| [أصول مشتركة بين القوالب — <code>x/</code>](./x/) | ملفات ثابتة وأصول مرئية مرتبطة بالمشروع الأم. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------- | -------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown | 2,546 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown | 1,892 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

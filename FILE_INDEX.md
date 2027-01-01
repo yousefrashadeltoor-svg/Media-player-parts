@@ -1,1 +1,52 @@
-# File index\n\n**Directory:** .\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [assets/](<./assets/>) | Shared visual assets used by the gallery. |\n| [Backend/](<./Backend/>) | Existing backend notes and reference material. |\n| [docs/](<./docs/>) | Repository-wide reference documentation and policies. |\n| [experiments/](<./experiments/>) | Earlier prototypes kept separately from the active gallery. |\n| [Media-Template-Studio/](<./Media-Template-Studio/>) | Active gallery UI, catalog, isolated preview builders, screenshots and individual download packages. |\n| [projects/](<./projects/>) | Complete source projects, each grouped under a stable English folder name. |\n| [scripts/](<./scripts/>) | Reproducible scripts for documentation, catalog creation, builds, previews, auditing and verification. |\n| [source-archives/](<./source-archives/>) | Original uploaded ZIP archives, grouped by collection and kept unchanged. |\n| [Templates/](<./Templates/>) | Extracted source collections, one directory for each original archive. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [ARCHIVE_EXTRACTION_REPORT.md](<./ARCHIVE_EXTRACTION_REPORT.md>) | Markdown documentation | 2,381 bytes | Documentation, provenance or plain-text source note. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,628 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 950 bytes | Documentation and navigation for this directory. |\n| [LICENSE](<./LICENSE>) | File without recognized extension | 5,171 bytes | Repository file; see the nearest project guide for context. |\n| [package.json](<./package.json>) | Structured data or project configuration | 425 bytes | Project manifest: scripts and dependencies. |\n| [README.md](<./README.md>) | Markdown documentation | 3,784 bytes | Documentation and navigation for this directory. |\n| [repository-audit.json](<./repository-audit.json>) | Structured data or project configuration | 6,361 bytes | Structured project metadata or configuration. |\n| [REPOSITORY_GUIDE.md](<./REPOSITORY_GUIDE.md>) | Markdown documentation | 950 bytes | Documentation, provenance or plain-text source note. |\n| [THIRD_PARTY_NOTICES.md](<./THIRD_PARTY_NOTICES.md>) | Markdown documentation | 802 bytes | Documentation, provenance or plain-text source note. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>.</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                                          | الغرض                                                                                                                |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [الأصول والوسائط — <code>assets/</code>](./assets/)                                     | الأصول المشتركة، مثل الصور والشعار والأيقونات والخطوط.                                                               |
+| [المرجع الخلفي والبنية الخلفية — <code>Backend/</code>](./Backend/)                     | ملاحظات البنية الخلفية والحدود التقنية للمشروع؛ المعرض الحالي موقع ثابت ولا يحتاج خادم API.                          |
+| [مركز التوثيق — <code>docs/</code>](./docs/)                                            | مركز التوثيق الذي يشرح البنية والتشغيل والمعاينات والحقوق ومصادر الملفات.                                            |
+| [التجارب والنماذج الأولية — <code>experiments/</code>](./experiments/)                  | نماذج وتجارب سابقة محفوظة بعيدًا عن التطبيق النشط.                                                                    |
+| [استوديو قوالب الوسائط — <code>Media-Template-Studio/</code>](./Media-Template-Studio/) | المعرض النشط للمستودع؛ يحتوي على واجهة التصفح والكتالوج ومعاينات القوالب ولقطات الشاشة وحزم التنزيل.                 |
+| [المشروعات والتطبيقات — <code>projects/</code>](./projects/)                            | مجموعة المشروعات الكاملة. كل مشروع مستقل بمصدره واعتمادياته وأصوله ودليل استخدامه.                                   |
+| [أدوات الأتمتة والبناء — <code>scripts/</code>](./scripts/)                             | أدوات الأتمتة والتوثيق وتجهيز الكتالوج وبناء المعاينات واختبار سلامة الملفات.                                        |
+| [أرشيفات الملفات الأصلية — <code>source-archives/</code>](./source-archives/)           | يضم النسخ الأصلية من الأرشيفات المرفوعة، موزعة حسب نوع المجموعة. تُحفظ هذه الملفات كما وردت دون خلطها بنسخ الاستخراج. |
+| [مجموعات القوالب — <code>Templates/</code>](./Templates/)                               | المجموعة الأم لنسخ القوالب المستخرجة من الأرشيفات الأصلية.                                                           |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                                      | النوع                              |       الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------------------------------------------------ | ---------------------------------- | ----------: | ------------------------------------------------------------ |
+| [ملف ملف JSONC — ملف — <code>.markdownlint-cli2.jsonc</code>](./.markdownlint-cli2.jsonc)                          | ملف JSONC                          |    366 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف ملف دون امتداد معروف — ملف — <code>.prettierignore</code>](./.prettierignore)                                 | ملف دون امتداد معروف               |     94 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [ملف بيانات أو إعدادات منظمة / JSON — ملف — <code>.prettierrc.json</code>](./.prettierrc.json)                     | بيانات أو إعدادات منظمة / JSON     |    135 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [تقرير استخراج الأرشيفات — <code>ARCHIVE_EXTRACTION_REPORT.md</code>](./ARCHIVE_EXTRACTION_REPORT.md)              | مستند Markdown                     |  5,609 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                              | مستند Markdown                     |  2,628 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                                          | مستند Markdown                     |  2,287 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف الترخيص — <code>LICENSE</code>](./LICENSE)                                                                    | ملف دون امتداد معروف               |  5,171 بايت | ملف ضمن المشروع؛ راجع دليل المجلد لفهم علاقته ببقية الملفات. |
+| [قفل إصدارات الاعتماديات — <code>package-lock.json</code>](./package-lock.json)                                    | قفل إصدارات الاعتماديات / Lockfile | 51,752 بايت | يثبّت شجرة الاعتماديات بإصدارات محددة لضمان تكرار البناء.     |
+| [تعريف المشروع والحزم والأوامر — <code>package.json</code>](./package.json)                                        | بيانات أو إعدادات منظمة / JSON     |    827 بايت | يعرّف اسم المشروع وأوامره واعتماديات التشغيل والبناء.         |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                                     | مستند Markdown                     | 11,088 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف بيانات أو إعدادات منظمة / JSON — مستودع مراجعة — <code>repository-audit.json</code>](./repository-audit.json) | بيانات أو إعدادات منظمة / JSON     |  6,361 بايت | بيانات منظمة أو إعدادات للمشروع أو مسار الأتمتة.             |
+| [الدليل العام للمستودع — <code>REPOSITORY_GUIDE.md</code>](./REPOSITORY_GUIDE.md)                                  | مستند Markdown                     |  1,076 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+| [إشعارات تراخيص الأطراف الثالثة — <code>THIRD_PARTY_NOTICES.md</code>](./THIRD_PARTY_NOTICES.md)                   | مستند Markdown                     |  1,624 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                           |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

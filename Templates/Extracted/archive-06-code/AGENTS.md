@@ -7,15 +7,15 @@
 
 ## خريطة سريعة
 
-| المسار التقني | الشرح بالعربية |
-|---|---|
-| <code>src/main.tsx</code> | نقطة دخول React التي تستورد التنسيقات وتعرض التطبيق. |
-| <code>src/App.tsx</code> | المكوّن الرئيسي للواجهة. |
-| <code>src/index.css</code> | تنسيقات التطبيق وTailwind CSS v4. |
-| <code>index.html</code> | غلاف HTML الذي يحتوي على عنصر الجذر. |
-| <code>package.json</code> | الاعتماديات وأوامر التشغيل والبناء. |
-| <code>vite.config.ts</code> | إعدادات Vite والإضافات ومسارات alias. |
-| <code>.mise.toml</code> | تعريف إصدارات أدوات Node.js وpnpm. |
+| المسار التقني               | الشرح بالعربية                                       |
+| --------------------------- | ---------------------------------------------------- |
+| <code>src/main.tsx</code>   | نقطة دخول React التي تستورد التنسيقات وتعرض التطبيق. |
+| <code>src/App.tsx</code>    | المكوّن الرئيسي للواجهة.                              |
+| <code>src/index.css</code>  | تنسيقات التطبيق وTailwind CSS v4.                    |
+| <code>index.html</code>     | غلاف HTML الذي يحتوي على عنصر الجذر.                 |
+| <code>package.json</code>   | الاعتماديات وأوامر التشغيل والبناء.                  |
+| <code>vite.config.ts</code> | إعدادات Vite والإضافات ومسارات alias.                |
+| <code>.mise.toml</code>     | تعريف إصدارات أدوات Node.js وpnpm.                   |
 
 ---
 

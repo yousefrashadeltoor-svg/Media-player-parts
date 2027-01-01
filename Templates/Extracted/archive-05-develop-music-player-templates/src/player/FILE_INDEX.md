@@ -1,1 +1,35 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-05-develop-music-player-templates/src/player\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,668 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 856 bytes | Documentation and navigation for this directory. |\n| [icons.tsx](<./icons.tsx>) | React and TypeScript component | 5,245 bytes | React UI component or application screen. |\n| [media.ts](<./media.ts>) | TypeScript source or configuration | 3,817 bytes | Application, build, audit or automation source. |\n| [player.css](<./player.css>) | Stylesheet | 37,887 bytes | Visual layout, style and presentation rules. |\n| [Player.tsx](<./Player.tsx>) | React and TypeScript component | 8,720 bytes | React UI component or application screen. |\n| [Sheets.tsx](<./Sheets.tsx>) | React and TypeScript component | 6,832 bytes | React UI component or application screen. |\n| [synth.ts](<./synth.ts>) | TypeScript source or configuration | 13,702 bytes | Application, build, audit or automation source. |\n| [types.ts](<./types.ts>) | TypeScript source or configuration | 1,746 bytes | Application, build, audit or automation source. |\n| [usePlayer.ts](<./usePlayer.ts>) | TypeScript source or configuration | 15,296 bytes | Application, build, audit or automation source. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-05-develop-music-player-templates/src/player</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                         | النوع                        |       الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------------------- | ---------------------------- | ----------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                 | مستند Markdown               |  1,668 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)             | مستند Markdown               |  1,978 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف مكوّن React وTypeScript / TSX — الأيقونات — <code>icons.tsx</code>](./icons.tsx)  | مكوّن React وTypeScript / TSX |  5,245 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مصدر TypeScript / TS — ملف — <code>media.ts</code>](./media.ts)                  | مصدر TypeScript / TS         |  3,817 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+| [ملف ملف تنسيقات / CSS — مكونات مشغل الوسائط — <code>player.css</code>](./player.css) | ملف تنسيقات / CSS            | 37,887 بايت | قواعد التنسيق المرئي والتخطيط والخطوط والألوان.          |
+| [ملف مكوّن React وTypeScript / TSX — مشغل — <code>Player.tsx</code>](./Player.tsx)     | مكوّن React وTypeScript / TSX |  8,720 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>Sheets.tsx</code>](./Sheets.tsx)      | مكوّن React وTypeScript / TSX |  6,832 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مصدر TypeScript / TS — ملف — <code>synth.ts</code>](./synth.ts)                  | مصدر TypeScript / TS         | 13,702 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+| [ملف مصدر TypeScript / TS — أنواع — <code>types.ts</code>](./types.ts)                | مصدر TypeScript / TS         |  1,746 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+| [ملف مصدر TypeScript / TS — مشغل — <code>usePlayer.ts</code>](./usePlayer.ts)         | مصدر TypeScript / TS         | 15,296 بايت | مصدر برمجي أو أداة بناء أو فحص أو أتمتة.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

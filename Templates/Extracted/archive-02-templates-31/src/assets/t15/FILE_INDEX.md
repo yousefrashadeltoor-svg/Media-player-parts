@@ -1,1 +1,33 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-02-templates-31/src/assets/t15\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,451 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 779 bytes | Documentation and navigation for this directory. |\n| [preview.jpg](<./preview.jpg>) | JPEG image asset | 11,256 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [t0.jpg](<./t0.jpg>) | JPEG image asset | 825 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [t1.jpg](<./t1.jpg>) | JPEG image asset | 1,140 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th0.jpg](<./th0.jpg>) | JPEG image asset | 1,036 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th1.jpg](<./th1.jpg>) | JPEG image asset | 1,590 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n| [th2.jpg](<./th2.jpg>) | JPEG image asset | 1,707 bytes | Visual resource; confirm origin and reuse rights before redistribution. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-02-templates-31/src/assets/t15</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |       الحجم | الوظيفة                                                      |
+| ------------------------------------------------------------------------- | -------------- | ----------: | ------------------------------------------------------------ |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown |  1,451 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown |  1,902 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته.     |
+| [ملف صورة JPEG — معاينة — <code>preview.jpg</code>](./preview.jpg)        | صورة JPEG      | 11,256 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>t0.jpg</code>](./t0.jpg)                     | صورة JPEG      |    825 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>t1.jpg</code>](./t1.jpg)                     | صورة JPEG      |  1,140 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th0.jpg</code>](./th0.jpg)                   | صورة JPEG      |  1,036 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th1.jpg</code>](./th1.jpg)                   | صورة JPEG      |  1,590 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+| [ملف صورة JPEG — ملف — <code>th2.jpg</code>](./th2.jpg)                   | صورة JPEG      |  1,707 بايت | أصل بصري؛ يجب مراجعة مصدره وحقوق استخدامه قبل إعادة التوزيع. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

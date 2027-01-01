@@ -1,1 +1,38 @@
-# File index\n\n**Directory:** source-archives/video-player-designs\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [cineframe-12-video-players.zip](<./cineframe-12-video-players.zip>) | ZIP archive | 351,160 bytes | Original source archive or generated independent package. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,336 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 827 bytes | Documentation and navigation for this directory. |\n| [frame-10-video-players.zip](<./frame-10-video-players.zip>) | ZIP archive | 6,366,219 bytes | Original source archive or generated independent package. |\n| [README.md](<./README.md>) | Markdown documentation | 235 bytes | Documentation and navigation for this directory. |\n| [vidlux-aurora-player.html](<./vidlux-aurora-player.html>) | HTML page or preview | 81,928 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-cinema-player.html](<./vidlux-cinema-player.html>) | HTML page or preview | 81,756 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-emerald-player.html](<./vidlux-emerald-player.html>) | HTML page or preview | 81,800 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-gaming-player.html](<./vidlux-gaming-player.html>) | HTML page or preview | 82,044 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-glass-player.html](<./vidlux-glass-player.html>) | HTML page or preview | 81,553 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-minimal-player.html](<./vidlux-minimal-player.html>) | HTML page or preview | 81,268 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-stream-player.html](<./vidlux-stream-player.html>) | HTML page or preview | 81,117 bytes | Standalone HTML interface, application page or preview. |\n| [vidlux-tube-player.html](<./vidlux-tube-player.html>) | HTML page or preview | 81,117 bytes | Standalone HTML interface, application page or preview. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>source-archives/video-player-designs</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                                                     | النوع                  |          الحجم | الوظيفة                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------: | -------------------------------------------------------- |
+| [ملف أرشيف مضغوط / ZIP — سينما فريم فيديو مشغلات — <code>cineframe-12-video-players.zip</code>](./cineframe-12-video-players.zip) | أرشيف مضغوط / ZIP      |   351,160 بايت | أرشيف مصدر أصلي أو حزمة تنزيل مستقلة.                    |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                                             | مستند Markdown         |     2,336 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                                                         | مستند Markdown         |     2,077 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف أرشيف مضغوط / ZIP — إطار فيديو مشغلات — <code>frame-10-video-players.zip</code>](./frame-10-video-players.zip)               | أرشيف مضغوط / ZIP      | 6,366,219 بايت | أرشيف مصدر أصلي أو حزمة تنزيل مستقلة.                    |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                                                    | مستند Markdown         |       652 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-aurora-player.html</code>](./vidlux-aurora-player.html)                         | صفحة ويب مستقلة / HTML |    81,928 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-cinema-player.html</code>](./vidlux-cinema-player.html)                         | صفحة ويب مستقلة / HTML |    81,756 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-emerald-player.html</code>](./vidlux-emerald-player.html)                       | صفحة ويب مستقلة / HTML |    81,800 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-gaming-player.html</code>](./vidlux-gaming-player.html)                         | صفحة ويب مستقلة / HTML |    82,044 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-glass-player.html</code>](./vidlux-glass-player.html)                           | صفحة ويب مستقلة / HTML |    81,553 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-minimal-player.html</code>](./vidlux-minimal-player.html)                       | صفحة ويب مستقلة / HTML |    81,268 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-stream-player.html</code>](./vidlux-stream-player.html)                         | صفحة ويب مستقلة / HTML |    81,117 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — مشغل — <code>vidlux-tube-player.html</code>](./vidlux-tube-player.html)                             | صفحة ويب مستقلة / HTML |    81,117 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

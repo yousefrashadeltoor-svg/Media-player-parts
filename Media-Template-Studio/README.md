@@ -20,16 +20,16 @@
 
 ## بنية المخرجات
 
-| المسار التقني | الاسم العربي | الوظيفة |
-|---|---|---|
-| <code>public/catalog.json</code> | بيانات الكتالوج | بيانات العناصر ومسارات المعاينة والتنزيل. |
-| <code>public/screenshots/</code> | لقطات الشاشة | صور PNG ملتقطة من صفحات فعلية. |
-| <code>public/downloads/</code> | حزم التنزيل | ملفات ZIP مستقلة لكل عنصر. |
-| <code>public/previews/react/</code> | معاينات React | حزمة IIFE وصفحة HTML معزولة. |
-| <code>public/previews/projects/</code> | معاينات المشروعات | نسخ ثابتة من المشروعات الستة. |
-| <code>public/Templates/Extracted/</code> | القوالب الأصلية للعرض | نسخ HTML اللازمة للمعاينات المنشورة. |
-| <code>src/</code> | مصدر المعرض | واجهة الاستخدام والتفاعلات. |
-| <code>preview-app/</code> | أداة معاينة React | مصدر بناء المكونات المعزولة. |
+| المسار التقني                            | الاسم العربي          | الوظيفة                                   |
+| ---------------------------------------- | --------------------- | ----------------------------------------- |
+| <code>public/catalog.json</code>         | بيانات الكتالوج       | بيانات العناصر ومسارات المعاينة والتنزيل. |
+| <code>public/screenshots/</code>         | لقطات الشاشة          | صور PNG ملتقطة من صفحات فعلية.            |
+| <code>public/downloads/</code>           | حزم التنزيل           | ملفات ZIP مستقلة لكل عنصر.                |
+| <code>public/previews/react/</code>      | معاينات React         | حزمة IIFE وصفحة HTML معزولة.              |
+| <code>public/previews/projects/</code>   | معاينات المشروعات     | نسخ ثابتة من المشروعات الستة.             |
+| <code>public/Templates/Extracted/</code> | القوالب الأصلية للعرض | نسخ HTML اللازمة للمعاينات المنشورة.      |
+| <code>src/</code>                        | مصدر المعرض           | واجهة الاستخدام والتفاعلات.               |
+| <code>preview-app/</code>                | أداة معاينة React     | مصدر بناء المكونات المعزولة.              |
 
 ## تقنيات البناء والتوثيق
 
@@ -39,7 +39,7 @@
 
 يتطلب المسار Node.js 22+ وPython 3.12+ وChromium الخاص بـPlaywright.
 
-~~~bash
+```bash
 npm install
 npx playwright install chromium
 python scripts/generate_repository_docs.py
@@ -50,7 +50,7 @@ node scripts/build_project_previews.mjs
 node Media-Template-Studio/capture-screenshots.mjs
 python scripts/build_studio_catalog.py --packages-only
 python scripts/check_gallery_integrity.py
-~~~
+```
 
 ## المصدر والحقوق
 

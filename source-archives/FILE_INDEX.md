@@ -1,1 +1,38 @@
-# File index\n\n**Directory:** source-archives\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Child directories\n\n| Directory | Purpose |\n|---|---|\n| [excluded/](<./excluded/>) | Quarantined invalid file. It must not be opened, parsed or extracted. |\n| [memories-gallery/](<./memories-gallery/>) | Original ZIP for the memories-gallery source project. |\n| [music-player-options/](<./music-player-options/>) | Original ZIP for the additional music-player collection. |\n| [templates/](<./templates/>) | Original template ZIP files and their accompanying source note. |\n| [video-player-designs/](<./video-player-designs/>) | Original video-player archives and the separate standalone player designs. |\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,333 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 753 bytes | Documentation and navigation for this directory. |\n| [README.md](<./README.md>) | Markdown documentation | 360 bytes | Documentation and navigation for this directory. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../assets/brand/icons/archive.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>source-archives</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📁 المجلدات الفرعية / Child directories
+
+| المجلد بالعربية — الاسم التقني                                                         | الغرض                                                                    |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [الملفات المستبعدة — <code>excluded/</code>](./excluded/)                              | منطقة عزل لملف غير صالح تم استبعاده صراحةً. لا يُفتح ولا يُقرأ ولا يُستخرج.  |
+| [معرض الذكريات — <code>memories-gallery/</code>](./memories-gallery/)                  | يضم أرشيف المصدر الأصلي لمشروع معرض الذكريات.                            |
+| [خيارات مشغلات الموسيقى — <code>music-player-options/</code>](./music-player-options/) | يضم الأرشيف الأصلي لمشروعات وتصميمات مشغلات الموسيقى الإضافية.           |
+| [القوالب — <code>templates/</code>](./templates/)                                      | يحتوي على أرشيفات القوالب الأصلية وملاحظات المصدر المصاحبة لها.          |
+| [تصميمات مشغلات الفيديو — <code>video-player-designs/</code>](./video-player-designs/) | يضم أرشيفات تصميمات مشغلات الفيديو وملفات التصميم المستقلة المرتبطة بها. |
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                             | النوع          |      الحجم | الوظيفة                                                  |
+| ------------------------------------------------------------------------- | -------------- | ---------: | -------------------------------------------------------- |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)     | مستند Markdown | 1,333 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md) | مستند Markdown | 2,053 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)            | مستند Markdown |   951 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

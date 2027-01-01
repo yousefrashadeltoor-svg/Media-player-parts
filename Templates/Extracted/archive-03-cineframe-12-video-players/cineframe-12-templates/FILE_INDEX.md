@@ -1,1 +1,41 @@
-# File index\n\n**Directory:** Templates/Extracted/archive-03-cineframe-12-video-players/cineframe-12-templates\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [alabaster-light.html](<./alabaster-light.html>) | HTML page or preview | 28,611 bytes | Standalone HTML interface, application page or preview. |\n| [broadcast-live.html](<./broadcast-live.html>) | HTML page or preview | 28,422 bytes | Standalone HTML interface, application page or preview. |\n| [cyber-hud.html](<./cyber-hud.html>) | HTML page or preview | 28,903 bytes | Standalone HTML interface, application page or preview. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 2,635 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 881 bytes | Documentation and navigation for this directory. |\n| [index.html](<./index.html>) | HTML page or preview | 5,069 bytes | Standalone HTML interface, application page or preview. |\n| [island-pill.html](<./island-pill.html>) | HTML page or preview | 28,505 bytes | Standalone HTML interface, application page or preview. |\n| [neo-brutal.html](<./neo-brutal.html>) | HTML page or preview | 28,597 bytes | Standalone HTML interface, application page or preview. |\n| [obsidian-cinema.html](<./obsidian-cinema.html>) | HTML page or preview | 28,162 bytes | Standalone HTML interface, application page or preview. |\n| [pure-minimal.html](<./pure-minimal.html>) | HTML page or preview | 28,290 bytes | Standalone HTML interface, application page or preview. |\n| [README.md](<./README.md>) | Markdown documentation | 1,500 bytes | Documentation and navigation for this directory. |\n| [reels-vertical.html](<./reels-vertical.html>) | HTML page or preview | 28,154 bytes | Standalone HTML interface, application page or preview. |\n| [retro-vhs.html](<./retro-vhs.html>) | HTML page or preview | 28,799 bytes | Standalone HTML interface, application page or preview. |\n| [royal-aurum.html](<./royal-aurum.html>) | HTML page or preview | 28,830 bytes | Standalone HTML interface, application page or preview. |\n| [studio-pro.html](<./studio-pro.html>) | HTML page or preview | 28,535 bytes | Standalone HTML interface, application page or preview. |\n| [vision-glass.html](<./vision-glass.html>) | HTML page or preview | 28,489 bytes | Standalone HTML interface, application page or preview. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>Templates/Extracted/archive-03-cineframe-12-video-players/cineframe-12-templates</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                  | النوع                  |       الحجم | الوظيفة                                                  |
+| ---------------------------------------------------------------------------------------------- | ---------------------- | ----------: | -------------------------------------------------------- |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>alabaster-light.html</code>](./alabaster-light.html) | صفحة ويب مستقلة / HTML | 28,611 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>broadcast-live.html</code>](./broadcast-live.html)   | صفحة ويب مستقلة / HTML | 28,422 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>cyber-hud.html</code>](./cyber-hud.html)             | صفحة ويب مستقلة / HTML | 28,903 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                          | مستند Markdown         |  2,635 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                      | مستند Markdown         |  2,105 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [صفحة الدخول أو المعاينة الرئيسية — <code>index.html</code>](./index.html)                     | صفحة ويب مستقلة / HTML |  5,069 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>island-pill.html</code>](./island-pill.html)         | صفحة ويب مستقلة / HTML | 28,505 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>neo-brutal.html</code>](./neo-brutal.html)           | صفحة ويب مستقلة / HTML | 28,597 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>obsidian-cinema.html</code>](./obsidian-cinema.html) | صفحة ويب مستقلة / HTML | 28,162 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>pure-minimal.html</code>](./pure-minimal.html)       | صفحة ويب مستقلة / HTML | 28,290 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                 | مستند Markdown         |  1,470 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>reels-vertical.html</code>](./reels-vertical.html)   | صفحة ويب مستقلة / HTML | 28,154 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>retro-vhs.html</code>](./retro-vhs.html)             | صفحة ويب مستقلة / HTML | 28,799 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>royal-aurum.html</code>](./royal-aurum.html)         | صفحة ويب مستقلة / HTML | 28,830 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — استوديو — <code>studio-pro.html</code>](./studio-pro.html)       | صفحة ويب مستقلة / HTML | 28,535 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+| [ملف صفحة ويب مستقلة / HTML — ملف — <code>vision-glass.html</code>](./vision-glass.html)       | صفحة ويب مستقلة / HTML | 28,489 بايت | صفحة HTML مستقلة أو نقطة دخول لمعاينة واجهة.             |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

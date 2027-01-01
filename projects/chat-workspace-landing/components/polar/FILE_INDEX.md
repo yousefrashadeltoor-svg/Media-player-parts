@@ -1,1 +1,35 @@
-# File index\n\n**Directory:** projects/chat-workspace-landing/components/polar\n\nThis index lists direct children only. Nested directories have their own index.\n\n## Files\n\n| File | Type | Size | Description |\n|---|---|---:|---|\n| [brand-badge.tsx](<./brand-badge.tsx>) | React and TypeScript component | 382 bytes | React UI component or application screen. |\n| [chat-card.tsx](<./chat-card.tsx>) | React and TypeScript component | 1,828 bytes | React UI component or application screen. |\n| [chat-input.tsx](<./chat-input.tsx>) | React and TypeScript component | 969 bytes | React UI component or application screen. |\n| [FILE_INDEX.md](<./FILE_INDEX.md>) | Markdown documentation | 1,750 bytes | Documentation and navigation for this directory. |\n| [FOLDER_GUIDE.md](<./FOLDER_GUIDE.md>) | Markdown documentation | 782 bytes | Documentation and navigation for this directory. |\n| [footer-links.tsx](<./footer-links.tsx>) | React and TypeScript component | 610 bytes | React UI component or application screen. |\n| [image-upload-modal.tsx](<./image-upload-modal.tsx>) | React and TypeScript component | 4,246 bytes | React UI component or application screen. |\n| [input-controls.tsx](<./input-controls.tsx>) | React and TypeScript component | 1,957 bytes | React UI component or application screen. |\n| [reset-background-modal.tsx](<./reset-background-modal.tsx>) | React and TypeScript component | 1,503 bytes | React UI component or application screen. |\n| [suggestion-badges.tsx](<./suggestion-badges.tsx>) | React and TypeScript component | 705 bytes | React UI component or application screen. |\n\nGenerated direct-child index. The filename, path, type and byte size are inventory facts; descriptions are format-level hints.\n
+# فهرس الملفات | File index
+
+<p align="right">
+  <img src="../../../../assets/brand/icons/folder.svg" width="30" height="30" alt="أيقونة الفهرس" />
+  <strong>دليل تصفح الملفات والمجلدات</strong>
+</p>
+
+**المجلد الحالي / Directory:** <code>projects/chat-workspace-landing/components/polar</code>
+
+> [!TIP]
+> الاسم العربي يشرح وظيفة العنصر، والاسم الإنجليزي بين <code>...</code> هو الاسم الفعلي المستخدم في المستودع.
+
+## 📄 الملفات / Files
+
+| الملف بالعربية — الاسم التقني                                                                                    | النوع                        |      الحجم | الوظيفة                                                  |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------- | ---------: | -------------------------------------------------------- |
+| [ملف مكوّن React وTypeScript / TSX — هوية بصرية — <code>brand-badge.tsx</code>](./brand-badge.tsx)                | مكوّن React وTypeScript / TSX |   382 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — دردشة — <code>chat-card.tsx</code>](./chat-card.tsx)                         | مكوّن React وTypeScript / TSX | 1,828 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — دردشة — <code>chat-input.tsx</code>](./chat-input.tsx)                       | مكوّن React وTypeScript / TSX |   969 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [فهرس الملفات والروابط — <code>FILE_INDEX.md</code>](./FILE_INDEX.md)                                            | مستند Markdown               | 1,750 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [دليل المجلد ومحتوياته — <code>FOLDER_GUIDE.md</code>](./FOLDER_GUIDE.md)                                        | مستند Markdown               | 1,923 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>footer-links.tsx</code>](./footer-links.tsx)                     | مكوّن React وTypeScript / TSX |   610 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — صورة — <code>image-upload-modal.tsx</code>](./image-upload-modal.tsx)        | مكوّن React وTypeScript / TSX | 4,246 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>input-controls.tsx</code>](./input-controls.tsx)                 | مكوّن React وTypeScript / TSX | 1,957 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>reset-background-modal.tsx</code>](./reset-background-modal.tsx) | مكوّن React وTypeScript / TSX | 1,503 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+| [ملف مكوّن React وTypeScript / TSX — ملف — <code>suggestion-badges.tsx</code>](./suggestion-badges.tsx)           | مكوّن React وTypeScript / TSX |   705 بايت | مكوّن واجهة أو شاشة مبنية باستخدام React.                 |
+
+## 🧠 طريقة قراءة الفهرس / How to read
+
+- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.
+- **الاسم التقني:** الاسم الأصلي كما يظهر في المستودع، ولا يتغير عند النسخ أو الاستيراد.
+- **النوع والحجم:** معلومات جرد مأخوذة من الملف.
+- **الوظيفة:** وصف مختصر حسب نوع الملف وموقعه؛ راجع محتوى المصدر عند الحاجة إلى تفاصيل تنفيذية.
+
+<sub>فهرس مباشر للمجلد الحالي — الملفات داخل المجلدات المتداخلة لها فهارس مستقلة.</sub>

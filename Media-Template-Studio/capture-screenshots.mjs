@@ -59,12 +59,12 @@ for (let index=0; index<catalog.length; index++) {
     const response = await page.goto(url, {waitUntil:"commit",timeout:12000});
     if (!response || response.status() >= 400) throw new Error("Preview HTTP status: " + (response?.status() ?? "no response"));
     await page.waitForSelector("body", {timeout:3000});
-    await page.waitForFunction(() => document.readyState !== "loading", {timeout:2000});
+    await page.waitForFunction(() => document.readyState !== "loading", null, {timeout:2000});
     if (item.kind === "react") {
       await page.waitForFunction(() => {
         const root = document.querySelector("#root");
         return !!root && root.children.length > 0;
-      }, {timeout:2500});
+      }, null, {timeout:2500});
     }
     await page.waitForTimeout(200);
     const errorText = await page.locator("body").innerText().catch(() => "");

@@ -77,10 +77,12 @@ jobs:
           cp -f assets/joseph-mr.jpg Media-Template-Studio/public/joseph-mr.jpg
           mkdir -p Media-Template-Studio/public/brand
           cp -a assets/brand/. Media-Template-Studio/public/brand/
+          mkdir -p Media-Template-Studio/public/assets/brand
+          cp -a assets/brand/. Media-Template-Studio/public/assets/brand/
           mkdir -p Media-Template-Studio/public/docs
-          cp README.md ARCHIVE_EXTRACTION_REPORT.md THIRD_PARTY_NOTICES.md REPOSITORY_GUIDE.md FILE_INDEX.md Media-Template-Studio/public/docs/
-          cp -a assets/brand Media-Template-Studio/public/docs/brand
+          cp README.md ARCHIVE_EXTRACTION_REPORT.md THIRD_PARTY_NOTICES.md REPOSITORY_GUIDE.md FILE_INDEX.md FOLDER_GUIDE.md Media-Template-Studio/public/
           cp docs/*.md Media-Template-Studio/public/docs/
+          cp Media-Template-Studio/README.md Media-Template-Studio/public/docs/MEDIA-TEMPLATE-STUDIO.md
           cp BRANDING_AND_IMAGE_AUDIT.md Media-Template-Studio/public/docs/ 2>/dev/null || true
           touch Media-Template-Studio/public/.nojekyll
       - name: Generate catalog metadata

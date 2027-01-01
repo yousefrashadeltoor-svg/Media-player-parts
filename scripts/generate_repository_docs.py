@@ -58,8 +58,9 @@ AR = {
  "make":"إعدادات Figma Make",
  "motion":"إعدادات الحركة",
  "t01":"أصول القالب 01","t02":"أصول القالب 02","t03":"أصول القالب 03",
- "t04":"أصول القالب 04","t05":"أصول القالب 05","t06":"أصول القالب 06",
- "t08":"أصول القالب 08","t09":"أصول القالب 09","t10":"أصول القالب 10",
+ "t04":"أصول القالب 04","t05":"أصول القالب 05","t06":"أصول القالب 06","t07":"أصول القالب 07",
+ "t08":"أصول القالب 08","t09":"أصول القالب 09","t10":"أصول القالب 10","t11":"أصول القالب 11",
+ "t12":"أصول القالب 12","t13":"أصول القالب 13",
  "t14":"أصول القالب 14","t15":"أصول القالب 15","t16":"أصول القالب 16",
  "t17":"أصول القالب 17","t18":"أصول القالب 18","t19":"أصول القالب 19",
  "t20":"أصول القالب 20","t21":"أصول القالب 21","x":"أصول مشتركة بين القوالب"
@@ -123,7 +124,12 @@ FILE_TITLES = {
  "pages-default-branch.yml":"سير نشر الموقع عبر الفرع الرئيسي",
  "repository-prep.yml":"سير تجهيز الأرشيفات وفهرستها",
  "mark.svg":"الشعار الرمزي لاستوديو القوالب",
- "wordmark.svg":"الشعار النصي العربي والإنجليزي"
+ "wordmark.svg":"الشعار النصي العربي والإنجليزي",
+ ".markdownlint-cli2.jsonc":"إعدادات فحص مستندات Markdown",
+ ".prettierrc.json":"إعدادات التنسيق الموحد للمستندات",
+ ".prettierignore":"قائمة الملفات المستثناة من التنسيق",
+ "open.html":"صفحة معاينة مكونات React",
+ "source-notes.md":"ملاحظات مصدر القوالب"
 }
 KINDS = {
  ".html":"صفحة ويب مستقلة / HTML",".htm":"صفحة ويب مستقلة / HTML",
@@ -195,7 +201,7 @@ def arabic_name(name: str, is_folder: bool=False) -> str:
     words=[TOKENS.get(token.lower()) for token in tokens]
     words=[word for word in words if word]
     if words: return " ".join(words)
-    return ("مجلد فرعي" if is_folder else "ملف") 
+    return ("مجموعة غير مصنفة" if is_folder else "عنصر تقني غير مصنف") 
 
 def folder_label(folder: Path) -> str:
     return arabic_name(folder.name, True)
@@ -316,16 +322,22 @@ def file_index(folder: Path, files: list[Path], children: list[Path]) -> str:
             label=folder_label(sub)
             lines.append(f"| {md_link(label+' — <code>'+sub.name+'/</code>','./'+sub.name+'/')} | {purpose(sub)} |")
         lines.append("")
-    lines.extend(["## 📄 الملفات / Files","","| الملف بالعربية — الاسم التقني | النوع | الحجم | الوظيفة |","|---|---|---:|---|"])
-    if files:
-        for path in files:
+    navigation_docs=[p for p in files if p.name in {"FOLDER_GUIDE.md","FILE_INDEX.md"}]
+    content_files=[p for p in files if p.name not in {"FOLDER_GUIDE.md","FILE_INDEX.md"}]
+    lines.extend(["## 🧭 ملفات الدليل والتنقل / Navigation documents",""])
+    for path in navigation_docs:
+        label=file_label(path)
+        lines.append("- "+md_link(label+" — <code>"+path.name+"</code>","./"+path.name))
+    lines.extend(["","## 📄 الملفات / Files","","| الملف بالعربية — الاسم التقني | النوع | الحجم | الوظيفة |","|---|---|---:|---|"])
+    if content_files:
+        for path in content_files:
             label=file_label(path)
             lines.append(
                 f"| {md_link(label+' — <code>'+path.name+'</code>','./'+path.name)} | "
                 f"{file_kind(path)} | {format(path.stat().st_size,',')} بايت | {describe_file(path)} |"
             )
     else:
-        lines.append("| — | — | — | لا توجد ملفات مباشرة داخل هذا المجلد. |")
+        lines.append("| — | — | — | لا توجد ملفات محتوى مباشرة داخل هذا المجلد. |")
     lines.extend([
         "","## 🧠 طريقة قراءة الفهرس / How to read",
         "- **الاسم العربي:** تعريف سريع يساعدك على فهم دور العنصر.",

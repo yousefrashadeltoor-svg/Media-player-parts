@@ -120,7 +120,7 @@ def main():
     a1=EX/"archive-01-templates-30"
     for stem,(title,cat,desc) in HTML30.items():
         src=a1/(stem+".html")
-        items.append(make("html-"+stem,title,cat,desc,src.relative_to(ROOT).as_posix(),src.relative_to(ROOT).as_posix(),"html"))
+        items.append(make("html-"+stem,title,cat,desc,src.relative_to(ROOT).as_posix(),"../"+src.relative_to(ROOT).as_posix(),"html"))
     a2=EX/"archive-02-templates-31"
     for comp,(title,cat,desc) in REACT31.items():
         src=a2/"src"/"templates"/(comp+".tsx")
@@ -128,7 +128,7 @@ def main():
     a3=EX/"archive-03-cineframe-12-video-players"/"cineframe-12-templates"
     for stem,(title,cat) in CINE.items():
         src=a3/(stem+".html")
-        items.append(make("cine-"+stem,title,cat,"An independent video-player visual design.",src.relative_to(ROOT).as_posix(),src.relative_to(ROOT).as_posix(),"html"))
+        items.append(make("cine-"+stem,title,cat,"An independent video-player visual design.",src.relative_to(ROOT).as_posix(),"../"+src.relative_to(ROOT).as_posix(),"html"))
     a4=EX/"archive-04-frame-10-video-players"/"frame-video-players"
     for stem,(title,cat) in FRAME.items():
         src=a4/(stem+".html")

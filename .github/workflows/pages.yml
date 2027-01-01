@@ -1,4 +1,5 @@
 name: Build Media Template Studio gallery
+# Source builds run on this branch; main listens for successful runs and deploys the verified artifact.
 
 on:
   push:

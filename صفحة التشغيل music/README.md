@@ -1,30 +1,24 @@
-# Spotify modal clone
+# Music Player Interface
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+An independent music-player interface project.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/rajs-projects-a7283d3f/v0-spotify-modal-clone)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/projects/cwAyQIUG8yP)
+## Purpose
 
-## Overview
+This directory contains a standalone Next.js source project for a music-player interface.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+## Key paths
 
-## Deployment
+- app/: page entry point, layout and global styles.
+- components/: player UI and reusable interface components.
+- lib/: utilities and project logic.
+- public/: audio, image, icon and other static assets.
+- styles/: additional stylesheet resources.
+- package.json and pnpm-lock.yaml: dependency and build configuration.
 
-Your project is live at:
+## Build
 
-**[https://vercel.com/rajs-projects-a7283d3f/v0-spotify-modal-clone](https://vercel.com/rajs-projects-a7283d3f/v0-spotify-modal-clone)**
+Use the exact dependencies and scripts declared in the included package manifest and lockfile. Preserve the original image and audio paths when integrating the interface.
 
-## Build your app
+## Attribution and asset rights
 
-Continue building your app on:
-
-**[https://v0.app/chat/projects/cwAyQIUG8yP](https://v0.app/chat/projects/cwAyQIUG8yP)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Review all source media, images, fonts, dependencies and license notices before redistribution. This guide does not change third-party rights.

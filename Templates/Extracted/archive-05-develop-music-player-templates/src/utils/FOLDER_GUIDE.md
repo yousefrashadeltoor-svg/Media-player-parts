@@ -1,17 +1,1 @@
-# Folder guide: utils
-
-Archive/source group: قوالب اخرى ميوزك بلاير للإختيارات/develop-music-player-templates.zip.
-
-## Purpose
-- Folder purpose requires source-level review; no behavior is inferred from its name.
-
-## Direct subfolders
-- None.
-
-## Direct files
-- cn.ts
-
-## File types
-- .ts: 1
-
-This guide is an inventory aid. It does not claim that listed controls or code paths have been tested.
+# Folder guide\n\n**Path:** Templates/Extracted/archive-05-develop-music-player-templates/src/utils\n\n## Purpose\n\nApplication source code, components, styles and project logic.\n\n## Contents\n\n- Direct files: **3**\n- Child directories: **0**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| Markdown documentation | 2 |\n| TypeScript source or configuration | 1 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n

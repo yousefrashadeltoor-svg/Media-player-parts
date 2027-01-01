@@ -1,17 +1,1 @@
-# Folder guide: archive-03-cineframe-12-video-players
-
-Archive/source group: اشكال مشغلات فيديو مختلفة اضفهم ويمكن الاختيار بينهم من الاعدادات وكل واحد يظهر بشكله وفقط استخدم الشكل لا المحرك منهم/cineframe-12-video-players.zip.
-
-## Purpose
-- Folder purpose requires source-level review; no behavior is inferred from its name.
-
-## Direct subfolders
-- cineframe-12-templates/
-
-## Direct files
-- None.
-
-## File types
-- No direct files.
-
-This guide is an inventory aid. It does not claim that listed controls or code paths have been tested.
+# Folder guide\n\n**Path:** Templates/Extracted/archive-03-cineframe-12-video-players\n\n## Purpose\n\nOne archive's independent extracted source; see SOURCE_ARCHIVE.md.\n\n## Contents\n\n- Direct files: **3**\n- Child directories: **1**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n- Provenance: [SOURCE_ARCHIVE.md](<./SOURCE_ARCHIVE.md>)\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| Markdown documentation | 3 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n

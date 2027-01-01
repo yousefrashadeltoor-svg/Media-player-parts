@@ -1,17 +1,1 @@
-# Folder guide: t06
-
-Archive/source group: H3/templates-31.zip.
-
-## Purpose
-- Contains image assets.
-
-## Direct subfolders
-- None.
-
-## Direct files
-- cover.jpg
-
-## File types
-- .jpg: 1
-
-This guide is an inventory aid. It does not claim that listed controls or code paths have been tested.
+# Folder guide\n\n**Path:** Templates/Extracted/archive-02-templates-31/src/assets/t06\n\n## Purpose\n\nStatic resources served by the parent project; check their rights and origins.\n\n## Contents\n\n- Direct files: **3**\n- Child directories: **0**\n- Direct file index: [FILE_INDEX.md](<./FILE_INDEX.md>)\n\n## File-type breakdown\n\n| Type | Count |\n|---|---:|\n| JPEG image asset | 1 |\n| Markdown documentation | 2 |\n\n## Navigation\n\nEvery child directory has its own FOLDER_GUIDE.md and FILE_INDEX.md. Use the file index for direct-child links.\n\n## Rights and verification\n\nThis guide describes paths and file formats; it does not certify functionality, authorship, licensing or redistribution rights. Review the repository's THIRD_PARTY_NOTICES.md before reuse.\n

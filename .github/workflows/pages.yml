@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: github-pages-media-template-studio
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build-and-deploy:
@@ -129,9 +129,35 @@ jobs:
               "missing": missing,
               "gallery_built": built
           }, ensure_ascii=False, indent=2))
+          report_path = root / "SCREENSHOT_REPORT.json"
+          if report_path.exists():
+              report = json.loads(report_path.read_text("utf-8"))
+              for item in items:
+                  expected = "cover-created" if item.get("kind") == "source-project" else "captured"
+                  if item.get("screenshotStatus") != expected:
+                      missing.append((item["id"], "screenshotStatus", item.get("screenshotStatus")))
+              if report.get("previewFailures", 0) != 0:
+                  missing.append(("screenshot-report", "previewFailures", report.get("previewFailures")))
+          else:
+              missing.append(("screenshot-report", "missing", str(report_path)))
+          print(json.dumps({
+              "catalog_entries": len(items),
+              "download_packages": len(packages),
+              "preview_images_and_covers": len(images),
+              "missing": missing,
+              "gallery_built": built
+          }, ensure_ascii=False, indent=2))
           if missing or len(packages) != len(items) or len(images) < len(items) or not built:
               sys.exit(1)
           PY
+
+      - name: Upload screenshot audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: template-screenshot-audit
+          path: Media-Template-Studio/SCREENSHOT_REPORT.json
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

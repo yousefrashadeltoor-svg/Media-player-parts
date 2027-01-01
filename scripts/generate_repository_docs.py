@@ -5,7 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP = {".git", "node_modules", ".next", ".turbo", "dist", "out", "build", "__pycache__"}
+SKIP = {".git", ".github", "node_modules", ".next", ".turbo", "dist", "out", "build", "__pycache__"}
 KINDS = {
     ".html":"HTML page or preview",".htm":"HTML page or preview",".tsx":"React and TypeScript component",
     ".jsx":"React component",".ts":"TypeScript source or configuration",".js":"JavaScript source or configuration",

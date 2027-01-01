@@ -19,7 +19,7 @@ let captured = 0;
 
 function getUrl(item) {
   if (!item.preview) throw new Error("No preview route in catalog.");
-  if (item.kind === "html") return "http://127.0.0.1:4173/" + item.preview.replace(/^\\.\\//, "");
+  if (item.kind === "html") return "http://127.0.0.1:4173/" + item.preview.replace(/^\.\//, "");
   if (item.kind === "project") return "http://127.0.0.1:4173/Media-player-parts/" + item.preview;
   return "http://127.0.0.1:4173/Media-Template-Studio/public/" + item.preview;
 }

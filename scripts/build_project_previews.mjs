@@ -49,27 +49,27 @@ function rewritePreviewPaths(destination, projectBasePath) {
     const before = content;
 
     content = content.replace(
-      /<script\\b[^>]*_vercel\\/insights\\/script\\.js[^>]*>\\s*<\\/script>/gi,
+      /<script\b[^>]*_vercel\/insights\/script\.js[^>]*>\s*<\/script>/gi,
       ""
     );
     if (content !== before) removedAnalytics++;
 
     if (extension === ".html") {
       content = content.replace(
-        /((?:src|href|poster|action|data-src|data-href)\\s*=\\s*)(["'])\\/(?!\\/|Media-player-parts\\/)([^"']*)\\2/gi,
+        /((?:src|href|poster|action|data-src|data-href)\s*=\s*)(["'])\/(?!\/|Media-player-parts\/)([^"']*)\2/gi,
         (_match, attribute, quote, assetPath) =>
           attribute + quote + projectBasePath + "/" + assetPath + quote
       );
-      if (!/<base\\b/i.test(content)) {
+      if (!/<base\b/i.test(content)) {
         content = content.replace(
-          /<head\\b[^>]*>/i,
+          /<head\b[^>]*>/i,
           match => match + '<base href="' + projectBasePath + '/">'
         );
       }
     }
 
     content = content.replace(
-      /url\\(\\s*(["']?)\\/(?!\\/|Media-player-parts\\/)([^)'"]+)\\1\\s*\\)/gi,
+      /url\(\s*(["']?)\/(?!\/|Media-player-parts\/)([^)'"]+)\1\s*\)/gi,
       (_match, quote, assetPath) =>
         "url(" + quote + projectBasePath + "/" + assetPath + quote + ")"
     );
@@ -94,7 +94,7 @@ for (const project of projects) {
   }
 
   const basePath = base + "/previews/projects/" + project.slug;
-  console.log("\\n=== Building project preview: " + project.slug + " ===");
+  console.log("\n=== Building project preview: " + project.slug + " ===");
   run("npm", ["install", "--no-audit", "--no-fund", "--legacy-peer-deps"], dir, {});
 
   if (project.kind === "next") {

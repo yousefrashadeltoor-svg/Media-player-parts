@@ -25,7 +25,7 @@
 | <code>public/catalog.json</code>         | بيانات الكتالوج       | بيانات العناصر ومسارات المعاينة والتنزيل.             |
 | <code>public/screenshots/</code>         | لقطات الشاشة          | صور PNG ملتقطة من صفحات فعلية.                        |
 | <code>public/downloads/</code>           | حزم التنزيل           | ملفات ZIP مستقلة لكل عنصر.                            |
-| <code>public/previews/react/</code>      | معاينات React         | حزمة IIFE معزولة وأصول صور مستقلة لتقليل حجم التحميل. |
+| <code>public/previews/react/</code>      | معاينات React         | صفحة مستقلة لكل قالب مع أصول محلية خاصة به. |
 | <code>public/previews/projects/</code>   | معاينات المشروعات     | نسخ ثابتة من المشروعات الستة.                         |
 | <code>public/Templates/Extracted/</code> | القوالب الأصلية للعرض | نسخ HTML اللازمة للمعاينات المنشورة.                  |
 | <code>src/</code>                        | مصدر المعرض           | واجهة الاستخدام والتفاعلات.                           |

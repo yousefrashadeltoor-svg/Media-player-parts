@@ -149,6 +149,7 @@ async function buildTemplate(sourceFile, templateName) {
       "<title>Template preview</title>",
       "<style>" + escapeInline(css, "style") + "</style></head>",
       '<body style="margin:0"><div id="root"></div>',
+      '<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" }, browser: true };</script>',
       "<script>" + js + "</script></body></html>"
     ].join("");
     fs.writeFileSync(path.join(output, "index.html"), html, "utf8");
@@ -179,20 +180,26 @@ function listTree(directory) {
 }
 
 const catalogSource = fs.readFileSync(path.join(root, "scripts/build_studio_catalog.py"), "utf8");
-const catalogStart = catalogSource.indexOf("REACT = {");
-const catalogEnd = catalogSource.indexOf("\n}", catalogStart);
-if (catalogStart < 0 || catalogEnd < 0) throw new Error("The registered React catalog map could not be read.");
-const catalogBlock = catalogSource.slice(catalogStart, catalogEnd);
+const catalogMapStart = catalogSource.indexOf("REACT = {");
+const catalogMapEnd = catalogSource.indexOf("\n}", catalogMapStart);
+if (catalogMapStart < 0 || catalogMapEnd < 0) {
+  throw new Error("The registered React catalog map could not be found.");
+}
+const catalogReactBlock = catalogSource.slice(catalogMapStart, catalogMapEnd);
 const registeredNames = new Set(
-  [...catalogBlock.matchAll(/['"]([A-Za-z][A-Za-z0-9]*)['"]\s*:/g)].map((match) => match[1])
+  [...catalogReactBlock.matchAll(/'([A-Za-z][A-Za-z0-9]*)'\s*:/g)].map(match => match[1])
 );
-const allTemplateFiles = fs.readdirSync(templatesDir).filter((name) => name.endsWith(".tsx"));
+const allTemplateFiles = fs.readdirSync(templatesDir).filter(name => name.endsWith(".tsx"));
 const templateFiles = allTemplateFiles
-  .filter((name) => registeredNames.has(path.basename(name, ".tsx")))
+  .filter(name => registeredNames.has(path.basename(name, ".tsx")))
   .sort();
-if (templateFiles.length !== registeredNames.size || templateFiles.length !== 31) {
-  throw new Error("Catalog expects 31 registered React templates; found " + templateFiles.length +
-    " template sources for " + registeredNames.size + " registered names.");
+const missingSources = [...registeredNames].filter(name => !templateFiles.includes(name + ".tsx"));
+if (missingSources.length || templateFiles.length !== registeredNames.size || registeredNames.size !== 31) {
+  throw new Error(
+    "Catalog/source mismatch. Registered: " + registeredNames.size +
+    "; matched: " + templateFiles.length +
+    "; missing sources: " + missingSources.join(", ")
+  );
 }
 console.log(JSON.stringify({
   registeredReactTemplates: templateFiles.length,

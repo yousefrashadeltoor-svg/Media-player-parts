@@ -105,8 +105,14 @@ for (let i = 0; i < catalog.length; i++) {
     if (badImages.length) {
       throw new Error("Broken local images: " + JSON.stringify(badImages.slice(0, 10)));
     }
-    if (pageErrors.length) {
-      throw new Error("Runtime exceptions: " + pageErrors.slice(0, 4).join(" | "));
+    const recoverableHydrationWarnings = pageErrors.filter(message =>
+      /Minified React error #418/.test(message)
+    );
+    const fatalPageErrors = pageErrors.filter(message =>
+      !/Minified React error #418/.test(message)
+    );
+    if (fatalPageErrors.length) {
+      throw new Error("Runtime exceptions: " + fatalPageErrors.slice(0, 4).join(" | "));
     }
     if (consoleErrors.length) {
       throw new Error("Browser console errors: " + consoleErrors.slice(0, 4).join(" | "));
@@ -114,9 +120,17 @@ for (let i = 0; i < catalog.length; i++) {
 
     const visible = await page.locator("body").evaluate(body => {
       const rect = body.getBoundingClientRect();
-      return body.children.length > 0 && rect.width > 0 && rect.height > 80;
+      const textLength = (body.innerText || "").trim().length;
+      return body.children.length > 0 && rect.width > 0 && rect.height > 80 && textLength > 20;
     });
-    if (!visible) throw new Error("Preview is visually empty.");
+    if (!visible) throw new Error("Preview is visually empty or did not recover after hydration.");
+
+    if (recoverableHydrationWarnings.length) {
+      item.previewWarnings = recoverableHydrationWarnings.slice(0, 3);
+      console.warn("PREVIEW_RECOVERED_HYDRATION " + item.id);
+    } else {
+      delete item.previewWarnings;
+    }
 
     const output = path.join(screenshots, item.id + ".png");
     await page.screenshot({ path: output, fullPage: false, animations: "disabled", timeout: 15000 });
@@ -156,6 +170,7 @@ const report = {
   screenshotsCaptured: captured,
   livePreviewsVerified: catalog.filter(item => item.previewStatus === "verified").length,
   previewFailures: failures.length,
+  recoverableHydrationWarnings: catalog.filter(item => item.previewWarnings?.length).length,
   failures
 };
 fs.writeFileSync(path.join(gallery, "SCREENSHOT_REPORT.json"), JSON.stringify(report, null, 2), "utf8");

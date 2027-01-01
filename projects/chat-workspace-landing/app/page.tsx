@@ -5,7 +5,7 @@ import { BrandBadge } from "@/components/polar/brand-badge"
 import { ChatCard } from "@/components/polar/chat-card"
 import { FooterLinks } from "@/components/polar/footer-links"
 
-const DEFAULT_BACKGROUND = "/images/background.png"
+const DEFAULT_BACKGROUND = `${process.env.NEXT_PUBLIC_GALLERY_BASE_PATH || ""}/images/background.png`
 
 export default function PolarLandingPage() {
   const [backgroundImage, setBackgroundImage] = useState(DEFAULT_BACKGROUND)

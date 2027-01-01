@@ -38,8 +38,9 @@ function copyReferencedAssets(source, workspace, templateName) {
   for (const ref of refs) {
     const dynamicAt = ref.indexOf("\${");
     const cleanRef = dynamicAt >= 0 ? ref.slice(0, dynamicAt) : ref;
-    const folderName = path.dirname(cleanRef);
-    const filenamePrefix = path.basename(cleanRef);
+    const folderOnly = cleanRef.endsWith("/");
+    const folderName = folderOnly ? cleanRef.slice(0, -1) : path.dirname(cleanRef);
+    const filenamePrefix = folderOnly ? "" : path.basename(cleanRef);
     const fromFolder = path.join(assetSource, folderName);
 
     if (!fromFolder.startsWith(assetSource + path.sep) || !fs.existsSync(fromFolder)) {
@@ -113,6 +114,16 @@ async function buildTemplate(sourceFile, templateName) {
       'window.addEventListener("resize", fitCanvas, { passive: true });'
     ].join("\n");
     fs.writeFileSync(path.join(workspace, "main.tsx"), entry, "utf8");
+    fs.writeFileSync(path.join(workspace, "index.html"), [
+      "<!doctype html>",
+      '<html lang="ar" dir="rtl"><head><meta charset="UTF-8">',
+      '<meta name="viewport" content="width=device-width,initial-scale=1">',
+      '<meta name="robots" content="noindex,nofollow">',
+      '<title>Template preview</title></head>',
+      '<body style="margin:0"><div id="root"></div>',
+      '<script type="module" src="./main.tsx"></script></body></html>'
+    ].join(""), "utf8");
+
     fs.mkdirSync(output, { recursive: true });
 
     await build({
@@ -125,45 +136,38 @@ async function buildTemplate(sourceFile, templateName) {
         emptyOutDir: true,
         cssCodeSplit: false,
         assetsInlineLimit: 0,
-        lib: {
-          entry: path.join(workspace, "main.tsx"),
-          name: "TemplatePreview",
-          formats: ["iife"],
-          fileName: () => "preview.js"
-        },
-        rollupOptions: { output: { inlineDynamicImports: true } }
+        rollupOptions: {
+          input: path.join(workspace, "index.html"),
+          output: { inlineDynamicImports: true }
+        }
       }
     });
 
-    const jsPath = path.join(output, "preview.js");
-    if (!fs.existsSync(jsPath)) throw new Error("Missing compiled JavaScript for " + templateName);
-    const cssFiles = listFiles(output).filter((name) => name.endsWith(".css"));
+    const jsFiles = walkFiles(output).filter((file) => file.endsWith(".js"));
+    if (jsFiles.length !== 1) {
+      throw new Error("Expected one bundled JavaScript file for " + templateName + ", found " + jsFiles.length);
+    }
+    const jsPath = jsFiles[0];
     const js = escapeInline(fs.readFileSync(jsPath, "utf8"), "script");
-    const css = cssFiles.map((name) => fs.readFileSync(path.join(output, name), "utf8")).join("\n");
-    const html = [
-      "<!doctype html>",
-      '<html lang="ar" dir="rtl"><head><meta charset="UTF-8">',
-      '<meta name="viewport" content="width=device-width,initial-scale=1">',
-      '<meta name="robots" content="noindex,nofollow">',
-      '<meta name="color-scheme" content="dark light">',
-      "<title>Template preview</title>",
-      "<style>" + escapeInline(css, "style") + "</style></head>",
-      '<body style="margin:0"><div id="root"></div>',
-      '<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" }, browser: true };</script>',
-      "<script>" + js + "</script></body></html>"
-    ].join("");
-    fs.writeFileSync(path.join(output, "index.html"), html, "utf8");
+    const cssFiles = walkFiles(output).filter((file) => file.endsWith(".css"));
+    const cssBytes = cssFiles.reduce((sum, file) => sum + fs.statSync(file).size, 0);
+    const htmlPath = path.join(output, "index.html");
+    const builtHtml = fs.readFileSync(htmlPath, "utf8");
+    const scriptTag = /<script\b[^>]*\bsrc=["'][^"']+\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/i;
+    if (!scriptTag.test(builtHtml)) throw new Error("Built HTML does not reference its JavaScript bundle: " + templateName);
+    const html = builtHtml.replace(scriptTag, "<script type=\"module\">" + js + "</script>");
+    fs.writeFileSync(htmlPath, html, "utf8");
+    fs.unlinkSync(jsPath);
 
-    const assetFiles = fs.readdirSync(output, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
-      .reduce((sum, entry) => sum + listTree(path.join(output, entry.name)), 0);
+
+    const assetFiles = walkFiles(output).filter((file) => path.relative(output, file).split(path.sep)[0] === "assets").length;
     console.log(JSON.stringify({
       template: templateName,
       referencedImages: assetCount,
       externalAssetFiles: assetFiles,
       htmlBytes: Buffer.byteLength(html),
       javascriptBytes: Buffer.byteLength(js),
-      cssBytes: Buffer.byteLength(css)
+      cssBytes
     }));
   } finally {
     fs.rmSync(workspace, { recursive: true, force: true });

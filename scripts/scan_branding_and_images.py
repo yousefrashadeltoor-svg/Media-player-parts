@@ -4,8 +4,8 @@ import json, re
 from pathlib import Path
 
 ROOT=Path.cwd()
-SCAN=[ROOT/"Folders UI",ROOT/"Infinite Scrolling Images",ROOT/"Polar.ai - Chatbot Landing Template",
-      ROOT/"صفحة التشغيل music",ROOT/"Templates"/"Extracted"]
+SCAN=[ROOT/"projects"/"folders-ui",ROOT/"projects"/"infinite-scrolling-images",ROOT/"projects"/"chat-workspace-landing",
+      ROOT/"projects"/"music-player",ROOT/"Templates"/"Extracted"]
 TEXT_EXT={".html",".htm",".tsx",".ts",".jsx",".js",".css",".json",".md",".txt",".svg",".yml",".yaml"}
 TERMS=[
  ("Amazon",r"\bAmazon\b"),("Spotify",r"\bSpotify\b"),("Google",r"\bGoogle(?: Fonts| Analytics| APIs)?\b"),

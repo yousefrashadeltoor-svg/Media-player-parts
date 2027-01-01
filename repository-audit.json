@@ -1,6 +1,6 @@
 {
   "generated_by": "scripts/prepare_repository.py",
-  "excluded_invalid_archive": "develop-use-player-application.zip.  لا تستخدمه هذا غير صالح",
+  "excluded_invalid_archive": "EXCLUDED-INVALID-ARCHIVE-DO-NOT-OPEN.txt",
   "archives_found": 6,
   "archives_extracted": 6,
   "archives_blocked": 0,
@@ -8,7 +8,7 @@
   "archives": [
     {
       "index": 1,
-      "source": "H3/templates-30.zip",
+      "source": "source-archives/templates/templates-30.zip",
       "bytes": 3698535,
       "sha256": "e6037eafe0fc93d54d21eb0e0f494fb64cc0459210ecc1db87f7a2f0d941d125",
       "status": "extracted",
@@ -58,7 +58,7 @@
     },
     {
       "index": 2,
-      "source": "H3/templates-31.zip",
+      "source": "source-archives/templates/templates-31.zip",
       "bytes": 5970669,
       "sha256": "bc0cb8dfc39393af3c8b658b9d8f70e41bf211cb36710c7e7434870234a6bdf9",
       "status": "extracted",
@@ -102,7 +102,7 @@
     },
     {
       "index": 3,
-      "source": "اشكال مشغلات فيديو مختلفة اضفهم ويمكن الاختيار بينهم من الاعدادات وكل واحد يظهر بشكله وفقط استخدم الشكل لا المحرك منهم/cineframe-12-video-players.zip",
+      "source": "source-archives/video-player-designs/cineframe-12-video-players.zip",
       "bytes": 351160,
       "sha256": "a5b3e406325f7f6c1a4acd139016baa40e71cb32afda2bcd24da5347d1cde7c4",
       "status": "extracted",
@@ -137,7 +137,7 @@
     },
     {
       "index": 4,
-      "source": "اشكال مشغلات فيديو مختلفة اضفهم ويمكن الاختيار بينهم من الاعدادات وكل واحد يظهر بشكله وفقط استخدم الشكل لا المحرك منهم/frame-10-video-players.zip",
+      "source": "source-archives/video-player-designs/frame-10-video-players.zip",
       "bytes": 6366219,
       "sha256": "05efcdf31edaaf1ff09a008316188c39839370683ca20082b90ffcc68134d4d1",
       "status": "extracted",
@@ -169,7 +169,7 @@
     },
     {
       "index": 5,
-      "source": "قوالب اخرى ميوزك بلاير للإختيارات/develop-music-player-templates.zip",
+      "source": "source-archives/music-player-options/develop-music-player-templates.zip",
       "bytes": 536878,
       "sha256": "c2dbad7df8f9f9eefcb731bec6b1b35be044cc32edd979974eff6e8c339d98e0",
       "status": "extracted",
@@ -199,7 +199,7 @@
     },
     {
       "index": 6,
-      "source": "معرض او صفحة بالمعرض للذكريات او ما شابه ب تصميم معين/code.zip",
+      "source": "source-archives/memories-gallery/code.zip",
       "bytes": 7943475,
       "sha256": "b9ddc98ca999d23139029457737fbfb06c1603a9824f020c3f07d180039915e2",
       "status": "extracted",

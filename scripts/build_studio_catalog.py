@@ -83,10 +83,10 @@ REACT = {
 }
 
 PROJECTS = [
- ('Folders UI','project-folders-ui','واجهة إدارة المجلدات','productivity','مشروع واجهة كامل لإدارة مساحات ومجلدات المشاريع.','folders-ui'),
- ('Infinite Scrolling Images','project-infinite-scrolling-images','معرض الصور بالتمرير','gallery','مشروع مستقل لعرض الصور والتمرير المستمر.','infinite-scrolling-images'),
- ('Polar.ai - Chatbot Landing Template','project-chat-workspace-landing','واجهة مساحة دردشة','media','قالب واجهة هبوط ودردشة تفاعلية.','chat-workspace-landing'),
- ('صفحة التشغيل music','project-music-player','مشغل الموسيقى الرئيسي','music','مشروع واجهة مشغل الموسيقى.','music-player'),
+ ('projects/folders-ui','project-folders-ui','واجهة إدارة المجلدات','productivity','مشروع واجهة كامل لإدارة مساحات ومجلدات المشاريع.','folders-ui'),
+ ('projects/infinite-scrolling-images','project-infinite-scrolling-images','معرض الصور بالتمرير','gallery','مشروع مستقل لعرض الصور والتمرير المستمر.','infinite-scrolling-images'),
+ ('projects/chat-workspace-landing','project-chat-workspace-landing','واجهة مساحة دردشة','media','قالب واجهة هبوط ودردشة تفاعلية.','chat-workspace-landing'),
+ ('projects/music-player','project-music-player','مشغل الموسيقى الرئيسي','music','مشروع واجهة مشغل الموسيقى.','music-player'),
  ('archive-05-develop-music-player-templates','project-music-player-templates','مشروع مشغل موسيقى مستقل','music','مشروع Vite وReact لمشغل موسيقى.','music-player-templates'),
  ('archive-06-code','project-memories-gallery','معرض الذكريات','gallery','مشروع معرض صور وذكريات كامل.','memories-gallery')
 ]

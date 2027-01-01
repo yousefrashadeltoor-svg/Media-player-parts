@@ -7,10 +7,10 @@ const publicRoot = path.join(root, "Media-Template-Studio", "public");
 const base = "/Media-player-parts";
 
 const projects = [
-  { slug: "folders-ui", path: "Folders UI", kind: "next" },
-  { slug: "infinite-scrolling-images", path: "Infinite Scrolling Images", kind: "next" },
-  { slug: "chat-workspace-landing", path: "Polar.ai - Chatbot Landing Template", kind: "next" },
-  { slug: "music-player", path: "صفحة التشغيل music", kind: "next" },
+  { slug: "folders-ui", path: "projects/folders-ui", kind: "next" },
+  { slug: "infinite-scrolling-images", path: "projects/infinite-scrolling-images", kind: "next" },
+  { slug: "chat-workspace-landing", path: "projects/chat-workspace-landing", kind: "next" },
+  { slug: "music-player", path: "projects/music-player", kind: "next" },
   { slug: "music-player-templates", path: "Templates/Extracted/archive-05-develop-music-player-templates", kind: "vite" },
   { slug: "memories-gallery", path: "Templates/Extracted/archive-06-code", kind: "vite" }
 ];

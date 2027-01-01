@@ -7,7 +7,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path.cwd()
 OUT = ROOT / "Templates" / "Extracted"
-EXCLUDED_NAME = "develop-use-player-application.zip.  لا تستخدمه هذا غير صالح"
+EXCLUDED_NAME = "EXCLUDED-INVALID-ARCHIVE-DO-NOT-OPEN.txt"
 MAX_TOTAL_UNCOMPRESSED = 2 * 1024 * 1024 * 1024
 MAX_MEMBER_SIZE = 512 * 1024 * 1024
 SKIP_DIRS = {".git", "node_modules", ".next", "dist", "build", "__pycache__"}
@@ -20,6 +20,16 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 def safe_slug(name: str, index: int) -> str:
+    stable = {
+        "templates-30.zip": "archive-01-templates-30",
+        "templates-31.zip": "archive-02-templates-31",
+        "cineframe-12-video-players.zip": "archive-03-cineframe-12-video-players",
+        "frame-10-video-players.zip": "archive-04-frame-10-video-players",
+        "develop-music-player-templates.zip": "archive-05-develop-music-player-templates",
+        "code.zip": "archive-06-code",
+    }
+    if name in stable:
+        return stable[name]
     stem = Path(name).stem
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", stem).strip("-").lower() or "archive"
     return f"archive-{index:02d}-{slug[:48]}"

@@ -17,7 +17,7 @@
 <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
 </p>
 
-<div dir="rtl" align="right">
+
 
 # مكتبة واجهات الوسائط والقوالب
 **Media Template Studio · مستودع منظم بواسطة Joseph M.R.**
@@ -129,6 +129,5 @@ python scripts/check_gallery_integrity.py
 - **لغة التوثيق:** العربية أولًا، مع الاسم الإنجليزي بجوار المصطلح التقني.
 - **المعرض:** [yousefrashadeltoor-svg.github.io/Media-player-parts](https://yousefrashadeltoor-svg.github.io/Media-player-parts/)
 
-</div>
 
 <p align="center"><sub>توثيق واضح للمستخدم، دقيق للمطور، وقابل للصيانة على المدى الطويل.</sub></p>

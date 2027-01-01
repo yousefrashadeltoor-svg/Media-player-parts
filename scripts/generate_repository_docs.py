@@ -254,6 +254,9 @@ def relative_icon(folder: Path) -> str:
     target=ROOT/"assets"/"brand"/"icons"/icon_for(folder)
     return Path(os.path.relpath(target,folder)).as_posix()
 
+def md_link(label: str, target: str) -> str:
+    return "[" + label + "](<" + target + ">)"
+
 def folder_guide(folder: Path, files: list[Path], children: list[Path]) -> str:
     counts=Counter(file_kind(p) for p in files)
     rel="." if folder==ROOT else folder.relative_to(ROOT).as_posix()

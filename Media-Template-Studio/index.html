@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101115">
+  <meta name="description" content="Media Template Studio — curated media interface designs by Joseph M.R.">
+  <title>Media Template Studio — Joseph M.R.</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Media Template Studio home">
+        <span class="brand-mark">M</span>
+        <span class="brand-copy"><strong>MEDIA TEMPLATE STUDIO</strong><small>معرض واجهات الوسائط والقوالب</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span><span>مكتبة محلية · بدون خدمات خارجية مطلوبة للمعرض</span></div>
+      <div class="top-actions">
+        <button class="button button-quiet" id="select-all">تحديد المعروض</button>
+        <button class="button button-primary" id="bulk-download" disabled>تحميل المحدد <span id="selected-count">0</span></button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="filters-panel">
+        <div class="panel-title"><span>FILTER TEMPLATES</span><span class="filter-glyph">⌕</span></div>
+        <button class="filter-option is-active" data-category="all"><span>كل القوالب</span><b id="count-all">—</b></button>
+        <div class="filter-divider"></div>
+        <div class="filter-label">التصنيفات</div>
+        <nav id="category-list" class="category-list" aria-label="تصنيفات القوالب"></nav>
+        <div class="filter-divider"></div>
+        <div class="filter-label">ترتيب العرض</div>
+        <select id="sort-select" class="sort-select" aria-label="ترتيب العرض">
+          <option value="default">الترتيب الافتراضي</option><option value="az">الاسم: أ إلى ي</option><option value="za">الاسم: ي إلى أ</option><option value="category">حسب التصنيف</option>
+        </select>
+        <div class="side-note"><span class="note-kicker">HOW TO USE</span><p>اختار قالب من القائمة لمعاينته بالحجم الأصلي، أو حدّد مجموعة لتنزيلها في حزمة واحدة.</p></div>
+        <div class="side-credit">
+          <span class="credit-avatar" id="credit-avatar">JM</span>
+          <span><strong>Joseph M.R.</strong><small>Developer & Curator</small></span>
+        </div>
+      </aside>
+      <section class="catalog-panel">
+        <div class="catalog-heading">
+          <div><span class="eyebrow">THE COLLECTION</span><h1>القوالب المتاحة</h1><p>كل قطعة مستقلة بملفاتها ومعاينتها وحزمة تنزيل خاصة بها.</p></div>
+          <div class="collection-count"><strong id="visible-count">—</strong><span>قالب</span></div>
+        </div>
+        <div class="search-row">
+          <label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="ابحث باسم القالب أو نوعه..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="view-switch" role="group" aria-label="طريقة العرض"><button class="view-button is-active" data-view="grid" aria-label="عرض شبكي" title="عرض شبكي">▦</button><button class="view-button" data-view="list" aria-label="عرض قائمة" title="عرض قائمة">☷</button></div>
+        </div>
+        <div class="selection-strip" id="selection-strip" hidden><span id="selection-label">تم تحديد 0</span><button id="clear-selection">إلغاء التحديد</button><button id="download-selection" class="button button-primary button-small">تنزيل المجموعة</button></div>
+        <div id="template-grid" class="template-grid" aria-live="polite"><div class="loading-state"><span class="spinner"></span><span>تحميل فهرس القوالب...</span></div></div>
+        <div id="empty-state" class="empty-state" hidden><span class="empty-icon">⌕</span><strong>مفيش نتائج مطابقة</strong><p>جرّب كلمة بحث مختلفة أو اختار تصنيف تاني.</p><button id="reset-filters" class="button button-quiet">إعادة ضبط الفلاتر</button></div>
+        <footer class="catalog-footer"><span id="footer-count">—</span><span>Original sources preserved · Individual packages</span></footer>
+      </section>
+      <section class="preview-panel" aria-label="معاينة القالب المحدد">
+        <div class="preview-topline"><div><span class="eyebrow">LIVE PREVIEW</span><h2 id="preview-title">اختار قالب للمعاينة</h2></div><span class="preview-index" id="preview-index">—</span></div>
+        <div class="preview-caption" id="preview-description">المعاينة بتعرض القالب نفسه، من غير ما نحشره داخل واجهة تجريبية مختلفة.</div>
+        <div class="preview-stage" id="preview-stage">
+          <iframe id="preview-frame" title="معاينة القالب" sandbox="allow-scripts allow-forms allow-downloads" loading="lazy" hidden></iframe>
+          <div id="preview-empty" class="preview-empty"><span class="preview-symbol">M</span><strong>المعاينة الحية</strong><p>اختار قالب من القائمة عشان يظهر هنا.</p></div>
+          <div id="preview-source" class="preview-source" hidden>المصدر متاح للتنزيل، والمعاينة المرئية لهذا المشروع لم تُبنَ بعد.</div>
+        </div>
+        <div class="preview-meta">
+          <div class="preview-tags"><span id="preview-category">—</span><span id="preview-type">—</span></div>
+          <div class="preview-actions"><button class="button button-quiet" id="preview-select" disabled>تحديد</button><a class="button button-quiet" id="source-link" href="#" target="_blank" rel="noopener" hidden>ملفات المصدر</a><a class="button button-primary" id="download-one" href="#" download aria-disabled="true">تحميل القالب <span>↓</span></a></div>
+        </div>
+        <div class="preview-footnote"><span class="live-dot"></span><span>المعاينة بتفتح ملفات القالب الأصلية مباشرة في مساحة مستقلة.</span></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body></html>

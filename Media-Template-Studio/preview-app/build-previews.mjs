@@ -165,7 +165,11 @@ async function buildTemplate(sourceFile, templateName) {
     const builtHtml = fs.readFileSync(htmlPath, "utf8");
     const scriptTag = /<script\b[^>]*\bsrc=["'][^"']+\.js(?:\?[^"']*)?["'][^>]*>\s*<\/script>/i;
     if (!scriptTag.test(builtHtml)) throw new Error("Built HTML does not reference its JavaScript bundle: " + templateName);
-    const html = builtHtml.replace(scriptTag, "<script type=\"module\">" + js + "</script>");
+    const processShim = '<script>globalThis.process = globalThis.process || { env: { NODE_ENV: "production" }, browser: true };</script>';
+    const html = builtHtml.replace(
+      scriptTag,
+      processShim + "<script type=\"module\">" + js + "</script>"
+    );
     fs.writeFileSync(htmlPath, html, "utf8");
     fs.unlinkSync(jsPath);
 

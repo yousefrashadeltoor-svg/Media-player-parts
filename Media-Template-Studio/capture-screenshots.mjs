@@ -19,7 +19,7 @@ let captured = 0;
 
 function getUrl(item) {
   if (!item.preview) throw new Error("No preview route in catalog.");
-  if (item.kind === "html") return "http://127.0.0.1:4173/" + item.preview.replace(/^\.\//, "");
+  if (item.kind === "html") return "http://127.0.0.1:4173/" + item.preview.replace(/^\\.\\//, "");
   if (item.kind === "project") return "http://127.0.0.1:4173/Media-player-parts/" + item.preview;
   return "http://127.0.0.1:4173/Media-Template-Studio/public/" + item.preview;
 }
@@ -29,12 +29,25 @@ for (let i = 0; i < catalog.length; i++) {
   const url = getUrl(item);
   const page = await context.newPage();
   const pageErrors = [];
+  const consoleErrors = [];
   const localErrors = [];
-  page.on("pageerror", error => pageErrors.push(String(error).slice(0, 500)));
+  const failedRequests = [];
+
+  page.on("pageerror", error => pageErrors.push(String(error).slice(0, 700)));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text().slice(0, 700));
+  });
+  page.on("requestfailed", request => {
+    failedRequests.push({
+      url: request.url(),
+      error: request.failure()?.errorText || "request failed"
+    });
+  });
   page.on("response", response => {
     try {
       const parsed = new URL(response.url());
-      if (parsed.hostname === "127.0.0.1" && response.status() >= 400) {
+      if (parsed.hostname === "127.0.0.1" && response.status() >= 400 &&
+          !parsed.pathname.startsWith("/_vercel/")) {
         localErrors.push({ status: response.status(), url: response.url() });
       }
     } catch {}
@@ -49,11 +62,21 @@ for (let i = 0; i < catalog.length; i++) {
 
     if (item.kind === "react") {
       await page.waitForFunction(() => {
-        const canvas = document.querySelector("#root .tpl");
-        if (!canvas) return false;
-        const rect = canvas.getBoundingClientRect();
-        return rect.width > 0 && rect.height > 80;
-      }, null, { timeout: 20000 });
+        return document.querySelector("#root .tpl") ||
+          document.querySelector("#root .preview-error");
+      }, null, { timeout: 15000 });
+
+      const previewError = await page.locator("#root .preview-error").count();
+      if (previewError) {
+        const errorText = await page.locator("#root .preview-error").innerText();
+        throw new Error("React component renderer failed: " + errorText);
+      }
+
+      const canvas = page.locator("#root .tpl").first();
+      const bounds = await canvas.boundingBox();
+      if (!bounds || bounds.width <= 0 || bounds.height <= 80) {
+        throw new Error("React template canvas is not visibly rendered.");
+      }
     } else if (item.kind === "project") {
       await page.waitForFunction(() => {
         const root = document.querySelector("#__next") || document.querySelector("#root") ||
@@ -62,23 +85,28 @@ for (let i = 0; i < catalog.length; i++) {
       }, null, { timeout: 15000 });
     }
 
-    await page.waitForTimeout(300);
-    const text = await page.locator("body").innerText().catch(() => "");
-    if (/Template preview unavailable|Internal Server Error|Cannot GET|404 Not Found|Application error|تعذّر تحميل معاينة القالب/i.test(text)) {
-      throw new Error("Preview rendered an error page: " + text.slice(0, 250));
+    await page.waitForTimeout(500);
+    const bodyText = await page.locator("body").innerText().catch(() => "");
+    if (/Template preview unavailable|Internal Server Error|Cannot GET|404 Not Found|Application error|تعذّر تحميل معاينة القالب/i.test(bodyText)) {
+      throw new Error("Preview rendered an error page: " + bodyText.slice(0, 250));
     }
+
     const badImages = await page.locator("img").evaluateAll(images => images
       .filter(img => img.currentSrc && img.currentSrc.startsWith("http://127.0.0.1") &&
         img.complete && img.naturalWidth === 0)
       .map(img => img.currentSrc));
+
     if (localErrors.length) {
-      throw new Error("Local resources returned HTTP errors: " + JSON.stringify(localErrors.slice(0, 8)));
+      throw new Error("Local resources returned HTTP errors: " + JSON.stringify(localErrors.slice(0, 10)));
     }
     if (badImages.length) {
-      throw new Error("Broken local images: " + JSON.stringify(badImages.slice(0, 8)));
+      throw new Error("Broken local images: " + JSON.stringify(badImages.slice(0, 10)));
     }
     if (pageErrors.length) {
-      throw new Error("Runtime exception: " + pageErrors.slice(0, 3).join(" | "));
+      throw new Error("Runtime exceptions: " + pageErrors.slice(0, 4).join(" | "));
+    }
+    if (consoleErrors.length) {
+      throw new Error("Browser console errors: " + consoleErrors.slice(0, 4).join(" | "));
     }
 
     const visible = await page.locator("body").evaluate(body => {
@@ -95,11 +123,25 @@ for (let i = 0; i < catalog.length; i++) {
     captured++;
     console.log("PREVIEW_OK " + item.id);
   } catch (error) {
-    failures.push({ index: i + 1, id: item.id, kind: item.kind, url, error: String(error).slice(0, 1500) });
+    const diagnostics = {
+      pageErrors: pageErrors.slice(0, 4),
+      consoleErrors: consoleErrors.slice(0, 4),
+      localErrors: localErrors.slice(0, 8),
+      failedRequests: failedRequests.slice(0, 6)
+    };
+    failures.push({
+      index: i + 1,
+      id: item.id,
+      kind: item.kind,
+      url,
+      error: String(error).slice(0, 1200),
+      diagnostics
+    });
     item.screenshot = "";
     item.screenshotStatus = "failed";
     item.previewStatus = "failed";
-    console.error("PREVIEW_FAILED " + item.id + " " + String(error).slice(0, 1000));
+    console.error("PREVIEW_FAILED " + item.id + " " + String(error).slice(0, 900));
+    console.error("PREVIEW_DIAGNOSTICS " + item.id + " " + JSON.stringify(diagnostics));
   } finally {
     await page.close();
   }

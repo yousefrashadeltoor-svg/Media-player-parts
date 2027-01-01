@@ -7,14 +7,16 @@ type PreviewModule = {
   default?: React.ComponentType;
 };
 
-const modules = import.meta.glob<PreviewModule>("./src/templates/*.tsx");
+const modules = import.meta.glob<PreviewModule>("./src/templates/*.tsx", { eager: true });
 const params = new URLSearchParams(window.location.search);
 const requested = params.get("id") || "T01Lisso";
+const modulePath = "./src/templates/" + requested + ".tsx";
+const Component = modules[modulePath]?.default;
 const rootElement = document.getElementById("root");
 
 function Failure() {
   return (
-    <main className="preview-error">
+    <main className="preview-error" role="alert">
       <strong>تعذّر تحميل معاينة القالب</strong>
       <p>لم يتم العثور على المكوّن المطلوب أو حدث خطأ أثناء تحميله.</p>
     </main>
@@ -26,25 +28,7 @@ if (!rootElement) {
 }
 
 const root = createRoot(rootElement);
-
-async function mountPreview() {
-  const modulePath = "./src/templates/" + requested + ".tsx";
-  const loadModule = modules[modulePath];
-
-  if (!loadModule) {
-    root.render(<Failure />);
-    return;
-  }
-
-  try {
-    const module = await loadModule();
-    if (!module.default) throw new Error("Template has no default component export.");
-    root.render(React.createElement(module.default));
-  } catch (error) {
-    console.error("Template preview failed:", requested, error);
-    root.render(<Failure />);
-  }
-}
+root.render(Component ? React.createElement(Component) : <Failure />);
 
 function fitCanvas() {
   const canvas = document.querySelector<HTMLElement>(".tpl");
@@ -66,4 +50,3 @@ const observer = new MutationObserver(() => {
 });
 observer.observe(rootElement, { childList: true, subtree: true });
 window.addEventListener("resize", fitCanvas, { passive: true });
-void mountPreview();

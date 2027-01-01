@@ -59,14 +59,14 @@ for (let index=0; index<catalog.length; index++) {
     const response = await page.goto(url, {waitUntil:"commit",timeout:12000});
     if (!response || response.status() >= 400) throw new Error("Preview HTTP status: " + (response?.status() ?? "no response"));
     await page.waitForSelector("body", {timeout:3000});
-    await page.waitForFunction(() => document.readyState !== "loading", {timeout:3000});
+    await page.waitForFunction(() => document.readyState !== "loading", {timeout:2000});
     if (item.kind === "react") {
       await page.waitForFunction(() => {
         const root = document.querySelector("#root");
         return !!root && root.children.length > 0;
-      }, {timeout:5000});
+      }, {timeout:2500});
     }
-    await page.waitForTimeout(350);
+    await page.waitForTimeout(200);
     const errorText = await page.locator("body").innerText().catch(() => "");
     if (/Internal Server Error|Cannot GET|404 Not Found|Template preview unavailable/i.test(errorText)) {
       throw new Error("Preview route returned an error page");
@@ -77,7 +77,7 @@ for (let index=0; index<catalog.length; index++) {
     });
     if (!visible) throw new Error("Preview rendered an empty page");
     const output = path.join(screenshots, item.id + ".png");
-    await page.screenshot({path:output,fullPage:true,animations:"disabled"});
+    await page.screenshot({path:output,fullPage:false,animations:"disabled",timeout:10000});
     item.screenshot = "screenshots/" + item.id + ".png";
     item.screenshotStatus = "captured";
     captured++;

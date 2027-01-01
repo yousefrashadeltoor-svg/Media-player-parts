@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     environment:
       name: github-pages
@@ -39,36 +39,31 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install gallery screenshot tooling
+      - name: Install screenshot tooling
         run: npm install
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Build complete music player project
-        working-directory: Templates/Extracted/archive-05-develop-music-player-templates
+      - name: Build isolated React template preview app
+        working-directory: Media-Template-Studio/preview-app
         run: |
-          npm ci
-          npm run build -- --base=/Media-player-parts/previews/music/
-          mkdir -p "$GITHUB_WORKSPACE/previews/music"
-          cp -a dist/. "$GITHUB_WORKSPACE/previews/music/"
+          npm install
+          npm run build
 
-      - name: Build complete memories gallery project
-        working-directory: Templates/Extracted/archive-06-code
-        env:
-          FIGMA_PUBLIC_URL: Media-player-parts/previews/memories
+      - name: Prepare standalone source previews
+        shell: bash
         run: |
-          corepack enable
-          corepack prepare pnpm@10.34.3 --activate
-          pnpm install --frozen-lockfile
-          pnpm build
-          mkdir -p "$GITHUB_WORKSPACE/previews/memories"
-          cp -a dist/. "$GITHUB_WORKSPACE/previews/memories/"
+          mkdir -p Media-Template-Studio/public/Templates/Extracted
+          cp -a Templates/Extracted/archive-01-templates-30 Media-Template-Studio/public/Templates/Extracted/
+          cp -a Templates/Extracted/archive-03-cineframe-12-video-players Media-Template-Studio/public/Templates/Extracted/
+          cp -a Templates/Extracted/archive-04-frame-10-video-players Media-Template-Studio/public/Templates/Extracted/
+          cp -f assets/joseph-mr.jpg Media-Template-Studio/public/joseph-mr.jpg
 
-      - name: Generate the complete template catalog
-        run: python scripts/build_portfolio.py --manifest-only
+      - name: Generate the full catalog
+        run: python scripts/build_studio_catalog.py --catalog-only
 
-      - name: Start local server for true template screenshots
+      - name: Start local server for real previews
         shell: bash
         run: |
           python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
@@ -82,46 +77,50 @@ jobs:
           cat /tmp/media-gallery-http.log
           exit 1
 
-      - name: Capture actual template previews
-        run: node scripts/capture_previews.mjs
+      - name: Capture actual template screenshots
+        run: node Media-Template-Studio/capture-screenshots.mjs
 
-      - name: Stop local server
+      - name: Stop local preview server
         if: always()
         run: |
           if [ -f /tmp/media-gallery-http.pid ]; then
             kill "$(cat /tmp/media-gallery-http.pid)" || true
           fi
 
-      - name: Build individual template downloads
-        run: python scripts/build_portfolio.py
+      - name: Build individual template packages
+        run: python scripts/build_studio_catalog.py --packages-only
 
-      - name: Build GitHub Pages output
-        run: python scripts/build_portfolio.py --site
+      - name: Build the original Media Template Studio gallery
+        working-directory: Media-Template-Studio
+        run: |
+          npm install
+          npm run build
 
-      - name: Verify gallery deliverables
+      - name: Verify catalog, screenshots and downloads
         shell: bash
         run: |
           python - <<'PY'
           import json, pathlib, sys
-          root = pathlib.Path(".")
-          catalog = json.loads((root / "data/templates.json").read_text("utf-8"))
-          entries = catalog["templates"]
+          root = pathlib.Path("Media-Template-Studio")
+          catalog = json.loads((root / "public/catalog.json").read_text("utf-8"))
+          items = catalog
           missing = []
-          for item in entries:
-              for key in ("download", "screenshot"):
-                  if not (root / item[key]).exists():
-                      missing.append((item["id"], key, item[key]))
-          packages = list((root / "downloads").glob("*.zip"))
-          screenshots = list((root / "assets/previews").glob("*.jpg"))
-          if not (root / "dist" / "index.html").exists():
-              missing.append(("gallery", "index", "dist/index.html"))
+          for item in items:
+              if not item.get("download") or not (root / "public" / item["download"]).exists():
+                  missing.append((item["id"], "download", item.get("download")))
+              if not item.get("screenshot") or not (root / "public" / item["screenshot"]).exists():
+                  missing.append((item["id"], "screenshot", item.get("screenshot")))
+          packages = list((root / "public/downloads").glob("*.zip"))
+          images = list((root / "public/screenshots").glob("*.png")) + list((root / "public/screenshots").glob("*.svg"))
+          built = (root / "dist/index.html").exists()
           print(json.dumps({
-              "catalog_entries": len(entries),
+              "catalog_entries": len(items),
               "download_packages": len(packages),
-              "preview_screenshots": len(screenshots),
-              "missing": missing
+              "preview_images_and_covers": len(images),
+              "missing": missing,
+              "gallery_built": built
           }, ensure_ascii=False, indent=2))
-          if missing or len(packages) != len(entries) or len(screenshots) != len(entries):
+          if missing or len(packages) != len(items) or len(images) < len(items) or not built:
               sys.exit(1)
           PY
 
@@ -131,7 +130,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: Media-Template-Studio/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

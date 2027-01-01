@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="Media Template Studio — a curated collection of media, player, editing, document and interface templates by Joseph M.R.">
+  <title>Media Template Studio — Joseph M.R.</title>
+  <link rel="preload" href="assets/joseph-mr.jpg" as="image">
+  <link rel="stylesheet" href="assets/studio.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="assets/studio.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity">
+      <img class="avatar" src="assets/joseph-mr.jpg" alt="Joseph M.R.">
+      <div class="identity-copy">
+        <strong>JOSEPH M.R.</strong>
+        <span>MEDIA TEMPLATE STUDIO</span>
+      </div>
+    </div>
+    <div class="top-meta"><span class="live-dot"></span><span>معرض محلي · بدون خدمات خارجية</span></div>
+    <div class="top-actions">
+      <button class="btn btn-primary" id="downloadCurrent" disabled>تحميل القالب الحالي</button>
+      <button class="btn" id="downloadSelected" disabled>تحميل المحدد <b id="selectedCount">0</b></button>
+    </div>
+  </header>
+
+  <main class="studio-layout">
+    <aside class="filters panel">
+      <div class="eyebrow">FILTER TEMPLATES</div>
+      <h2>تصفية القوالب</h2>
+      <div id="filters" class="filter-list"></div>
+      <div class="rule"></div>
+      <div class="eyebrow">HOW TO USE</div>
+      <p class="help-copy">اختار أي قالب من القائمة لمعاينة نسخته الأصلية مباشرة. استخدم مربع التحديد لاختيار عدة قوالب، ثم حمّلها منفردة أو في حزمة واحدة. كل ملف تنزيل يتضمن صورة تعريفية للقالب.</p>
+      <div class="mini-stats">
+        <div><strong id="statTemplates">—</strong><span>قالب</span></div>
+        <div><strong id="statGroups">—</strong><span>مجموعة</span></div>
+      </div>
+      <a class="repo-link" href="https://github.com/yousefrashadeltoor-svg/Media-player-parts/tree/media-template-studio" target="_blank" rel="noreferrer">مستودع القطع والمصادر ↗</a>
+    </aside>
+
+    <section class="library panel">
+      <div class="library-head">
+        <div>
+          <div class="eyebrow">THE COLLECTION</div>
+          <h1>القوالب المتاحة <small id="templateCount">—</small></h1>
+        </div>
+        <div class="sort-row">
+          <input id="search" type="search" placeholder="ابحث باسم القالب أو نوعه..." autocomplete="off">
+          <select id="sort" aria-label="ترتيب القوالب">
+            <option value="default">الترتيب الأصلي</option>
+            <option value="name">الاسم</option>
+            <option value="category">الفئة</option>
+          </select>
+        </div>
+      </div>
+      <div class="selection-bar">
+        <button id="selectVisible" class="text-button">تحديد الظاهر</button>
+        <button id="clearSelection" class="text-button" disabled>إلغاء التحديد</button>
+        <span id="selectionHint">اختار قالبًا للمعاينة</span>
+      </div>
+      <div id="cards" class="template-list" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>مفيش قوالب مطابقة لبحثك.</div>
+    </section>
+
+    <section class="preview panel">
+      <div class="preview-head">
+        <div class="preview-title">
+          <div class="eyebrow">LIVE TEMPLATE PREVIEW</div>
+          <h2 id="previewName">اختار قالبًا للمعاينة</h2>
+          <p id="previewDescription">المعاينة بتعرض القالب نفسه من مصدره، بدون إطار جهاز أو واجهة إضافية تحجب التصميم.</p>
+        </div>
+        <div class="preview-actions">
+          <a class="btn" id="openOriginal" href="#" target="_blank" rel="noreferrer" aria-disabled="true">فتح مستقل ↗</a>
+          <button class="btn btn-primary" id="previewDownload" disabled>تحميل القالب</button>
+        </div>
+      </div>
+      <div class="preview-stage" id="previewStage">
+        <div class="preview-empty">
+          <div class="preview-icon">M</div>
+          <strong>المعاينة المستقلة</strong>
+          <span>اختار أي بطاقة من القائمة لعرض القالب هنا.</span>
+        </div>
+      </div>
+      <div class="preview-foot">
+        <span id="previewCategory">MEDIA · INTERFACE · PLAYER</span>
+        <span id="previewSource">SOURCE VERIFIED</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <footer class="footer"><span>Joseph M.R.</span><span>Media Template Studio · Independent template collection</span></footer>
+</body>
+</html>

@@ -22,7 +22,7 @@
 | [سياسة الأصول والعلامات والحقوق — <code>ASSET_RIGHTS_AND_BRANDING.md</code>](./ASSET_RIGHTS_AND_BRANDING.md) | مستند Markdown | 2,508 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
 | [مرجع أنواع الملفات والامتدادات — <code>FILE_TYPES.md</code>](./FILE_TYPES.md)                               | مستند Markdown | 4,496 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
 | [ملف مستند Markdown — نمط دليل — <code>MARKDOWN_STYLE_GUIDE.md</code>](./MARKDOWN_STYLE_GUIDE.md)            | مستند Markdown | 6,702 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
-| [دليل نظام المعاينات — <code>PREVIEW_SYSTEM.md</code>](./PREVIEW_SYSTEM.md)                                  | مستند Markdown | 5,438 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
+| [دليل نظام المعاينات — <code>PREVIEW_SYSTEM.md</code>](./PREVIEW_SYSTEM.md)                                  | مستند Markdown | 5,111 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
 | [الدليل التعريفي للمجلد — <code>README.md</code>](./README.md)                                               | مستند Markdown | 1,691 بايت | مستند عربي للتعريف بالمجلد والتنقل بين ملفاته ومحتوياته. |
 | [خريطة بنية المستودع — <code>REPOSITORY_MAP.md</code>](./REPOSITORY_MAP.md)                                  | مستند Markdown | 5,570 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |
 | [سجل الأرشيفات الأصلية وبصماتها — <code>SOURCE_ARCHIVES.md</code>](./SOURCE_ARCHIVES.md)                     | مستند Markdown | 2,819 بايت | توثيق أو سجل مصدر أو ملاحظات نصية.                       |

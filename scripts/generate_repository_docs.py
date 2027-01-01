@@ -134,7 +134,10 @@ def main() -> int:
         guide.write_text(folder_guide(folder,files,children),encoding="utf-8")
         index.write_text(file_index(folder,files,children),encoding="utf-8")
         generated+=2
-    print("Generated "+str(generated)+" Markdown folder guides and indexes for "+str(len(dirs))+" directories.")
+    root_files=sorted([p for p in ROOT.iterdir() if p.is_file() and p.name!=".DS_Store"],key=lambda p:p.name.casefold())
+    root_dirs=sorted([p for p in ROOT.iterdir() if p.is_dir() and p.name not in SKIP],key=lambda p:p.name.casefold())
+    (ROOT/"REPOSITORY_GUIDE.md").write_text(folder_guide(ROOT,root_files,root_dirs),encoding="utf-8")
+    print("Generated "+str(generated)+" Markdown folder guides and indexes for "+str(len(dirs))+" directories, plus REPOSITORY_GUIDE.md.")
     return 0
 
 if __name__=="__main__":

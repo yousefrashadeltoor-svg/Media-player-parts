@@ -1,0 +1,123 @@
+name: Build Media Template Studio gallery
+
+on:
+  push:
+    branches:
+      - media-template-studio
+    paths-ignore:
+      - "**/*.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-template-studio-build-stable
+  cancel-in-progress: true
+
+jobs:
+  build-gallery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: media-template-studio
+          lfs: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install documentation and browser tooling
+        run: npm install --no-audit --no-fund
+      - name: Generate Arabic-first folder guides and file indexes
+        run: python scripts/generate_repository_docs.py
+      - name: Format Markdown consistently
+        run: npm run docs:format
+      - name: Lint every Markdown file
+        run: npm run docs:lint
+
+      - name: Generate branding and image audit candidates
+        run: python scripts/scan_branding_and_images.py
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Install React preview build tooling
+        working-directory: Media-Template-Studio/preview-app
+        run: npm install --no-audit --no-fund
+      - name: Build independent React template previews
+        run: node Media-Template-Studio/preview-app/build-previews.mjs
+      - name: Copy standalone HTML template sources
+        run: |
+          mkdir -p Media-Template-Studio/public/Templates/Extracted
+          cp -a Templates/Extracted/archive-01-templates-30 Media-Template-Studio/public/Templates/Extracted/
+          cp -a Templates/Extracted/archive-03-cineframe-12-video-players Media-Template-Studio/public/Templates/Extracted/
+          cp -a Templates/Extracted/archive-04-frame-10-video-players Media-Template-Studio/public/Templates/Extracted/
+          cp -f assets/joseph-mr.jpg Media-Template-Studio/public/joseph-mr.jpg
+          mkdir -p Media-Template-Studio/public/brand
+          cp -a assets/brand/. Media-Template-Studio/public/brand/
+          mkdir -p Media-Template-Studio/public/assets/brand
+          cp -a assets/brand/. Media-Template-Studio/public/assets/brand/
+          mkdir -p Media-Template-Studio/public/docs
+          cp README.md ARCHIVE_EXTRACTION_REPORT.md THIRD_PARTY_NOTICES.md REPOSITORY_GUIDE.md FILE_INDEX.md FOLDER_GUIDE.md Media-Template-Studio/public/
+          cp docs/*.md Media-Template-Studio/public/docs/
+          cp Media-Template-Studio/README.md Media-Template-Studio/public/docs/MEDIA-TEMPLATE-STUDIO.md
+          cp BRANDING_AND_IMAGE_AUDIT.md Media-Template-Studio/public/docs/ 2>/dev/null || true
+          touch Media-Template-Studio/public/.nojekyll
+      - name: Generate catalog metadata
+        run: python scripts/build_studio_catalog.py --catalog-only
+      - name: Build static previews for all six complete projects
+        run: node scripts/build_project_previews.mjs
+      - name: Start local preview server
+        run: |
+          rm -rf Media-player-parts
+          ln -s "$PWD/Media-Template-Studio/public" Media-player-parts
+          python -m http.server 4173 --bind 127.0.0.1 > /tmp/media-gallery-http.log 2>&1 &
+          echo $! > /tmp/media-gallery-http.pid
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:4173/Media-Template-Studio/index.html >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          test -L Media-player-parts
+          for project in folders-ui infinite-scrolling-images chat-workspace-landing music-player music-player-templates memories-gallery; do
+            curl -fsS "http://127.0.0.1:4173/Media-player-parts/previews/projects/$project/index.html" >/dev/null
+          done
+      - name: Render and verify every catalog preview
+        run: node Media-Template-Studio/capture-screenshots.mjs
+      - name: Stop local preview server
+        if: always()
+        run: if [ -f /tmp/media-gallery-http.pid ]; then kill "$(cat /tmp/media-gallery-http.pid)" || true; fi
+      - name: Build individual downloads
+        run: python scripts/build_studio_catalog.py --packages-only
+      - name: Validate all routes, screenshots and ZIP files
+        run: python scripts/check_gallery_integrity.py
+      - name: Build the gallery
+        working-directory: Media-Template-Studio
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -s dist/index.html
+      - name: Upload preview and branding audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-template-studio-preview-audit
+          path: |
+            Media-Template-Studio/SCREENSHOT_REPORT.json
+            BRANDING_AND_IMAGE_AUDIT.md
+            BRANDING_AND_IMAGE_AUDIT.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload verified site
+        uses: actions/upload-artifact@v4
+        with:
+          name: media-template-studio-site
+          path: Media-Template-Studio/dist
+          if-no-files-found: error
+          retention-days: 30

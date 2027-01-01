@@ -251,7 +251,7 @@ async function buildTemplate(sourceFile, templateName) {
       referencedImages: assetCount,
       externalAssetFiles: assetFiles,
       htmlBytes: Buffer.byteLength(html),
-      javascriptBytes: Buffer.byteLength(js),
+      javascriptBytes: fs.statSync(jsPath).size,
       cssBytes
     }));
   } finally {

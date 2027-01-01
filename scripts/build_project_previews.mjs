@@ -74,10 +74,6 @@ function rewritePreviewPaths(destination, projectBasePath, projectSlug) {
       quote + projectBasePath + "/" + assetPath + quote
     );
 
-    content = content.replace(
-      /(["'])\\/_vercel\\/insights\\/script\\.js([^"']*)\\1/gi,
-      (_match, quote, suffix) => quote + projectBasePath + "/_vercel/insights/script.js" + suffix + quote
-    );
 
     content = content.replace(
       /url\(\s*(["']?)\/(?!\/|Media-player-parts\/|_next\/|_vercel\/)([^)'"]+)\1\s*\)/gi,

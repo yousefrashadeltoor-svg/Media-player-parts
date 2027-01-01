@@ -45,6 +45,15 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
+      - name: Stage original React template sources for isolated preview
+        shell: bash
+        run: |
+          mkdir -p Media-Template-Studio/preview-app/src
+          cp -a Templates/Extracted/archive-02-templates-31/src/templates Media-Template-Studio/preview-app/src/
+          cp -a Templates/Extracted/archive-02-templates-31/src/assets Media-Template-Studio/preview-app/src/
+          cp Templates/Extracted/archive-02-templates-31/src/kit.tsx Media-Template-Studio/preview-app/src/kit.tsx
+          cp Templates/Extracted/archive-02-templates-31/src/index.css Media-Template-Studio/preview-app/src/index.css
+
       - name: Build isolated React template preview app
         working-directory: Media-Template-Studio/preview-app
         run: |

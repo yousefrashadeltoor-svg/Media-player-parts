@@ -1,30 +1,26 @@
-# AI clipsXXX (books)
+# Project Workspace Interface
 
-*Automatically synced with your [v0.app](https://v0.app) deployments*
+An independent interface project for organizing workspaces and project folders.
 
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black?style=for-the-badge&logo=vercel)](https://vercel.com/alexs-projects-ce23ae4b/v0-ai-clips-xxx)
-[![Built with v0](https://img.shields.io/badge/Built%20with-v0.app-black?style=for-the-badge)](https://v0.app/chat/zywwjfhpyuB)
+## Purpose
 
-## Overview
+This directory contains the original Next.js application source.
 
-This repository will stay in sync with your deployed chats on [v0.app](https://v0.app).
-Any changes you make to your deployed app will be automatically pushed to this repository from [v0.app](https://v0.app).
+## Key paths
 
-## Deployment
+- app/: route entry points and shared page styling.
+- components/: reusable interface and project-folder components.
+- contexts/: shared application state and interaction providers.
+- hooks/: reusable state and interaction hooks.
+- lib/: project data and helper utilities.
+- public/: image and icon assets used by this project.
+- styles/: global stylesheet resources.
+- package.json and pnpm-lock.yaml: dependency and build configuration.
 
-Your project is live at:
+## Build
 
-**[https://vercel.com/alexs-projects-ce23ae4b/v0-ai-clips-xxx](https://vercel.com/alexs-projects-ce23ae4b/v0-ai-clips-xxx)**
+Use the dependency manager and versions declared by the package manifest and lockfile. Do not replace the original source structure without checking imports and asset paths.
 
-## Build your app
+## Attribution and asset rights
 
-Continue building your app on:
-
-**[https://v0.app/chat/zywwjfhpyuB](https://v0.app/chat/zywwjfhpyuB)**
-
-## How It Works
-
-1. Create and modify your project using [v0.app](https://v0.app)
-2. Deploy your chats from the v0 interface
-3. Changes are automatically pushed to this repository
-4. Vercel deploys the latest version from this repository
+Review image, icon, font and dependency licenses before redistribution. Original source files are preserved in this repository.

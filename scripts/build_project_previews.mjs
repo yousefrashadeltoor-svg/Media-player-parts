@@ -33,7 +33,7 @@ for (const project of projects) {
   console.log("\n=== Building project preview: " + project.slug + " ===");
   run("npm", ["install", "--no-audit", "--no-fund", "--legacy-peer-deps"], dir, {});
   if (project.kind === "next") {
-    run("npm", ["run", "build", "--", "--webpack"], dir, {
+    run("npm", project.slug === "music-player" ? ["run", "build"] : ["run", "build", "--", "--webpack"], dir, {
       GALLERY_STATIC_EXPORT: "1",
       GALLERY_BASE_PATH: basePath,
       NEXT_TELEMETRY_DISABLED: "1"

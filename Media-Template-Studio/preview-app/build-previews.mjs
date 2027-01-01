@@ -22,6 +22,16 @@ function listFiles(directory) {
     .map((entry) => entry.name);
 }
 
+function walkFiles(directory) {
+  const files = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...walkFiles(fullPath));
+    else if (entry.isFile()) files.push(fullPath);
+  }
+  return files;
+}
+
 function collectReferencedAssets(source) {
   const refs = new Set();
   const expression = /(["'\x60])((?:t\d{2}|x)\/[^"'\x60]+)\1/g;

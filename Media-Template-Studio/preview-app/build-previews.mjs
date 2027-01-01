@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { build } from "vite";
 import react from "@vitejs/plugin-react";
@@ -75,7 +74,7 @@ function escapeInline(source, closingTag) {
 }
 
 async function buildTemplate(sourceFile, templateName) {
-  const workspace = fs.mkdtempSync(path.join(os.tmpdir(), "media-template-" + templateName.toLowerCase() + "-"));
+  const workspace = fs.mkdtempSync(path.join(path.dirname(previewCss), ".build-" + templateName.toLowerCase() + "-"));
   const output = path.join(publicRoot, templateName);
   const componentFile = path.join(workspace, "src/templates", templateName + ".tsx");
 
